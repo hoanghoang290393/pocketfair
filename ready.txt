@@ -24,3 +24,15 @@ block-puzzle-9x9-cratefit
 solitaire-classic-foxdeck
 mahjong-solitaire-moontiles
 match-3-garden-bloomburst
+chess-game-rookhaven
+checkers-game-hopsquare
+reversi-game-flipside
+gomoku-game-fivefield
+mancala-game-seedstone
+ludo-game-pawnrush
+nonogram-picross-pixelpeek
+minesweeper-no-guess-gemsweep
+sliding-puzzle-tilepic
+pipe-puzzle-flowfix
+water-sort-puzzle-splashtubes
+box-pusher-puzzle-crateyard

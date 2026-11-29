@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Seedstone Mancala – Free Online Mancala Game, No Download</title>
+<meta name="description" content="Seedstone Mancala: sow seeds, win extra turns and capture your rival's seeds (Kalah rules). Play the computer on 3 levels or a friend. Free, no sign-up.">
+<link rel="canonical" href="https://hoanghoang290393.github.io/pocketfair/mancala-game-seedstone/">
+<meta property="og:title" content="Seedstone Mancala – Free Online Mancala Game">
+<meta property="og:description" content="Seedstone Mancala: sow seeds, win extra turns and capture your rival's seeds (Kalah rules). Play the computer on 3 levels or a friend. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hoanghoang290393.github.io/pocketfair/mancala-game-seedstone/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Seedstone Mancala", "genre": "Mancala", "gamePlatform": "Web browser", "applicationCategory": "Game", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/json" id="pf-meta">{"name": "Seedstone Mancala", "slug": "mancala-game-seedstone", "genre": "Board", "ages": "all ages", "blurb": "Sow seeds, grab extra turns and steal rival seeds in classic Mancala", "emoji": "\ud83c\udf30", "color": "#7a3b8f"}</script>
+<style>
+:root{--bg:#1d0b2b;--fg:#fff1ff;--card:#33174a;--acc:#ffb347;--accfg:#2b1400;--mut:#d0a8e6;--line:#5c2f80}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+.top{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+.top a{color:var(--mut);text-decoration:none;font-size:14px;white-space:nowrap}
+.top h1{flex:1;margin:0;font-size:19px;text-align:center}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;padding:8px 14px;min-height:44px}
+button:hover{border-color:var(--acc)}button:disabled{opacity:.4;cursor:default}
+button.pri{background:var(--acc);color:var(--accfg,#fff);border-color:var(--acc);font-weight:700}
+button.on{background:var(--acc);color:var(--accfg,#fff);border-color:var(--acc)}
+#mute{padding:6px 12px;min-height:44px;min-width:44px}
+#wrap{max-width:660px;margin:0 auto;padding:6px max(8px,env(safe-area-inset-right)) 0 max(8px,env(safe-area-inset-left));text-align:center;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#st{min-height:28px;font-weight:700;font-size:17px;margin:6px 0}
+#cv{display:block;margin:0 auto;touch-action:none;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 4px}
+#rec{color:var(--mut);font-size:13px;margin:4px 0}
+.how{max-width:560px;margin:18px auto 0;padding:0 16px 8px;color:var(--mut)}
+.how h2{font-size:17px;color:var(--fg);margin:0 0 6px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.74);display:flex;align-items:center;justify-content:center;z-index:20;padding:14px;overflow:auto}
+.ov.hide{display:none}
+.dlg{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px;max-width:380px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.dlg h2{margin:0 0 6px;font-size:26px}.dlg p{margin:6px 0 12px;color:var(--mut)}
+.dlg button{margin:3px}.seg{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:4px 0 8px}.seg button{min-height:44px;padding:6px 12px;font-size:15px}
+.lbl{font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-top:6px}
+.big{font-size:18px;padding:12px 22px;width:100%}
+</style></head><body>
+<header class="top"><a href="../">← Pocketfair</a><h1>Seedstone Mancala</h1><button id="mute" aria-label="Toggle sound">🔊</button></header>
+<div id="wrap"><div id="st">&nbsp;</div><canvas id="cv" aria-label="Seedstone Mancala board"></canvas>
+<div class="row"><button id="undo">↶ Undo</button><button id="new">New game</button><button id="menu">⚙ Menu</button></div><div id="rec"></div></div>
+<div class="ov" id="startov"><div class="dlg"><h2>🌰 Seedstone Mancala</h2><p>Sow, capture and collect. Classic Kalah Mancala vs the computer.</p>
+<div class="lbl">Computer level</div><div class="seg" id="lv"></div>
+<div id="sdrow"><div class="lbl">I play</div><div class="seg" id="sd"></div></div>
+<div id="nprow"><div class="lbl">Players</div><div class="seg" id="npb"></div></div>
+<button class="pri big" id="pvc">▶ Play vs computer</button><button class="big" id="pvp">👥 Pass and play (2 players)</button></div></div>
+<div class="ov hide" id="endov"><div class="dlg"><h2 id="endt"></h2><p id="endm"></p><button class="pri" id="again">Play again</button><button id="review">View board</button></div></div>
+<section class="how"><h2>How to play Seedstone Mancala</h2><p>Each player owns the six pits on their side and the big store on their right. Tap one of your pits to scoop up its seeds and sow them one by one counter-clockwise, skipping the rival's store. End in your own store and you get an extra turn. End in an empty pit of yours that faces seeds and you capture them all. When one side runs out of seeds the other side banks the rest, and whoever has more seeds in their store wins. Undo and a saved record are included.</p></section>
+<!--PF-MORE--><style>.pfm{max-width:940px;margin:28px auto;padding:16px 0 12px;border-radius:24px;background:linear-gradient(160deg,#4a1fa8,#2a1272);border:3px solid #ffffff44;box-shadow:0 6px 0 #0004,0 12px 24px #0004;color:#fff;font:15px/1.4 system-ui,sans-serif;overflow:hidden}.pfm h3{margin:0 16px 4px;font:900 1.2rem/1.2 ui-rounded,'SF Pro Rounded','Arial Rounded MT Bold','Trebuchet MS',system-ui,sans-serif;text-shadow:0 2px 0 #1a0b4d}.pfm .r{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:12px 16px 14px;scroll-snap-type:x proximity}.pfm .r::-webkit-scrollbar{display:none}.pfm a.c{flex:0 0 132px;scroll-snap-align:start;text-decoration:none;color:#fff;transition:transform .18s}.pfm a.c:hover{transform:translateY(-4px)}.pfm a.c:active{transform:scale(.95)}.pfm .i{display:block;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:2.5px solid #ffffff55;box-shadow:0 4px 0 #0004}.pfm .i img{display:block;width:100%;height:100%;object-fit:cover}.pfm .i span{display:flex;align-items:center;justify-content:center;height:100%;font-size:2.4rem}.pfm .n{display:block;margin-top:5px;font:800 .8rem/1.15 ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pfm .g{display:inline-block;margin:0 16px;padding:11px 22px;border-radius:15px;text-decoration:none;font:900 .95rem ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif;color:#4a2300;background:linear-gradient(#fff08a,#ffc21a 55%,#ff9d00);box-shadow:inset 0 2px 0 #fffc,0 4px 0 #b45f00}.pfm .g:active{transform:translateY(3px);box-shadow:0 1px 0 #b45f00}</style><section class="pfm"><h3>🎮 More free games</h3><div class="r"><a class="c" href="../gomoku-game-fivefield/"><span class="i"><img src="../gomoku-game-fivefield/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Fivefield Gomoku</span></a><a class="c" href="../reversi-game-flipside/"><span class="i"><img src="../reversi-game-flipside/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Flipside Reversi</span></a><a class="c" href="../checkers-game-hopsquare/"><span class="i"><img src="../checkers-game-hopsquare/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Hopsquare Checkers</span></a><a class="c" href="../ludo-game-pawnrush/"><span class="i"><img src="../ludo-game-pawnrush/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Pawnrush Ludo</span></a><a class="c" href="../nonogram-picross-pixelpeek/"><span class="i"><img src="../nonogram-picross-pixelpeek/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Pixelpeek Nonogram</span></a><a class="c" href="../box-pusher-puzzle-crateyard/"><span class="i"><img src="../box-pusher-puzzle-crateyard/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Crateyard</span></a><a class="c" href="../daily-word-ladder/"><span class="i"><img src="../daily-word-ladder/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Rungle</span></a><a class="c" href="../penalty-shootout-game-bendkick/"><span class="i"><img src="../penalty-shootout-game-bendkick/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Bendkick</span></a><a class="c" href="../sudoku-daily-gridleaf/"><span class="i"><img src="../sudoku-daily-gridleaf/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Gridleaf Sudoku</span></a><a class="c" href="../bubble-shooter-ricobubble/"><span class="i"><img src="../bubble-shooter-ricobubble/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Ricobubble</span></a></div><a class="g" href="../">▶ All 38 games</a></section><!--/PF-MORE-->
+
+<script>
+const SLUG="mancala-game-seedstone";
+// p: 0-5 P0 pits (left->right), 6 P0 store, 7-12 P1 pits, 13 P1 store. Sow counter-clockwise.
+const MC={
+ init(){const p=Array(14).fill(4);p[6]=0;p[13]=0;return{p,turn:0,last:-1,trace:[],extra:false,cap:null}},
+ moves(s){const L=[];if(MC.over(s.p))return L;const o=s.turn*7;for(let i=0;i<6;i++)if(s.p[o+i])L.push(i);return L},
+ over(p){let a=0,b=0;for(let i=0;i<6;i++){a+=p[i];b+=p[7+i]}return a===0||b===0},
+ play(s,pit){const p=s.p.slice(),me=s.turn,idx=me*7+pit;let n=p[idx];p[idx]=0;let i=idx;const trace=[];const skip=me?6:13;
+  while(n>0){i=(i+1)%14;if(i===skip)continue;p[i]++;n--;trace.push(i)}
+  const store=me?13:6;let extra=i===store,cap=null;
+  if(!extra&&i>=me*7&&i<me*7+6&&p[i]===1&&p[12-i]>0){const g=p[12-i]+1;cap={from:i,opp:12-i,n:g};p[store]+=g;p[i]=0;p[12-i]=0}
+  let nt=extra?me:1-me;
+  if(MC.over(p)){for(let k=0;k<6;k++){p[6]+=p[k];p[k]=0;p[13]+=p[7+k];p[7+k]=0}}
+  return{p,turn:nt,last:idx,trace,extra,cap,start:idx,from:s.p}},
+ result(s){if(!MC.over(s.p))return null;const a=s.p[6],b=s.p[13];if(a===b)return{w:-1,t:'A tie – '+a+' seeds each.'};return{w:a>b?0:1,t:(a>b?'Bottom':'Top')+' player wins '+Math.max(a,b)+' to '+Math.min(a,b)+'.'}},
+ ev(p,me){const o=me*7,q=(1-me)*7;let v=(p[o+6]-p[q+6])*10;for(let i=0;i<6;i++){v+=(p[o+i]-p[q+i])*.8}return v},
+ ab(s,me,d,a,b){if(MC.over(s.p)){const x=s.p[me*7+6]-s.p[(1-me)*7+6];return x*100}if(d===0)return MC.ev(s.p,me);const L=MC.moves(s);if(MC.tk++%800===0&&Date.now()>MC.dl)MC.stop=true;if(MC.stop)return 0;
+  const max=s.turn===me;let v=max?-1e9:1e9;const ord=L.slice().reverse();for(const m of ord){const r=MC.ab(MC.play(s,m),me,d-1,a,b);if(max){if(r>v)v=r;if(v>a)a=v}else{if(r<v)v=r;if(v<b)b=v}if(a>=b)break}return v},
+ pick(s,level){const L=MC.moves(s);if(L.length===1)return L[0];const me=s.turn;
+  if(level===0){if(Math.random()<.5)return L[Math.random()*L.length|0];const ex=L.filter(m=>MC.play(s,m).extra);if(ex.length)return ex[0]}
+  const maxd=[2,6,12][level];MC.dl=Date.now()+[200,500,1400][level]*(MC.ts||1);MC.stop=false;MC.tk=0;let best=L[0];
+  for(let d=1;d<=maxd;d++){let bv=-1e9,bm=L[0];for(const m of L){const v=MC.ab(MC.play(s,m),me,d-1,-1e9,1e9)+Math.random()*(level===0?4:.01);if(MC.stop)break;if(v>bv){bv=v;bm=m}}if(MC.stop)break;best=bm}
+  return best}};
+const G={aspect:1.4,cfg:{levels:['Easy','Medium','Hard'],sides:['Bottom (first)','Top (second)']},aiDelay:400,
+ np:()=>2,names:()=>['Bottom','Top'],
+ init:()=>MC.init(),moves:s=>MC.moves(s),play:(s,m)=>MC.play(s,m),result:s=>MC.result(s),
+ status(s){return(s.turn?'Top':'Bottom')+(s.extra?': extra turn!':' to move')},
+ sync(s,ui){ui.anim=null;ui.shown=s.p.slice()},
+ onMove(prev,m,nx,ui){const n=nx.trace.length,per=170;ui.anim={t0:performance.now(),from:prev.p.slice(),startIdx:nx.start,trace:nx.trace,per,cap:nx.cap,to:nx.p};ui.capNow=!!nx.cap;ui.live=true;const ms=n*per+(nx.cap?450:0)+100;setTimeout(()=>{ui.live=false;SH.dirty=true},ms+60);return ms},
+ ai(s,level,done){setTimeout(()=>done(MC.pick(s,level)),30)},
+ click(x,y,s,ui,sh,mv){const g=geo(sh.W,sh.H);for(const m of mv){const idx=s.turn*7+m;const c=pitC(g,idx);if(Math.hypot(x-c.x,y-c.y)<g.pr*1.15){sh.move(m);return}}},
+ draw(ctx,W,H,s,ui){drawMc(ctx,W,H,s,ui)}};
+function geo(W,H){const m=W*.03,sw=W*.105,gap=W*.012,bw=W-2*m;const pr=100;const x0=m+sw+gap*2;const cw=(bw-2*sw-4*gap)/6;return{W,H,m,sw,pr:Math.min(cw*.47,H*.2),cw,x0,rowT:H*.3,rowB:H*.7}}
+function pitC(g,idx){if(idx<6)return{x:g.x0+g.cw*(idx+.5),y:g.rowB};if(idx<13&&idx>6)return{x:g.x0+g.cw*((12-idx)+.5),y:g.rowT};return{x:0,y:0}}
+function storeC(g,idx){return idx===6?{x:g.W-g.m-g.sw/2,y:g.H/2}:{x:g.m+g.sw/2,y:g.H/2}}
+let _mbg=null,_mk='';
+function mcBg(W,H){const k=W+'x'+H+'_'+(devicePixelRatio||1);if(_mk===k)return _mbg;const d=Math.min(devicePixelRatio||1,2),c=document.createElement('canvas');c.width=Math.round(W*d);c.height=Math.round(H*d);const x=c.getContext('2d');x.scale(d,d);const g=geo(W,H);
+ let gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#7a3b8f');gr.addColorStop(1,'#4a1f66');x.fillStyle=gr;x.beginPath();x.roundRect(0,0,W,H,16);x.fill();
+ x.fillStyle='rgba(255,255,255,.07)';for(let i=0;i<9;i++){x.beginPath();x.arc(W*(i*.13+.05),H*(.2+.6*((i*37)%10)/10),H*.05,0,7);x.fill()}
+ const hole=(cx,cy,rx,ry)=>{let h=x.createRadialGradient(cx,cy-ry*.3,ry*.1,cx,cy,ry*1.1);h.addColorStop(0,'#1c0a2a');h.addColorStop(1,'#3a1650');x.fillStyle=h;x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,7);x.fill();x.strokeStyle='rgba(255,255,255,.18)';x.lineWidth=2;x.stroke()};
+ for(let i=0;i<6;i++){const a=pitC(g,i),b=pitC(g,12-i);hole(a.x,a.y,g.pr,g.pr);hole(b.x,b.y,g.pr,g.pr)}
+ for(const id of[6,13]){const c=storeC(g,id);hole(c.x,c.y,g.sw*.46,H*.4)}
+ x.fillStyle='rgba(255,255,255,.55)';x.font='bold '+Math.round(H*.04)+'px system-ui,sans-serif';x.textAlign='center';x.fillText('TOP',W/2,H*.09);x.fillText('BOTTOM',W/2,H*.95);
+ _mk=k;return _mbg=c}
+const SEEDC=['#ff7a59','#ffd166','#4ee3c1','#7bb6ff','#ff9ee3','#c6f26b'];
+function seedsIn(ctx,cx,cy,rx,ry,n,id,sc){const cols=n;for(let i=0;i<Math.min(n,40);i++){const a=(i*2.399+id*1.7),r=Math.sqrt((i+.5)/Math.min(n,40))*.78;let x=cx+Math.cos(a)*r*rx,y=cy+Math.sin(a)*r*ry;const R=Math.max(3,Math.min(rx,ry)*.25*(sc||1));const g=ctx.createRadialGradient(x-R*.3,y-R*.3,R*.1,x,y,R);const c=SEEDC[(i+id)%6];g.addColorStop(0,'#fff');g.addColorStop(.35,c);g.addColorStop(1,c);ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,R,0,7);ctx.fill();ctx.strokeStyle='rgba(0,0,0,.25)';ctx.lineWidth=1;ctx.stroke()}}
+function drawMc(ctx,W,H,s,ui){const g=geo(W,H),now=performance.now();ctx.drawImage(mcBg(W,H),0,0,W,H);let p=s.p;const an=ui.anim;let hl=-1,pop=-1;
+ if(an){const el=now-an.t0,steps=Math.floor(el/an.per),n=an.trace.length;p=an.from.slice();p[an.startIdx]=0;const k=Math.min(n,steps+ (el%an.per>an.per*.3?1:0));for(let i=0;i<k;i++)p[an.trace[i]]++;if(k>0)pop=an.trace[k-1];if(el>=n*an.per){if(an.cap&&el<n*an.per+450){const t=(el-n*an.per)/450;p=an.from.slice();p[an.startIdx]=0;for(const q of an.trace)p[q]++;hl=an.cap.from;ctx.fillStyle='rgba(255,230,120,'+(.5*(1-t))+')';const a=pitC(g,an.cap.from),b=pitC(g,an.cap.opp);ctx.beginPath();ctx.arc(a.x,a.y,g.pr*1.2,0,7);ctx.arc(b.x,b.y,g.pr*1.2,0,7);ctx.fill()}else{ui.anim=null;p=s.p}}else if(false){}}
+ const mv=SH.hist.length&&SH.ctl[s.turn]==='h'&&!SH.over&&!an?movesOf(s):[];const pulse=.5+.5*Math.sin(now/260);
+ for(const m of mv){const c=pitC(g,s.turn*7+m);ctx.strokeStyle='rgba(255,230,120,'+(.45+.45*pulse)+')';ctx.lineWidth=3;ctx.beginPath();ctx.arc(c.x,c.y,g.pr*1.08,0,7);ctx.stroke()}
+ if(s.last>=0&&!an){const c=s.last===6||s.last===13?storeC(g,s.last):pitC(g,s.last);ctx.strokeStyle='rgba(255,255,255,.35)';ctx.setLineDash([4,4]);ctx.lineWidth=2;ctx.beginPath();ctx.arc(c.x,c.y,g.pr*1.08,0,7);ctx.stroke();ctx.setLineDash([])}
+ const font='bold '+Math.round(g.pr*.5)+'px system-ui,sans-serif';
+ for(let i=0;i<14;i++){const isS=i===6||i===13;const c=isS?storeC(g,i):pitC(g,i);const rx=isS?g.sw*.46:g.pr,ry=isS?H*.4:g.pr;let sc=1;if(i===pop)sc=1.12;seedsIn(ctx,c.x,c.y,rx,ry,p[i],i,sc);
+  ctx.font=font;ctx.textAlign='center';ctx.textBaseline='middle';const ly=isS?c.y+ry+H*.0:(i<6?c.y+g.pr+H*.045:c.y-g.pr-H*.045);if(!isS){ctx.fillStyle='rgba(0,0,0,.5)';ctx.beginPath();ctx.arc(c.x,ly,g.pr*.28,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold '+Math.round(g.pr*.38)+'px system-ui';ctx.fillText(p[i],c.x,ly+1)}else{ctx.fillStyle='#fff';ctx.shadowColor='#000';ctx.shadowBlur=4;ctx.font='bold '+Math.round(g.pr*.8)+'px system-ui';ctx.fillText(p[i],c.x,c.y);ctx.shadowBlur=0}}
+ ui.live=!!mv.length||!!an}
+
+const PF={k:'pf-'+SLUG+'-',get(k,d){try{const v=localStorage.getItem(PF.k+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(PF.k+k,JSON.stringify(v))}catch(e){}},
+ muted:false,ac:null,
+ tone(f,d,type,vol,delay){if(PF.muted)return;try{if(!PF.ac)PF.ac=new(window.AudioContext||window.webkitAudioContext)();const c=PF.ac;if(c.state==='suspended')c.resume();const o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.value=f;const t=c.currentTime+(delay||0);g.gain.setValueAtTime(vol||.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}};
+PF.muted=PF.get('muted',false);
+const $=id=>document.getElementById(id);
+(function(){const b=$('mute');const u=()=>{b.textContent=PF.muted?'\u{1F507}':'\u{1F50A}'};u();b.onclick=()=>{PF.muted=!PF.muted;PF.set('muted',PF.muted);u();if(!PF.muted)PF.tone(660,.1)}})();
+const SH={opts:Object.assign({mode:'ai',level:1,human:0,np:2},PF.get('opts',{})),hist:[],ctl:[],tok:0,busy:0,dirty:true,over:false,ui:{},W:300,H:300,moves:[]};
+const cv=$('cv'),cx=cv.getContext('2d');
+const cur=()=>SH.hist[SH.hist.length-1];
+let _mc=null,_ms=null;
+function movesOf(s){if(_ms!==s){_ms=s;_mc=G.moves(s)}return _mc}
+function fit(){const wc=$('wrap'),wcs=getComputedStyle(wc),w=Math.min(wc.clientWidth-parseFloat(wcs.paddingLeft)-parseFloat(wcs.paddingRight),640),hAvail=Math.max(260,innerHeight-250);let W=Math.min(w,hAvail*G.aspect),H=W/G.aspect;W=Math.floor(W);H=Math.floor(H);const d=Math.min(devicePixelRatio||1,2);cv.style.width=W+'px';cv.style.height=H+'px';cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);SH.W=W;SH.H=H;SH.dirty=true}
+addEventListener('resize',fit);
+function rec(){return PF.get('rec',{w:0,l:0,d:0})}
+function showRec(){const r=rec();$('rec').textContent='Your record vs computer: '+r.w+' W · '+r.l+' L · '+r.d+' D'}
+function names(){return G.names(SH.opts)}
+function updateUI(){const s=cur();const r=G.result(s);let t=r?r.t:G.status(s,SH.opts);if(!r&&SH.ctl[s.turn]==='a')t+=' · thinking…';$('st').textContent=t;$('undo').disabled=!canUndo()}
+function canUndo(){return undoIdx()>=0&&!SH.pending}
+function undoIdx(){const h=SH.hist;for(let i=h.length-2;i>=0;i--){const s=h[i];if(SH.ctl[s.turn]==='h'&&(!G.canUndoTo||G.canUndoTo(s)))return i;if(SH.opts.mode==='2p')break}return -1}
+function undo(){const i=undoIdx();if(i<0)return;SH.tok++;SH.hist.length=i+1;SH.over=false;SH.busy=0;$('endov').classList.add('hide');G.sync(cur(),SH.ui,SH.opts);PF.tone(400,.06);after(true)}
+
+function confetti(delay){setTimeout(()=>{if(!SH.over)return;const c=document.createElement('canvas'),d=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight;c.width=W*d;c.height=H*d;c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40';document.body.appendChild(c);const x=c.getContext('2d');x.scale(d,d);
+ const cols=['#ffd046','#ff5d7a','#4fd1a5','#5aa8ff','#c78bff','#fff'];const P=[];for(let i=0;i<110;i++)P.push({x:W/2+(Math.random()-.5)*W*.3,y:H*.42,vx:(Math.random()-.5)*11,vy:-Math.random()*13-3,r:Math.random()*6.28,vr:(Math.random()-.5)*.4,s:5+Math.random()*6,c:cols[i%6]});
+ let t0=performance.now();(function f(t){const k=(t-t0)/2200;x.clearRect(0,0,W,H);if(k>=1||document.hidden){c.remove();return}x.globalAlpha=Math.min(1,(1-k)*2);for(const p of P){p.vy+=.32;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/3,p.s,p.s*.6);x.restore()}requestAnimationFrame(f)})(t0)},delay)}
+function finish(r){if(SH.over)return;SH.over=true;const ai=SH.opts.mode==='ai';let title,msg;
+ if(r.w<0){title='🤝 Draw';msg=r.t;if(ai){const x=rec();x.d++;PF.set('rec',x)}}
+ else if(ai){const win=SH.ctl[r.w]==='h';title=win?'🎉 You win!':'😅 Computer wins';msg=r.t;const x=rec();win?x.w++:x.l++;PF.set('rec',x);setTimeout(()=>win?[523,659,784,1046].forEach((f,i)=>PF.tone(f,.2,'triangle',.12,i*.12)):[392,330,262].forEach((f,i)=>PF.tone(f,.25,'sine',.1,i*.15)),SH.busy-performance.now()+200)}
+ else{title='🎉 '+names()[r.w]+' wins!';msg=r.t;setTimeout(()=>[523,659,784,1046].forEach((f,i)=>PF.tone(f,.2,'triangle',.12,i*.12)),300)}
+ if(title.indexOf('🎉')===0)confetti(Math.max(500,SH.busy-performance.now()+350));showRec();$('endt').textContent=title;$('endm').textContent=msg;setTimeout(()=>{if(SH.over)$('endov').classList.remove('hide')},Math.max(700,SH.busy-performance.now()+500))}
+function after(noAI){SH.dirty=true;updateUI();const s=cur(),r=G.result(s);if(r){finish(r);return}if(!noAI||true){if(SH.ctl[s.turn]==='a')sched()}}
+function sched(){const my=SH.tok,s=cur();const wait=Math.max(G.aiDelay||450,SH.busy-performance.now()+120);setTimeout(()=>{if(my!==SH.tok||SH.over)return;SH.pending=true;let done=false;G.ai(s,SH.opts.level,m=>{if(done||my!==SH.tok)return;done=true;SH.pending=false;if(m===null||m===undefined){SH.pending=false;return}doMove(m)});},wait)}
+function doMove(m){const prev=cur();if(G.result(prev))return;const nx=G.play(prev,m);SH.tok++;SH.hist.push(nx);SH.ui.capNow=false;const ms=G.onMove?G.onMove(prev,m,nx,SH.ui,SH.opts):0;SH.busy=performance.now()+(ms||0);PF.tone(SH.ui.capNow?300:520,.07,'triangle',.1);if(SH.ui.capNow)PF.tone(220,.12,'square',.05,.04);after()}
+SH.move=doMove;
+function start(mode){SH.opts.mode=mode;PF.set('opts',SH.opts);const np=G.np?G.np(SH.opts):2;SH.ctl=[];for(let i=0;i<np;i++)SH.ctl.push(mode==='ai'&&i!==SH.opts.human?'a':'h');
+ SH.tok++;SH.over=false;SH.busy=0;SH.pending=false;SH.ui={};SH.hist=[G.init(SH.opts)];G.sync(cur(),SH.ui,SH.opts);$('startov').classList.add('hide');$('endov').classList.add('hide');showRec();fit();after()}
+cv.addEventListener('pointerdown',e=>{if(SH.over||!SH.hist.length)return;const s=cur();if(SH.ctl[s.turn]!=='h'||performance.now()<SH.busy||SH.pending)return;const r=cv.getBoundingClientRect();G.click(e.clientX-r.left,e.clientY-r.top,s,SH.ui,SH,movesOf(s));SH.dirty=true;e.preventDefault()});
+function loop(){if(SH.hist.length&&(SH.dirty||performance.now()<SH.busy+60||SH.ui.live)){SH.dirty=false;cx.clearRect(0,0,SH.W,SH.H);G.draw(cx,SH.W,SH.H,cur(),SH.ui,SH);}requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)SH.dirty=true});
+function seg(id,list,key,fmt){const el=$(id);if(!el)return;el.innerHTML='';list.forEach((v,i)=>{const b=document.createElement('button');b.textContent=fmt?fmt(v,i):v;const val=(typeof v==='number'&&key==='np')?v:i;b.className=SH.opts[key]===val?'on':'';b.onclick=()=>{SH.opts[key]=val;seg(id,list,key,fmt)};el.appendChild(b)})}
+function buildMenu(){const c=G.cfg;seg('lv',c.levels,'level');if(c.sides)seg('sd',c.sides,'human');else $('sdrow').style.display='none';if(c.nps)seg('npb',c.nps,'np',v=>v+' players');else $('nprow').style.display='none';
+ $('pvc').onclick=()=>start('ai');$('pvp').onclick=()=>start('2p')}
+$('undo').onclick=undo;$('new').onclick=()=>start(SH.opts.mode);$('menu').onclick=()=>{buildMenu();$('startov').classList.remove('hide')};
+$('again').onclick=()=>start(SH.opts.mode);$('review').onclick=()=>$('endov').classList.add('hide');
+document.addEventListener('keydown',e=>{if((e.key==='z'||e.key==='u')&&!e.metaKey&&!e.ctrlKey)undo()});
+buildMenu();showRec();SH.hist=[G.init(SH.opts)];SH.ctl=['h','h','h','h'];G.sync(cur(),SH.ui,SH.opts);fit();
+if(window.__pfTest)window.__pfTest(SH);
+
+</script></body></html>

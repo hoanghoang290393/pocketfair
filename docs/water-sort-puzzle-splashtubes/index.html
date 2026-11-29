@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Splashtubes – Free Online Water Sort Puzzle Game, No Download</title>
+<meta name="description" content="Splashtubes: free water sort puzzle. Pour coloured liquid between tubes until each holds one colour. Endless solvable levels, undo and extra tube. No sign-up.">
+<link rel="canonical" href="https://hoanghoang290393.github.io/pocketfair/water-sort-puzzle-splashtubes/">
+<meta property="og:title" content="Splashtubes – Free Online Water Sort Puzzle Game">
+<meta property="og:description" content="Splashtubes: free water sort puzzle. Pour coloured liquid between tubes until each holds one colour. Endless solvable levels, undo and extra tube. No sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hoanghoang290393.github.io/pocketfair/water-sort-puzzle-splashtubes/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Splashtubes", "genre": "Water Sort Puzzle", "gamePlatform": "Web browser", "applicationCategory": "Game", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/json" id="pf-meta">{"name": "Splashtubes", "slug": "water-sort-puzzle-splashtubes", "genre": "Puzzle", "ages": "all ages", "blurb": "Pour colours between tubes until every tube holds one colour", "emoji": "🧪", "color": "#9b5de5"}</script>
+<style>
+:root{--bg:#1a1040;--fg:#f6f0ff;--card:#2a1b5e;--acc:#9b5de5;--acc2:#ffd23f;--mut:#bba6ee;--line:#47328f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+.top{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+.top a{color:var(--mut);text-decoration:none;font-size:14px;white-space:nowrap}
+.top h1{flex:1;margin:0;font-size:clamp(14px,4.6vw,19px);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;padding:8px 14px;min-height:42px;touch-action:manipulation}
+button:hover{border-color:var(--acc)}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+button:disabled{opacity:.4;cursor:default}
+#mute{padding:6px 10px;min-height:40px}
+.how{max-width:560px;margin:18px auto 0;padding:0 16px 24px;color:var(--mut)}
+.how h2{font-size:17px;color:var(--fg);margin:0 0 6px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
+.ov.hide{display:none}
+.dlg{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px;max-width:380px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5);max-height:92vh;overflow:auto}
+.dlg h2{margin:0 0 6px;font-size:26px}.dlg p{margin:6px 0 14px;color:var(--mut)}
+.dlg button{margin:4px}
+.bar{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.bar button{padding:6px 10px;min-height:38px;font-size:14px}
+.hud{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:14px;margin:4px 2px 6px}.hud b{color:var(--fg)}
+body{padding-bottom:env(safe-area-inset-bottom)}
+canvas{display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+
+button{min-height:44px;min-width:44px}.bar button,.row button,#mute{min-height:44px;min-width:44px}
+</style></head><body>
+<div class="top"><a href="../">← Pocketfair</a><h1>Splashtubes</h1><button id="mute" aria-label="Sound">🔊</button></div>
+<div id="app" style="max-width:560px;margin:0 auto;padding:6px 10px 0">
+<div class="hud"><button id="prev" style="min-height:44px;min-width:44px;padding:4px 12px">◀</button><span style="font-size:18px">Level <b id="lv">1</b></span><button id="next" style="min-height:44px;min-width:44px;padding:4px 12px">▶</button></div>
+<div class="hud"><span>Moves <b id="mv">0</b></span><span>Best <b id="bst">–</b></span></div>
+<div id="wrap" style="width:100%"><canvas id="cv" style="margin:0 auto"></canvas></div>
+<div class="bar"><button id="undo">↶ Undo</button><button id="reset">⟲ Restart</button><button id="addt">➕ Extra tube</button><button id="hint">💡 Hint</button><button id="menu">☰ Levels</button></div>
+</div>
+<div class="ov" id="startov"><div class="dlg"><h2>🧪 Splashtubes</h2><p>Pour the liquids until every tube holds just one colour. Tap a tube, then tap where to pour!</p><button class="pri" id="go" style="font-size:18px;padding:12px 26px">▶ Play</button></div></div>
+<div class="ov hide" id="winov"><div class="dlg"><h2>🌈 Sorted!</h2><p id="winmsg"></p><button class="pri" id="nxt">Next level</button><button id="rep">Replay</button></div></div>
+<div class="ov hide" id="menuov"><div class="dlg"><h2>Levels</h2><div id="lvgrid" style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px"></div><button id="mclose" style="margin-top:12px">Close</button></div></div>
+
+<section class="how"><h2>How to play Splashtubes</h2><p>Each tube holds up to four layers of coloured liquid. Tap a tube to pick it up, then tap another tube to pour the top colour into it. You can only pour onto the same colour or into an empty tube, and only if there is room. Sort the liquid until every tube is full of a single colour. Stuck? Undo as many moves as you like, restart the level, add one extra empty tube, or ask for a hint. Every level is checked by a solver so it can always be finished, and the levels get bigger as you go.</p></section>
+<!--PF-MORE--><style>.pfm{max-width:940px;margin:28px auto;padding:16px 0 12px;border-radius:24px;background:linear-gradient(160deg,#4a1fa8,#2a1272);border:3px solid #ffffff44;box-shadow:0 6px 0 #0004,0 12px 24px #0004;color:#fff;font:15px/1.4 system-ui,sans-serif;overflow:hidden}.pfm h3{margin:0 16px 4px;font:900 1.2rem/1.2 ui-rounded,'SF Pro Rounded','Arial Rounded MT Bold','Trebuchet MS',system-ui,sans-serif;text-shadow:0 2px 0 #1a0b4d}.pfm .r{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:12px 16px 14px;scroll-snap-type:x proximity}.pfm .r::-webkit-scrollbar{display:none}.pfm a.c{flex:0 0 132px;scroll-snap-align:start;text-decoration:none;color:#fff;transition:transform .18s}.pfm a.c:hover{transform:translateY(-4px)}.pfm a.c:active{transform:scale(.95)}.pfm .i{display:block;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:2.5px solid #ffffff55;box-shadow:0 4px 0 #0004}.pfm .i img{display:block;width:100%;height:100%;object-fit:cover}.pfm .i span{display:flex;align-items:center;justify-content:center;height:100%;font-size:2.4rem}.pfm .n{display:block;margin-top:5px;font:800 .8rem/1.15 ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pfm .g{display:inline-block;margin:0 16px;padding:11px 22px;border-radius:15px;text-decoration:none;font:900 .95rem ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif;color:#4a2300;background:linear-gradient(#fff08a,#ffc21a 55%,#ff9d00);box-shadow:inset 0 2px 0 #fffc,0 4px 0 #b45f00}.pfm .g:active{transform:translateY(3px);box-shadow:0 1px 0 #b45f00}</style><section class="pfm"><h3>🎮 More free games</h3><div class="r"><a class="c" href="../match-3-garden-bloomburst/"><span class="i"><img src="../match-3-garden-bloomburst/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Bloomburst</span></a><a class="c" href="../block-puzzle-9x9-cratefit/"><span class="i"><img src="../block-puzzle-9x9-cratefit/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Cratefit</span></a><a class="c" href="../box-pusher-puzzle-crateyard/"><span class="i"><img src="../box-pusher-puzzle-crateyard/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Crateyard</span></a><a class="c" href="../pipe-puzzle-flowfix/"><span class="i"><img src="../pipe-puzzle-flowfix/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Flowfix Pipes</span></a><a class="c" href="../counting-game-for-kids/"><span class="i"><img src="../counting-game-for-kids/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Pop and Count</span></a><a class="c" href="../minesweeper-no-guess-gemsweep/"><span class="i"><img src="../minesweeper-no-guess-gemsweep/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Gemsweep Minesweeper</span></a><a class="c" href="../solitaire-classic-foxdeck/"><span class="i"><img src="../solitaire-classic-foxdeck/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Foxdeck Solitaire</span></a><a class="c" href="../drift-racing-game-skidloop/"><span class="i"><img src="../drift-racing-game-skidloop/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Skidloop</span></a><a class="c" href="../snake-game-bloomtail/"><span class="i"><img src="../snake-game-bloomtail/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Bloomtail</span></a><a class="c" href="../space-shooter-comet-corps/"><span class="i"><img src="../space-shooter-comet-corps/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Comet Corps</span></a></div><a class="g" href="../">▶ All 38 games</a></section><!--/PF-MORE-->
+<script>
+
+const SLUG="water-sort-puzzle-splashtubes";
+const store={get(k,d){try{const v=localStorage.getItem('pf-'+SLUG+'-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('pf-'+SLUG+'-'+k,JSON.stringify(v))}catch(e){}}};
+let muted=store.get('mute',false),AC=null;
+function snd(f,d,t,v,when){if(muted)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain(),t0=AC.currentTime+(when||0);o.type=t||'sine';o.frequency.setValueAtTime(f,t0);g.gain.setValueAtTime(v||.12,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+(d||.08));o.connect(g);g.connect(AC.destination);o.start(t0);o.stop(t0+(d||.08)+.02)}catch(e){}}
+
+const FX=(function(){let cv,x,ps=[],run=false;function init(){cv=document.createElement('canvas');cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50';document.body.appendChild(cv);x=cv.getContext('2d')}
+function size(){const d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;x.setTransform(d,0,0,d,0,0)}
+function loop(){x.clearRect(0,0,innerWidth,innerHeight);for(const p of ps){p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l--;x.save();x.globalAlpha=Math.min(1,p.l/20);x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;if(p.round){x.beginPath();x.arc(0,0,p.s/2,0,7);x.fill()}else x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}ps=ps.filter(p=>p.l>0);if(ps.length)requestAnimationFrame(loop);else{run=false;x.clearRect(0,0,innerWidth,innerHeight)}}
+function add(n,ox,oy,o){if(!cv)init();size();o=o||{};const cols=o.cols||['#ff5d8f','#ffd23f','#3ddc97','#4cc9f0','#b388ff'];for(let i=0;i<n;i++){const a=Math.random()*6.283,v=(o.v||7)*(.4+Math.random());ps.push({x:ox,y:oy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(o.up||4),g:o.g==null?.25:o.g,r:Math.random()*6,vr:(Math.random()-.5)*.4,s:5+Math.random()*7,l:50+Math.random()*40,c:cols[i%cols.length],round:!!o.round})}if(!run){run=true;requestAnimationFrame(loop)}}
+return{burst(x,y,n,o){add(n||24,x,y,o)},confetti(){const w=innerWidth;for(let i=0;i<5;i++)setTimeout(()=>add(30,w*(.15+.175*i),innerHeight*.35,{v:9,up:7}),i*120)}}})();
+function ptr(e,el){const r=el.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+function fitCanvas(cv,w,h){const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(w*d);cv.height=Math.round(h*d);cv.style.width=w+'px';cv.style.height=h+'px';const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);return x}
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+const $=id=>document.getElementById(id);
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function jingle(){[523,659,784,1047].forEach((f,i)=>snd(f,.18,'triangle',.14,i*.1))}
+(function(){const b=document.getElementById('mute');function u(){b.textContent=muted?'🔇':'🔊'}u();b.onclick=()=>{muted=!muted;store.set('mute',muted);u();if(!muted)snd(660,.06)}})();
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&window.onHide)window.onHide()});
+
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const CAP=4;
+function canPour(T,a,b){if(a===b)return false;const A=T[a],B=T[b];if(!A.length||B.length>=CAP)return false;const c=A[A.length-1];return !B.length||B[B.length-1]===c}
+function topRun(A){let k=1;const c=A[A.length-1];while(k<A.length&&A[A.length-1-k]===c)k++;return k}
+function doPour(T,a,b){const A=T[a],B=T[b];const k=Math.min(topRun(A),CAP-B.length);const c=A[A.length-1];for(let i=0;i<k;i++){A.pop();B.push(c)}return{k,c}}
+function isWon(T){for(const t of T){if(!t.length)continue;if(t.length!==CAP)return false;for(const v of t)if(v!==t[0])return false}return true}
+function colorsFor(L){return Math.min(3+Math.floor((L-1)/2),12)}
+function key(T){return T.map(t=>t.join('')).sort().join('|')}
+// DFS solver. returns list of [a,b] or null
+function solveWater(T0,limit){const seen=new Set(),path=[];let nodes=0;limit=limit||60000;
+  function mono(t){return t.length===CAP&&t.every(v=>v===t[0])}
+  function dfs(T){if(isWon(T))return true;if(++nodes>limit)return false;const k=key(T);if(seen.has(k))return false;seen.add(k);
+    const mv=[];for(let a=0;a<T.length;a++){if(!T[a].length||mono(T[a]))continue;const run=topRun(T[a]);const homog=run===T[a].length;
+      for(let b=0;b<T.length;b++){if(!canPour(T,a,b))continue;if(homog&&!T[b].length)continue;
+        let sc=0;if(T[b].length){sc+=3;if(homog)sc+=2;if(T[b].length+run===CAP)sc+=2}else sc-=1;sc+=Math.random()*.5;mv.push([a,b,sc])}}
+    mv.sort((x,y)=>y[2]-x[2]);
+    for(const [a,b] of mv){const T2=T.map(t=>t.slice());doPour(T2,a,b);path.push([a,b]);if(dfs(T2))return true;path.pop();if(nodes>limit)return false}
+    return false}
+  return dfs(T0.map(t=>t.slice()))?path.slice():null}
+function genWater(L){const c=colorsFor(L);for(let att=0;;att++){const rnd=mulberry(L*7777+att*91+3);const pool=[];for(let i=0;i<c;i++)for(let k=0;k<CAP;k++)pool.push(i);
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+  const T=[];for(let i=0;i<c;i++)T.push(pool.slice(i*CAP,(i+1)*CAP));T.push([]);T.push([]);
+  if(T.some(t=>t.every(v=>v===t[0])&&t.length))continue; // no pre-solved tube
+  const sol=solveWater(T,40000);if(sol)return{tubes:T,sol}}}
+
+
+const COLS=['#ff4d6d','#ff9f1c','#ffd23f','#7bd957','#17c3a6','#2ec4f0','#3a6ff2','#7b4dff','#d64dff','#ff7ac8','#a0522d','#aab4c0'];
+let L=store.get('lvl',1),maxL=store.get('maxL',1),T=[],hist=[],sel=-1,moves=0,won=false,extra=false,ctx=null,S={w:300,h:300},geo=[],lift=[],anim=[],stream=null,hintPair=null,solPath=null;
+function setLevel(l){L=Math.max(1,l);store.set('lvl',L);const g=genWater(L);T=g.tubes.map(t=>t.slice());hist=[];sel=-1;moves=0;won=false;extra=false;anim=[];stream=null;hintPair=null;$('mv').textContent=0;$('lv').textContent=L;const b=store.get('best'+L,0);$('bst').textContent=b||'–';$('addt').disabled=false;$('prev').disabled=L<=1;$('next').disabled=L>=maxL;$('undo').disabled=true;layout()}
+function layout(){const W=Math.min($('wrap').clientWidth||340,560),n=T.length;const maxPer=Math.max(3,Math.floor(W/54));const rows=Math.ceil(n/maxPer),per=Math.ceil(n/rows);const tw=Math.min(66,Math.floor(W/per*.72));const lh=tw*.62,th=lh*CAP+tw*.3;const cw=W/per;
+ const H=rows*(th+tw*.7)+tw*.3;S={w:W,h:Math.ceil(H)};ctx=fitCanvas($('cv'),S.w,S.h);geo=[];lift=[];for(let i=0;i<n;i++){const r=Math.floor(i/per),c=i%per;const inRow=Math.min(per,n-r*per);const off=(W-inRow*cw)/2;geo.push({x:off+c*cw+cw/2,y:tw*.55+r*(th+tw*.7)+tw*.4,tw,lh,th});lift.push(0)}}
+function tubeDraw(x,i,now){const g=geo[i],tw=g.tw,lh=g.lh,th=g.th;const tgt=(sel===i||(stream&&stream.a===i))?-tw*.55:0;lift[i]+=(tgt-lift[i])*.3;const X=g.x-tw/2,Y=g.y+lift[i];
+ // shadow
+ x.fillStyle='rgba(0,0,0,.25)';x.beginPath();x.ellipse(g.x,g.y+th+4,tw*.5,tw*.12,0,0,7);x.fill();
+ x.save();x.beginPath();x.moveTo(X,Y);x.lineTo(X,Y+th-tw/2);x.arc(g.x,Y+th-tw/2,tw/2,Math.PI,0,true);x.lineTo(X+tw,Y);x.closePath();x.fillStyle='rgba(255,255,255,.07)';x.fill();x.clip();
+ const t=T[i];const an=anim[i];let p=1;if(an){p=Math.min(1,(now-an.t)/260);if(p>=1)anim[i]=null}
+ let yb=Y+th;for(let k=0;k<t.length;k++){let h=lh;if(an&&k>=t.length-an.n){h=an.dir>0?lh*p:lh*(1-p)}
+   if(an&&an.dir<0&&k>=t.length-an.n){}
+   x.fillStyle=COLS[t[k]];const bt=yb;x.fillRect(X,bt-h-(k===0?0:0),tw,h+.5);if(k===0){x.beginPath();x.arc(g.x,Y+th-tw/2,tw/2,0,Math.PI);x.fill();x.fillRect(X,bt-h-tw/2+tw/2-1,tw,tw/2)}
+   x.fillStyle='rgba(255,255,255,.14)';x.fillRect(X,bt-h,tw,Math.max(1,h*.14));yb-=h}
+ if(an&&an.dir<0){/* leaving layers shrink: draw handled by h above, but source list already reduced; draw ghost */
+   let gy=yb;x.fillStyle=COLS[an.c];x.fillRect(X,gy-lh*an.n*(1-p),tw,lh*an.n*(1-p))}
+ // gloss
+ x.fillStyle='rgba(255,255,255,.2)';x.fillRect(X+tw*.14,Y+tw*.1,tw*.1,th-tw*.6);
+ x.restore();
+ x.strokeStyle=hintPair&&(hintPair[0]===i||hintPair[1]===i)?'#ffd23f':(sel===i?'#fff':'rgba(220,210,255,.75)');x.lineWidth=sel===i||hintPair&&(hintPair[0]===i||hintPair[1]===i)?3.5:2.5;x.beginPath();x.moveTo(X-2,Y-tw*.1);x.lineTo(X,Y);x.lineTo(X,Y+th-tw/2);x.arc(g.x,Y+th-tw/2,tw/2,Math.PI,0,true);x.lineTo(X+tw,Y);x.lineTo(X+tw+2,Y-tw*.1);x.stroke()}
+function draw(now){const x=ctx;x.clearRect(0,0,S.w,S.h);for(let i=0;i<T.length;i++)tubeDraw(x,i,now);
+ if(stream){const p=(now-stream.t)/260;if(p>1)stream=null;else{const a=geo[stream.a],b=geo[stream.b];x.strokeStyle=COLS[stream.c];x.lineWidth=a.tw*.22;x.lineCap='round';x.beginPath();x.moveTo(a.x,a.y+lift[stream.a]-a.tw*.05);x.quadraticCurveTo(b.x,a.y+lift[stream.a]-a.tw*.5,b.x,b.y+lift[stream.b]+a.tw*.1);x.lineTo(b.x,b.y+lift[stream.b]+a.th*(.85-(Math.min(1,p*1.5)*.3)));x.stroke()}}}
+function loop(now){if(ctx)draw(now);requestAnimationFrame(loop)}
+function pourTo(a,b){const now=performance.now();hist.push(T.map(t=>t.slice()));const before=T[b].length;const {k,c}=doPour(T,a,b);anim[a]={t:now,n:k,dir:-1,c};anim[b]={t:now,n:k,dir:1,c};stream={a,b,c,t:now};moves++;$('mv').textContent=moves;$('undo').disabled=false;snd(380+c*25,.2,'sine',.12);snd(520+c*25,.1,'sine',.07,.08);hintPair=null;
+ if(isWon(T))win()}
+function win(){won=true;const bk='best'+L,b=store.get(bk,0);let m='Solved in '+moves+' moves.';if(!b||moves<b){store.set(bk,moves);m+=' 🏆 New best!'}else m+=' Best '+b+'.';if(L+1>maxL){maxL=L+1;store.set('maxL',maxL)}$('next').disabled=false;jingle();
+ setTimeout(()=>{$('winmsg').textContent=m;$('winov').classList.remove('hide');FX.confetti()},700)}
+function pick(i){if(won)return;hintPair=null;if(sel<0){if(T[i].length){sel=i;snd(600,.04)}return}if(sel===i){sel=-1;snd(420,.04);return}
+ if(canPour(T,sel,i)){const a=sel;sel=-1;pourTo(a,i)}else{snd(160,.1,'square',.06);if(T[i].length){sel=i}else sel=-1;const e=$('cv');}}
+const cv=$('cv');cv.addEventListener('pointerdown',e=>{e.preventDefault();const p=ptr(e,cv);let best=-1,bd=1e9;geo.forEach((g,i)=>{const dx=Math.abs(p.x-g.x),dy=p.y-(g.y+g.th/2);if(dx<g.tw*.8&&Math.abs(dy)<g.th*.7){const d=dx+Math.abs(dy)*.3;if(d<bd){bd=d;best=i}}});if(best>=0)pick(best)});
+$('undo').onclick=()=>{if(!hist.length||won)return;T=hist.pop();sel=-1;moves++;$('mv').textContent=moves;$('undo').disabled=!hist.length;anim=[];stream=null;hintPair=null;snd(300,.06)};
+$('reset').onclick=()=>{setLevel(L);snd(450,.05)};
+$('addt').onclick=()=>{if(extra||won)return;extra=true;T.push([]);hist.push(T.slice(0,-1).map(t=>t.slice()).concat([[]]));$('addt').disabled=true;layout();snd(700,.1,'triangle')};
+$('hint').onclick=()=>{if(won)return;const s=solveWater(T,30000);if(s&&s.length){hintPair=s[0];sel=-1;snd(800,.08,'triangle')}else{$('hint').textContent='💡 Try undo';setTimeout(()=>$('hint').textContent='💡 Hint',1500)}};
+$('prev').onclick=()=>setLevel(L-1);$('next').onclick=()=>setLevel(Math.min(L+1,maxL));
+$('nxt').onclick=()=>{$('winov').classList.add('hide');setLevel(L+1)};$('rep').onclick=()=>{$('winov').classList.add('hide');setLevel(L)};
+$('menu').onclick=()=>{const g=$('lvgrid');g.innerHTML='';for(let l=1;l<=Math.max(48,maxL+3);l++){const b=document.createElement('button');b.style.cssText='padding:4px 0;min-height:46px;font-size:15px';const bb=store.get('best'+l,0);b.innerHTML=l+(bb?'<br><span style="font-size:10px;color:#ffd23f">✓</span>':(l>maxL?'<br><span style="font-size:10px">🔒</span>':''));b.disabled=l>maxL;if(l===L)b.className='on';b.onclick=()=>{$('menuov').classList.add('hide');setLevel(l)};g.appendChild(b)}$('menuov').classList.remove('hide')};
+$('mclose').onclick=()=>$('menuov').classList.add('hide');
+$('go').onclick=()=>{$('startov').classList.add('hide');snd(660,.08)};
+addEventListener('resize',layout);if(L>maxL)L=maxL;setLevel(L);requestAnimationFrame(loop);
+
+</script></body></html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gemsweep Minesweeper – Free Online Minesweeper Game, No Download</title>
+<meta name="description" content="Gemsweep: free minesweeper where every board is solvable without guessing. Beginner, intermediate and expert, chording, flags, long-press on touch. No sign-up.">
+<link rel="canonical" href="https://hoanghoang290393.github.io/pocketfair/minesweeper-no-guess-gemsweep/">
+<meta property="og:title" content="Gemsweep Minesweeper – Free Online Minesweeper Game">
+<meta property="og:description" content="Gemsweep: free minesweeper where every board is solvable without guessing. Beginner, intermediate and expert, chording, flags, long-press on touch. No sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hoanghoang290393.github.io/pocketfair/minesweeper-no-guess-gemsweep/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Gemsweep Minesweeper", "genre": "Minesweeper", "gamePlatform": "Web browser", "applicationCategory": "Game", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/json" id="pf-meta">{"name": "Gemsweep Minesweeper", "slug": "minesweeper-no-guess-gemsweep", "genre": "Puzzle", "ages": "8+", "blurb": "Minesweeper where every board can be solved by logic - no guessing", "emoji": "💣", "color": "#16a394"}</script>
+<style>
+:root{--bg:#0c1f24;--fg:#e9fbf8;--card:#143139;--acc:#16a394;--acc2:#ffb703;--mut:#8dc4bd;--line:#245560}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+.top{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+.top a{color:var(--mut);text-decoration:none;font-size:14px;white-space:nowrap}
+.top h1{flex:1;margin:0;font-size:clamp(14px,4.6vw,19px);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;padding:8px 14px;min-height:42px;touch-action:manipulation}
+button:hover{border-color:var(--acc)}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+button:disabled{opacity:.4;cursor:default}
+#mute{padding:6px 10px;min-height:40px}
+.how{max-width:560px;margin:18px auto 0;padding:0 16px 24px;color:var(--mut)}
+.how h2{font-size:17px;color:var(--fg);margin:0 0 6px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
+.ov.hide{display:none}
+.dlg{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px;max-width:380px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5);max-height:92vh;overflow:auto}
+.dlg h2{margin:0 0 6px;font-size:26px}.dlg p{margin:6px 0 14px;color:var(--mut)}
+.dlg button{margin:4px}
+.bar{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.bar button{padding:6px 10px;min-height:38px;font-size:14px}
+.hud{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:14px;margin:4px 2px 6px}.hud b{color:var(--fg)}
+body{padding-bottom:env(safe-area-inset-bottom)}
+canvas{display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+
+button{min-height:44px;min-width:44px}.bar button,.row button,#mute{min-height:44px;min-width:44px}
+</style></head><body>
+<div class="top"><a href="../">← Pocketfair</a><h1>Gemsweep Minesweeper</h1><button id="mute" aria-label="Sound">🔊</button></div>
+<div id="app" style="max-width:560px;margin:0 auto;padding:6px 8px 0">
+<div class="bar" id="diffs"><button data-d="0">Beginner</button><button data-d="1">Intermediate</button><button data-d="2">Expert</button></div>
+<div class="hud"><span>💣 <b id="mc">10</b></span><button id="face" style="min-height:44px;font-size:22px;padding:2px 14px" aria-label="New board">🙂</button><span>⏱ <b id="tm">0:00</b></span></div>
+<div id="wrap" style="width:100%"><canvas id="cv" style="margin:0 auto"></canvas></div>
+<div class="bar"><button id="flagm">🚩 Flag mode: off</button><button id="nb">🔄 New board</button></div>
+<div style="text-align:center;color:var(--mut);font-size:13px" id="msg">Best: <span id="best">–</span></div>
+</div>
+<div class="ov" id="startov"><div class="dlg"><h2>💣 Gemsweep</h2><p>Dig up every safe square. Every board can be solved with logic, so no guessing! Long-press or right-click to flag.</p><button class="pri" data-go="0" style="font-size:18px;padding:12px 26px">▶ Play Beginner</button><br><button data-go="1">Intermediate</button><button data-go="2">Expert</button></div></div>
+<div class="ov hide" id="endov"><div class="dlg"><h2 id="etitle"></h2><p id="emsg"></p><button class="pri" id="again">Play again</button><button id="close">Look at board</button></div></div>
+
+<section class="how"><h2>How to play Gemsweep Minesweeper</h2><p>Clear every safe square without touching a hidden bomb. A number tells you how many of the eight neighbouring squares hold a bomb. Tap or click to dig, and long-press (or right-click, or the flag button) to plant a flag where you know a bomb is. Tap a number that already has enough flags around it to dig all its other neighbours at once, which is called chording. Unlike most minesweeper games, Gemsweep builds every board so that it can be fully solved with pure logic, so you never have to guess. Choose Beginner, Intermediate or Expert and beat your best time.</p></section>
+<!--PF-MORE--><style>.pfm{max-width:940px;margin:28px auto;padding:16px 0 12px;border-radius:24px;background:linear-gradient(160deg,#4a1fa8,#2a1272);border:3px solid #ffffff44;box-shadow:0 6px 0 #0004,0 12px 24px #0004;color:#fff;font:15px/1.4 system-ui,sans-serif;overflow:hidden}.pfm h3{margin:0 16px 4px;font:900 1.2rem/1.2 ui-rounded,'SF Pro Rounded','Arial Rounded MT Bold','Trebuchet MS',system-ui,sans-serif;text-shadow:0 2px 0 #1a0b4d}.pfm .r{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:12px 16px 14px;scroll-snap-type:x proximity}.pfm .r::-webkit-scrollbar{display:none}.pfm a.c{flex:0 0 132px;scroll-snap-align:start;text-decoration:none;color:#fff;transition:transform .18s}.pfm a.c:hover{transform:translateY(-4px)}.pfm a.c:active{transform:scale(.95)}.pfm .i{display:block;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:2.5px solid #ffffff55;box-shadow:0 4px 0 #0004}.pfm .i img{display:block;width:100%;height:100%;object-fit:cover}.pfm .i span{display:flex;align-items:center;justify-content:center;height:100%;font-size:2.4rem}.pfm .n{display:block;margin-top:5px;font:800 .8rem/1.15 ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pfm .g{display:inline-block;margin:0 16px;padding:11px 22px;border-radius:15px;text-decoration:none;font:900 .95rem ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif;color:#4a2300;background:linear-gradient(#fff08a,#ffc21a 55%,#ff9d00);box-shadow:inset 0 2px 0 #fffc,0 4px 0 #b45f00}.pfm .g:active{transform:translateY(3px);box-shadow:0 1px 0 #b45f00}</style><section class="pfm"><h3>🎮 More free games</h3><div class="r"><a class="c" href="../match-3-garden-bloomburst/"><span class="i"><img src="../match-3-garden-bloomburst/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Bloomburst</span></a><a class="c" href="../block-puzzle-9x9-cratefit/"><span class="i"><img src="../block-puzzle-9x9-cratefit/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Cratefit</span></a><a class="c" href="../box-pusher-puzzle-crateyard/"><span class="i"><img src="../box-pusher-puzzle-crateyard/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Crateyard</span></a><a class="c" href="../pipe-puzzle-flowfix/"><span class="i"><img src="../pipe-puzzle-flowfix/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Flowfix Pipes</span></a><a class="c" href="../snake-game-bloomtail/"><span class="i"><img src="../snake-game-bloomtail/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Bloomtail</span></a><a class="c" href="../endless-runner-game-dashling/"><span class="i"><img src="../endless-runner-game-dashling/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Dashling</span></a><a class="c" href="../one-tap-game-glowswing/"><span class="i"><img src="../one-tap-game-glowswing/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Glowswing</span></a><a class="c" href="../ludo-game-pawnrush/"><span class="i"><img src="../ludo-game-pawnrush/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Pawnrush Ludo</span></a><a class="c" href="../gomoku-game-fivefield/"><span class="i"><img src="../gomoku-game-fivefield/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Fivefield Gomoku</span></a><a class="c" href="../chess-game-rookhaven/"><span class="i"><img src="../chess-game-rookhaven/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Rookhaven Chess</span></a></div><a class="g" href="../">▶ All 38 games</a></section><!--/PF-MORE-->
+<script>
+
+const SLUG="minesweeper-no-guess-gemsweep";
+const store={get(k,d){try{const v=localStorage.getItem('pf-'+SLUG+'-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('pf-'+SLUG+'-'+k,JSON.stringify(v))}catch(e){}}};
+let muted=store.get('mute',false),AC=null;
+function snd(f,d,t,v,when){if(muted)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain(),t0=AC.currentTime+(when||0);o.type=t||'sine';o.frequency.setValueAtTime(f,t0);g.gain.setValueAtTime(v||.12,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+(d||.08));o.connect(g);g.connect(AC.destination);o.start(t0);o.stop(t0+(d||.08)+.02)}catch(e){}}
+
+const FX=(function(){let cv,x,ps=[],run=false;function init(){cv=document.createElement('canvas');cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50';document.body.appendChild(cv);x=cv.getContext('2d')}
+function size(){const d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;x.setTransform(d,0,0,d,0,0)}
+function loop(){x.clearRect(0,0,innerWidth,innerHeight);for(const p of ps){p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l--;x.save();x.globalAlpha=Math.min(1,p.l/20);x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;if(p.round){x.beginPath();x.arc(0,0,p.s/2,0,7);x.fill()}else x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}ps=ps.filter(p=>p.l>0);if(ps.length)requestAnimationFrame(loop);else{run=false;x.clearRect(0,0,innerWidth,innerHeight)}}
+function add(n,ox,oy,o){if(!cv)init();size();o=o||{};const cols=o.cols||['#ff5d8f','#ffd23f','#3ddc97','#4cc9f0','#b388ff'];for(let i=0;i<n;i++){const a=Math.random()*6.283,v=(o.v||7)*(.4+Math.random());ps.push({x:ox,y:oy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(o.up||4),g:o.g==null?.25:o.g,r:Math.random()*6,vr:(Math.random()-.5)*.4,s:5+Math.random()*7,l:50+Math.random()*40,c:cols[i%cols.length],round:!!o.round})}if(!run){run=true;requestAnimationFrame(loop)}}
+return{burst(x,y,n,o){add(n||24,x,y,o)},confetti(){const w=innerWidth;for(let i=0;i<5;i++)setTimeout(()=>add(30,w*(.15+.175*i),innerHeight*.35,{v:9,up:7}),i*120)}}})();
+function ptr(e,el){const r=el.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+function fitCanvas(cv,w,h){const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(w*d);cv.height=Math.round(h*d);cv.style.width=w+'px';cv.style.height=h+'px';const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);return x}
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+const $=id=>document.getElementById(id);
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function jingle(){[523,659,784,1047].forEach((f,i)=>snd(f,.18,'triangle',.14,i*.1))}
+(function(){const b=document.getElementById('mute');function u(){b.textContent=muted?'🔇':'🔊'}u();b.onclick=()=>{muted=!muted;store.set('mute',muted);u();if(!muted)snd(660,.06)}})();
+document.addEventListener('visibilitychange',()=>{if(document.hidden){window.__hidAt=Date.now();if(window.onHide)window.onHide()}else if(window.__hidAt){if(t0)t0+=Date.now()-window.__hidAt;window.__hidAt=0}});
+
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function makeNb(w,h){const nb=[];for(let r=0;r<h;r++)for(let c=0;c<w;c++){const a=[];for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){if(!dr&&!dc)continue;const rr=r+dr,cc=c+dc;if(rr>=0&&cc>=0&&rr<h&&cc<w)a.push(rr*w+cc)}nb.push(a)}return nb}
+// mines: Uint8Array. returns {st, unres, bad}; st: 0 unknown,1 revealed,2 deduced mine
+function solveBoard(mines,w,h,nb,start){
+  const n=w*h,st=new Uint8Array(n),num=new Uint8Array(n);
+  for(let i=0;i<n;i++){let k=0;for(const j of nb[i])k+=mines[j];num[i]=k}
+  const stack=[];let bad=0;
+  function reveal(i){if(st[i]!==0)return;if(mines[i]){bad++;return}stack.push(i);while(stack.length){const k=stack.pop();if(st[k]!==0)continue;st[k]=1;if(num[k]===0)for(const j of nb[k])if(st[j]===0&&!mines[j])stack.push(j)}}
+  reveal(start);
+  let prog=true;
+  while(prog){prog=false;const cons=[];
+    for(let i=0;i<n;i++){if(st[i]!==1||num[i]===0)continue;let unk=[],fl=0;for(const j of nb[i]){if(st[j]===0)unk.push(j);else if(st[j]===2)fl++}
+      if(!unk.length)continue;const rem=num[i]-fl;
+      if(rem===0){for(const j of unk)reveal(j);prog=true}
+      else if(rem===unk.length){for(const j of unk)st[j]=2;prog=true}
+      else cons.push({c:unk,rem})}
+    if(prog)continue;
+    // subset rule
+    const by=new Map();cons.forEach((q,ix)=>{for(const j of q.c){let l=by.get(j);if(!l){l=[];by.set(j,l)}l.push(ix)}});
+    for(let ai=0;ai<cons.length&&!prog;ai++){const a=cons[ai];const cand=by.get(a.c[0]);
+      for(const bi of cand){if(bi===ai)continue;const b=cons[bi];if(b.c.length<=a.c.length)continue;
+        let sub=true;for(const j of a.c){if(b.c.indexOf(j)<0){sub=false;break}}if(!sub)continue;
+        const d=b.c.filter(j=>a.c.indexOf(j)<0),rd=b.rem-a.rem;
+        if(rd===0){for(const j of d)reveal(j);prog=true;break}
+        if(rd===d.length){for(const j of d)st[j]=2;prog=true;break}}}
+  }
+  let unres=0;for(let i=0;i<n;i++)if(!mines[i]&&st[i]!==1)unres++;
+  return{st,unres,bad}}
+function genMines(w,h,m,start,rnd,ms){
+  const n=w*h,nb=makeNb(w,h),zone=new Uint8Array(n);zone[start]=1;for(const j of nb[start])zone[j]=1;
+  const cells=[];for(let i=0;i<n;i++)if(!zone[i])cells.push(i);
+  const t0=Date.now();let best=null;
+  for(let round=0;;round++){
+    const mines=new Uint8Array(n);const pool=cells.slice();for(let i=0;i<m;i++){const k=i+Math.floor(rnd()*(pool.length-i));const t=pool[i];pool[i]=pool[k];pool[k]=t;mines[pool[i]]=1}
+    let res=solveBoard(mines,w,h,nb,start);let unres=res.unres;
+    for(let it=0;it<400&&unres>0;it++){
+      // pick a mine among unresolved region (unknown, mine) and a safe cell to swap
+      const um=[],us=[];for(let i=0;i<n;i++){if(res.st[i]===0){if(mines[i])um.push(i);else us.push(i)}}
+      if(!um.length||!us.length)break;
+      const a=um[Math.floor(rnd()*um.length)];
+      // target: any non-mine cell outside zone (random), biased to cells not adjacent to unresolved frontier
+      let b;do{b=cells[Math.floor(rnd()*cells.length)]}while(mines[b]);
+      mines[a]=0;mines[b]=1;const r2=solveBoard(mines,w,h,nb,start);
+      if(r2.unres<=unres){res=r2;unres=r2.unres}else{mines[a]=1;mines[b]=0}
+      if(Date.now()-t0>(ms||1500))break}
+    if(unres===0)return{mines,rounds:round};
+    if(Date.now()-t0>(ms||1500)*3)throw new Error('mine gen timeout')}}
+
+
+const DIFF=[{n:'Beginner',w:9,h:9,m:10},{n:'Intermediate',w:16,h:16,m:40},{n:'Expert',w:30,h:16,m:99}];
+let D=store.get('diff',0),W=9,H=9,M=10,NB,mines=null,num=null,state=null,rt=null,cell=36,ctx=null,CW=0,CH=0,started=false,over=false,t0=0,tick=null,flagMode=false,dirty=true,flags=0,revealed=0,shake=0,hot=-1,boomAt=-1,endT=0;
+const COL=['','#5db7ff','#5fd38d','#ff7a7a','#9a8cff','#ffb347','#32d3c3','#e9fbf8','#9fb3b7'];
+function setup(d){D=d;store.set('diff',d);const q=DIFF[d];let w=q.w,h=q.h;if(w>h&&innerWidth<700&&w*22>$('wrap').clientWidth){const t=w;w=h;h=t}W=w;H=h;M=q.m;NB=makeNb(W,H);mines=null;num=null;state=new Uint8Array(W*H);rt=new Float32Array(W*H);started=false;over=false;flags=0;revealed=0;clearInterval(tick);t0=0;boomAt=-1;
+ $('tm').textContent='0:00';$('mc').textContent=M;$('face').textContent='🙂';document.querySelectorAll('#diffs button').forEach((b,i)=>b.className=i===d?'on':'');const b=store.get('best'+d,0);$('best').textContent=b?fmt(b):'–';layout();dirty=true}
+function layout(){const aw=Math.min($('wrap').clientWidth||360,560);cell=Math.max(18,Math.min(42,Math.floor(aw/W)));CW=cell*W;CH=cell*H;ctx=fitCanvas($('cv'),CW,CH);dirty=true}
+function startGame(first){const rnd=mulberry((Math.random()*1e9)|0);$('face').textContent='🤔';const res=genMines(W,H,M,first,rnd,1200);mines=res.mines;num=new Uint8Array(W*H);for(let i=0;i<W*H;i++){let k=0;for(const j of NB[i])k+=mines[j];num[i]=k}started=true;t0=Date.now();tick=setInterval(()=>{$('tm').textContent=fmt(Math.floor((Date.now()-t0)/1000))},500);$('face').textContent='🙂'}
+function flood(i){const now=performance.now();const q=[[i,0]];let any=false;const seen=new Set([i]);while(q.length){const [k,dp]=q.shift();if(state[k]!==0)continue;state[k]=1;revealed++;rt[k]=now+dp*28;any=true;if(num[k]===0)for(const j of NB[k])if(!seen.has(j)&&state[j]===0){seen.add(j);q.push([j,dp+1])}}return any}
+function dig(i){if(over||state[i]===2)return;if(!started)startGame(i);if(state[i]===1){chord(i);return}
+ if(mines[i]){boom(i);return}const was=revealed;flood(i);const n=revealed-was;snd(n>3?330:440,n>3?.18:.06,'triangle',.1);if(n>3)snd(520,.2,'sine',.06,.05);check();dirty=true}
+function chord(i){if(num[i]===0)return;let f=0;for(const j of NB[i])if(state[j]===2)f++;if(f!==num[i]){hot=i;setTimeout(()=>{hot=-1;dirty=true},220);snd(200,.06,'square',.05);dirty=true;return}
+ for(const j of NB[i])if(state[j]===0){if(mines[j]){boom(j);return}flood(j)}snd(440,.08,'triangle',.1);check();dirty=true}
+function flag(i){if(over||state[i]===1)return;if(!started)return;if(state[i]===0){state[i]=2;flags++}else{state[i]=0;flags--}$('mc').textContent=M-flags;snd(state[i]===2?700:420,.05,'square',.06);dirty=true;if(navigator.vibrate)navigator.vibrate(15)}
+function boom(i){over=true;boomAt=i;endT=performance.now();clearInterval(tick);$('face').textContent='😵';for(let k=0;k<W*H;k++)if(mines[k]&&state[k]!==2){state[k]=3;rt[k]=endT+Math.random()*350}
+ snd(90,.4,'sawtooth',.2);snd(60,.5,'square',.12,.05);shake=performance.now();FX.burst($('cv').getBoundingClientRect().left+(i%W+.5)*cell,$('cv').getBoundingClientRect().top+(Math.floor(i/W)+.5)*cell,26,{cols:['#ffb703','#ff7a7a','#fff3b0'],round:true,v:8});dirty=true;
+ setTimeout(()=>{$('etitle').textContent='💥 Boom!';$('emsg').textContent='That one was a bomb. Boards here never need guessing, so there was a logical move. Try again!';$('endov').classList.remove('hide')},1000)}
+function check(){if(revealed===W*H-M){over=true;clearInterval(tick);const s=Math.floor((Date.now()-t0)/1000);$('face').textContent='😎';for(let k=0;k<W*H;k++)if(mines[k]&&state[k]!==2){state[k]=2}flags=M;$('mc').textContent=0;const bk='best'+D,b=store.get(bk,0);let m=DIFF[D].n+' cleared in '+fmt(s)+'.';if(!b||s<b){store.set(bk,s);m+=' 🏆 New best!';$('best').textContent=fmt(s)}else m+=' Best '+fmt(b)+'.';jingle();dirty=true;
+  setTimeout(()=>{$('etitle').textContent='🎉 Cleared!';$('emsg').textContent=m;$('endov').classList.remove('hide');FX.confetti()},700)}}
+function draw(){const x=ctx,now=performance.now();x.clearRect(0,0,CW,CH);let anim=false;
+ if(shake&&now-shake<300){const k=(1-(now-shake)/300)*5;$('cv').style.transform='translate('+(Math.random()-.5)*k*2+'px,'+(Math.random()-.5)*k*2+'px)';anim=true}else if(shake){shake=0;$('cv').style.transform=''}
+ for(let r=0;r<H;r++)for(let c=0;c<W;c++){const i=r*W+c,X=c*cell,Y=r*cell,s=state[i];let sc=1;
+  if(s===1||s===3){const dt=now-rt[i];if(dt<0){sc=0;anim=true}else if(dt<180){sc=Math.min(1,dt/180);anim=true}}
+  const rv=(s===1&&sc>0)||(s===3&&now>=rt[i]);
+  if(!rv||(s===1&&sc<1&&sc>0)){ // hidden tile base
+    if(!(s===1&&sc>=1)){const g=x.createLinearGradient(X,Y,X,Y+cell);g.addColorStop(0,'#2fd1bd');g.addColorStop(1,'#14917f');x.fillStyle=g;rr(x,X+1,Y+1,cell-2,cell-2,cell*.2);x.fill();x.fillStyle='rgba(255,255,255,.3)';rr(x,X+3,Y+3,cell-6,cell*.3,cell*.12);x.fill();
+      if(s===2){drawFlag(x,X,Y)}}}
+  if(rv){const pd=(1-sc)*cell*.5;x.fillStyle=(r+c)%2?'#173a42':'#1b434c';rr(x,X+1+pd,Y+1+pd,cell-2-pd*2,cell-2-pd*2,cell*.2);x.fill();
+   if(s===3){drawBomb(x,X,Y,i===boomAt);if(state[i]===3&&false)0}
+   else if(num[i]>0){x.font='900 '+Math.floor(cell*.6*sc)+'px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle=COL[num[i]];x.fillText(num[i],X+cell/2,Y+cell/2+1)}
+   if(hot===i){x.strokeStyle='#ff7a7a';x.lineWidth=2;rr(x,X+2,Y+2,cell-4,cell-4,cell*.2);x.stroke()}}
+  if(over&&boomAt>=0&&s===2&&!mines[i]){x.strokeStyle='#ff5d5d';x.lineWidth=3;x.beginPath();x.moveTo(X+6,Y+6);x.lineTo(X+cell-6,Y+cell-6);x.moveTo(X+cell-6,Y+6);x.lineTo(X+6,Y+cell-6);x.stroke()}}
+ if(anim)dirty=true}
+function drawFlag(x,X,Y){const u=cell/36;x.fillStyle='#3a2a1a';x.fillRect(X+cell*.45,Y+cell*.2,2*u+1,cell*.55);x.fillStyle='#ff5d6c';x.beginPath();x.moveTo(X+cell*.47,Y+cell*.2);x.lineTo(X+cell*.78,Y+cell*.34);x.lineTo(X+cell*.47,Y+cell*.5);x.fill();x.fillStyle='#3a2a1a';rr(x,X+cell*.3,Y+cell*.72,cell*.4,cell*.08,2);x.fill()}
+function drawBomb(x,X,Y,hit){const cx=X+cell/2,cy=Y+cell/2+1,r=cell*.26;if(hit){x.fillStyle='rgba(255,93,93,.5)';x.fillRect(X+1,Y+1,cell-2,cell-2)}
+ x.strokeStyle='#e9fbf8';x.lineWidth=Math.max(1.5,cell*.05);x.lineCap='round';for(let a=0;a<8;a++){const an=a*Math.PI/4;x.beginPath();x.moveTo(cx+Math.cos(an)*r*.9,cy+Math.sin(an)*r*.9);x.lineTo(cx+Math.cos(an)*r*1.5,cy+Math.sin(an)*r*1.5);x.stroke()}
+ const g=x.createRadialGradient(cx-r*.3,cy-r*.3,1,cx,cy,r);g.addColorStop(0,'#6b7a86');g.addColorStop(1,'#1d242b');x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(cx-r*.35,cy-r*.35,r*.2,0,7);x.fill();
+ x.strokeStyle='#ffb703';x.lineWidth=Math.max(1.5,cell*.05);x.beginPath();x.moveTo(cx+r*.5,cy-r*.8);x.quadraticCurveTo(cx+r*.9,cy-r*1.3,cx+r*1.2,cy-r*1.1);x.stroke()}
+function loop(){if(dirty){dirty=false;draw()}requestAnimationFrame(loop)}
+const cv=$('cv');let press=null;
+function idxAt(e){const p=ptr(e,cv);const c=Math.floor(p.x/cell),r=Math.floor(p.y/cell);return(c>=0&&r>=0&&c<W&&r<H)?r*W+c:-1}
+cv.addEventListener('pointerdown',e=>{e.preventDefault();const i=idxAt(e);if(i<0)return;if(e.button===2){flag(i);return}
+ press={i,long:false,t:setTimeout(()=>{if(press){press.long=true;if(started&&state[i]!==1)flag(i);else if(state[i]===1)chord(i)}},380)}});
+cv.addEventListener('pointerup',e=>{if(!press)return;clearTimeout(press.t);const p=press;press=null;if(p.long||e.button===2)return;const i=idxAt(e);if(i!==p.i)return;if(flagMode&&state[i]!==1)flag(i);else dig(i)});
+cv.addEventListener('pointerleave',()=>{if(press){clearTimeout(press.t);press=null}});cv.addEventListener('pointercancel',()=>{if(press){clearTimeout(press.t);press=null}});
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+document.querySelectorAll('#diffs button').forEach((b,i)=>b.onclick=()=>{setup(i);snd(500,.05)});
+$('flagm').onclick=()=>{flagMode=!flagMode;$('flagm').textContent='🚩 Flag mode: '+(flagMode?'on':'off');$('flagm').className=flagMode?'on':''};
+$('face').onclick=$('nb').onclick=()=>{setup(D);snd(600,.06)};
+$('again').onclick=()=>{$('endov').classList.add('hide');setup(D)};$('close').onclick=()=>$('endov').classList.add('hide');
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{$('startov').classList.add('hide');setup(+b.dataset.go);snd(660,.08)});
+addEventListener('resize',()=>{layout()});window.onHide=()=>{};
+setup(D);loop();
+
+</script></body></html>

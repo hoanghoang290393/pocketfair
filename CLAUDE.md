@@ -12,3 +12,4 @@
 - Đợt 2 (30 game: W2-A thể thao, W2-B cờ đấu máy, W2-C đố logic, W2-D bắn súng 2, W2-E trẻ em 2) đang chạy; xong → kiểm định như trên.
 - Đợt 3 (39 game, tối đa 5/tác tử) phát khi đợt 2 xong.
 - 93 mẫu in 3D: đã giao phiên app-84 (SINHTON/in3d/ gợi ý), phiên này không làm.
+- 29/11 ~13:30: web 26 game + trang chủ kiểu cổng game v2 (linh vật, băng chạy, hàng thể loại). Đợt 3 đã phát ĐỦ 8 nhóm (A,B,C,D,E,F,G,H = 37 game). Kiểm định đợt 2 (24 game) đang chạy 2 tác tử; W2-A thể thao (6) chưa kiểm → gộp vào lượt kiểm đợt 3.

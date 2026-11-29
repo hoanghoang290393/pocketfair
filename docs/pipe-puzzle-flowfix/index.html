@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flowfix Pipes – Free Online Pipe Puzzle Game, No Download</title>
+<meta name="description" content="Flowfix: free pipe rotation puzzle. Turn the pipe tiles so water flows from the tank to every lamp. 60 solvable levels, stars and no sign-up.">
+<link rel="canonical" href="https://hoanghoang290393.github.io/pocketfair/pipe-puzzle-flowfix/">
+<meta property="og:title" content="Flowfix Pipes – Free Online Pipe Puzzle Game">
+<meta property="og:description" content="Flowfix: free pipe rotation puzzle. Turn the pipe tiles so water flows from the tank to every lamp. 60 solvable levels, stars and no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hoanghoang290393.github.io/pocketfair/pipe-puzzle-flowfix/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Flowfix Pipes", "genre": "Pipe Puzzle", "gamePlatform": "Web browser", "applicationCategory": "Game", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/json" id="pf-meta">{"name": "Flowfix Pipes", "slug": "pipe-puzzle-flowfix", "genre": "Puzzle", "ages": "all ages", "blurb": "Rotate the pipes so the water reaches every lamp - 60 levels", "emoji": "🚰", "color": "#17b6e0"}</script>
+<style>
+:root{--bg:#08172b;--fg:#e9f7ff;--card:#10294a;--acc:#17b6e0;--acc2:#ffd23f;--mut:#86b4d6;--line:#1f4676}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+.top{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+.top a{color:var(--mut);text-decoration:none;font-size:14px;white-space:nowrap}
+.top h1{flex:1;margin:0;font-size:clamp(14px,4.6vw,19px);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;padding:8px 14px;min-height:42px;touch-action:manipulation}
+button:hover{border-color:var(--acc)}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+button:disabled{opacity:.4;cursor:default}
+#mute{padding:6px 10px;min-height:40px}
+.how{max-width:560px;margin:18px auto 0;padding:0 16px 24px;color:var(--mut)}
+.how h2{font-size:17px;color:var(--fg);margin:0 0 6px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
+.ov.hide{display:none}
+.dlg{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px;max-width:380px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5);max-height:92vh;overflow:auto}
+.dlg h2{margin:0 0 6px;font-size:26px}.dlg p{margin:6px 0 14px;color:var(--mut)}
+.dlg button{margin:4px}
+.bar{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.bar button{padding:6px 10px;min-height:38px;font-size:14px}
+.hud{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:14px;margin:4px 2px 6px}.hud b{color:var(--fg)}
+body{padding-bottom:env(safe-area-inset-bottom)}
+canvas{display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+
+button{min-height:44px;min-width:44px}.bar button,.row button,#mute{min-height:44px;min-width:44px}
+</style></head><body>
+<div class="top"><a href="../">← Pocketfair</a><h1>Flowfix Pipes</h1><button id="mute" aria-label="Sound">🔊</button></div>
+<div id="app" style="max-width:520px;margin:0 auto;padding:6px 10px 0">
+<div class="hud"><button id="prev" style="min-height:44px;min-width:44px;padding:4px 12px">◀</button><span style="font-size:18px">Level <b id="lv">1</b> <span id="stars" style="letter-spacing:2px"></span></span><button id="next" style="min-height:44px;min-width:44px;padding:4px 12px">▶</button></div>
+<div class="hud"><span>Turns <b id="mv">0</b> · par <b id="par">0</b></span><span>Lit lamps <b id="lit">0/0</b></span></div>
+<div id="wrap" style="width:100%"><canvas id="cv" style="margin:0 auto"></canvas></div>
+<div class="bar"><button id="reset">⟲ Restart</button><button id="menu">☰ Levels</button></div>
+</div>
+<div class="ov" id="startov"><div class="dlg"><h2>🚰 Flowfix</h2><p>Rotate the pipes so water flows from the tank to every lamp. Tap a pipe to turn it!</p><button class="pri" id="go" style="font-size:18px;padding:12px 26px">▶ Play</button></div></div>
+<div class="ov hide" id="winov"><div class="dlg"><h2>💧 Water flows!</h2><div id="wst" style="font-size:40px;letter-spacing:6px"></div><p id="winmsg"></p><button class="pri" id="nxt">Next level</button><button id="rep">Replay</button></div></div>
+<div class="ov hide" id="menuov"><div class="dlg"><h2>Levels</h2><div id="lvgrid" style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px"></div><button id="mclose" style="margin-top:12px">Close</button></div></div>
+
+<section class="how"><h2>How to play Flowfix Pipes</h2><p>Water is leaking out of the tank and the pipes are all twisted. Tap a pipe tile to rotate it a quarter turn; right-click turns it the other way. Connect the tank to every lamp so that water flows through all the pipes with no open ends left pointing at a wall or an empty gap. Connected pipes glow blue as the water reaches them, and lamps light up when they get water. Every level is generated from a real working pipe network, so it is always solvable. Finish a level in as few turns as possible for three stars and unlock the next level.</p></section>
+<!--PF-MORE--><style>.pfm{max-width:940px;margin:28px auto;padding:16px 0 12px;border-radius:24px;background:linear-gradient(160deg,#4a1fa8,#2a1272);border:3px solid #ffffff44;box-shadow:0 6px 0 #0004,0 12px 24px #0004;color:#fff;font:15px/1.4 system-ui,sans-serif;overflow:hidden}.pfm h3{margin:0 16px 4px;font:900 1.2rem/1.2 ui-rounded,'SF Pro Rounded','Arial Rounded MT Bold','Trebuchet MS',system-ui,sans-serif;text-shadow:0 2px 0 #1a0b4d}.pfm .r{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:12px 16px 14px;scroll-snap-type:x proximity}.pfm .r::-webkit-scrollbar{display:none}.pfm a.c{flex:0 0 132px;scroll-snap-align:start;text-decoration:none;color:#fff;transition:transform .18s}.pfm a.c:hover{transform:translateY(-4px)}.pfm a.c:active{transform:scale(.95)}.pfm .i{display:block;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:2.5px solid #ffffff55;box-shadow:0 4px 0 #0004}.pfm .i img{display:block;width:100%;height:100%;object-fit:cover}.pfm .i span{display:flex;align-items:center;justify-content:center;height:100%;font-size:2.4rem}.pfm .n{display:block;margin-top:5px;font:800 .8rem/1.15 ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pfm .g{display:inline-block;margin:0 16px;padding:11px 22px;border-radius:15px;text-decoration:none;font:900 .95rem ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif;color:#4a2300;background:linear-gradient(#fff08a,#ffc21a 55%,#ff9d00);box-shadow:inset 0 2px 0 #fffc,0 4px 0 #b45f00}.pfm .g:active{transform:translateY(3px);box-shadow:0 1px 0 #b45f00}</style><section class="pfm"><h3>🎮 More free games</h3><div class="r"><a class="c" href="../match-3-garden-bloomburst/"><span class="i"><img src="../match-3-garden-bloomburst/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Bloomburst</span></a><a class="c" href="../block-puzzle-9x9-cratefit/"><span class="i"><img src="../block-puzzle-9x9-cratefit/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Cratefit</span></a><a class="c" href="../box-pusher-puzzle-crateyard/"><span class="i"><img src="../box-pusher-puzzle-crateyard/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Crateyard</span></a><a class="c" href="../minesweeper-no-guess-gemsweep/"><span class="i"><img src="../minesweeper-no-guess-gemsweep/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Gemsweep Minesweeper</span></a><a class="c" href="../tank-battle-tankaroo/"><span class="i"><img src="../tank-battle-tankaroo/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Tankaroo</span></a><a class="c" href="../reversi-game-flipside/"><span class="i"><img src="../reversi-game-flipside/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Flipside Reversi</span></a><a class="c" href="../bubble-shooter-ricobubble/"><span class="i"><img src="../bubble-shooter-ricobubble/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Ricobubble</span></a><a class="c" href="../counting-game-for-kids/"><span class="i"><img src="../counting-game-for-kids/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Pop and Count</span></a><a class="c" href="../archery-game-bowberry-range/"><span class="i"><img src="../archery-game-bowberry-range/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Bowberry Range</span></a><a class="c" href="../endless-runner-game-dashling/"><span class="i"><img src="../endless-runner-game-dashling/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Dashling</span></a></div><a class="g" href="../">▶ All 38 games</a></section><!--/PF-MORE-->
+<script>
+
+const SLUG="pipe-puzzle-flowfix";
+const store={get(k,d){try{const v=localStorage.getItem('pf-'+SLUG+'-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('pf-'+SLUG+'-'+k,JSON.stringify(v))}catch(e){}}};
+let muted=store.get('mute',false),AC=null;
+function snd(f,d,t,v,when){if(muted)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain(),t0=AC.currentTime+(when||0);o.type=t||'sine';o.frequency.setValueAtTime(f,t0);g.gain.setValueAtTime(v||.12,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+(d||.08));o.connect(g);g.connect(AC.destination);o.start(t0);o.stop(t0+(d||.08)+.02)}catch(e){}}
+
+const FX=(function(){let cv,x,ps=[],run=false;function init(){cv=document.createElement('canvas');cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50';document.body.appendChild(cv);x=cv.getContext('2d')}
+function size(){const d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;x.setTransform(d,0,0,d,0,0)}
+function loop(){x.clearRect(0,0,innerWidth,innerHeight);for(const p of ps){p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l--;x.save();x.globalAlpha=Math.min(1,p.l/20);x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;if(p.round){x.beginPath();x.arc(0,0,p.s/2,0,7);x.fill()}else x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}ps=ps.filter(p=>p.l>0);if(ps.length)requestAnimationFrame(loop);else{run=false;x.clearRect(0,0,innerWidth,innerHeight)}}
+function add(n,ox,oy,o){if(!cv)init();size();o=o||{};const cols=o.cols||['#ff5d8f','#ffd23f','#3ddc97','#4cc9f0','#b388ff'];for(let i=0;i<n;i++){const a=Math.random()*6.283,v=(o.v||7)*(.4+Math.random());ps.push({x:ox,y:oy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(o.up||4),g:o.g==null?.25:o.g,r:Math.random()*6,vr:(Math.random()-.5)*.4,s:5+Math.random()*7,l:50+Math.random()*40,c:cols[i%cols.length],round:!!o.round})}if(!run){run=true;requestAnimationFrame(loop)}}
+return{burst(x,y,n,o){add(n||24,x,y,o)},confetti(){const w=innerWidth;for(let i=0;i<5;i++)setTimeout(()=>add(30,w*(.15+.175*i),innerHeight*.35,{v:9,up:7}),i*120)}}})();
+function ptr(e,el){const r=el.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+function fitCanvas(cv,w,h){const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(w*d);cv.height=Math.round(h*d);cv.style.width=w+'px';cv.style.height=h+'px';const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);return x}
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+const $=id=>document.getElementById(id);
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function jingle(){[523,659,784,1047].forEach((f,i)=>snd(f,.18,'triangle',.14,i*.1))}
+(function(){const b=document.getElementById('mute');function u(){b.textContent=muted?'🔇':'🔊'}u();b.onclick=()=>{muted=!muted;store.set('mute',muted);u();if(!muted)snd(660,.06)}})();
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&window.onHide)window.onHide()});
+
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const DX=[0,1,0,-1],DY=[-1,0,1,0]; // bits: N=1,E=2,S=4,W=8 -> dir index 0..3
+function rot(m){return((m<<1)|(m>>3))&15}
+function levelSize(L){return L<=5?4:L<=12?5:L<=22?6:L<=34?7:8}
+function genPipes(L,attempt){
+  const n=levelSize(L),rnd=mulberry(L*10007+(attempt||0)*131+7);const sol=new Array(n*n).fill(0);
+  const src=Math.floor(rnd()*n*n);const inT=new Array(n*n).fill(false);inT[src]=true;const fr=[];
+  const addF=i=>{const x=i%n,y=Math.floor(i/n);for(let d=0;d<4;d++){const nx=x+DX[d],ny=y+DY[d];if(nx>=0&&ny>=0&&nx<n&&ny<n&&!inT[ny*n+nx])fr.push([i,d,ny*n+nx])}};addF(src);
+  const bush=0.45;
+  while(fr.length){const k=Math.floor(rnd()*fr.length);// bias toward newest edges (longer paths) to avoid too many crosses
+    const idx=rnd()<bush?k:fr.length-1-Math.floor(rnd()*Math.min(4,fr.length));const e=fr.splice(idx,1)[0];if(inT[e[2]])continue;if(popc(sol[e[0]])>=3&&rnd()<.7){continue}
+    inT[e[2]]=true;sol[e[0]]|=1<<e[1];sol[e[2]]|=1<<((e[1]+2)%4);addF(e[2]);
+    if(!fr.length){}}
+  // any cell not in tree (due to skipped edges) -> attach
+  for(let guard=0;guard<n*n;guard++){let miss=-1;for(let i=0;i<n*n;i++)if(!inT[i]){miss=i;break}if(miss<0)break;
+    const x=miss%n,y=Math.floor(miss/n);const ds=[0,1,2,3].filter(d=>{const nx=x+DX[d],ny=y+DY[d];return nx>=0&&ny>=0&&nx<n&&ny<n&&inT[ny*n+nx]});if(!ds.length)continue;const d=ds[Math.floor(rnd()*ds.length)];const j=(y+DY[d])*n+x+DX[d];inT[miss]=true;sol[miss]|=1<<d;sol[j]|=1<<((d+2)%4)}
+  const cur=sol.map(m=>{let k=Math.floor(rnd()*4);for(let i=0;i<k;i++)m=rot(m);return m});
+  const lamps=[];for(let i=0;i<n*n;i++)if(i!==src&&popc(sol[i])===1)lamps.push(i);
+  let par=0;for(let i=0;i<n*n;i++){let m=cur,best=9;let t=cur[i];for(let k=0;k<4;k++){if(t===sol[i]){best=k;break}t=rot(t)}par+=best}
+  if(par===0||lamps.length<2)return genPipes(L,(attempt||0)+1);
+  return{n,sol,cur,src,lamps,par}}
+function popc(m){return(m&1)+((m>>1)&1)+((m>>2)&1)+((m>>3)&1)}
+// returns {powered:Array(bool), leaks:int, allPowered}
+function evalPipes(n,cur,src){const pw=new Array(n*n).fill(false);const st=[src];pw[src]=true;let leaks=0;
+  const nbm=(i,d)=>{const x=i%n+DX[d],y=Math.floor(i/n)+DY[d];if(x<0||y<0||x>=n||y>=n)return-1;return y*n+x};
+  while(st.length){const i=st.pop();for(let d=0;d<4;d++){if(!(cur[i]&(1<<d)))continue;const j=nbm(i,d);if(j<0)continue;if((cur[j]&(1<<((d+2)%4)))&&!pw[j]){pw[j]=true;st.push(j)}}}
+  for(let i=0;i<n*n;i++)for(let d=0;d<4;d++){if(!(cur[i]&(1<<d)))continue;const j=nbm(i,d);if(j<0||!(cur[j]&(1<<((d+2)%4))))leaks++}
+  let all=true;for(const p of pw)if(!p)all=false;return{powered:pw,leaks,solved:all&&leaks===0}}
+// independent solver (backtracking on rotations with local matching), returns a solved rotation list or null
+function solvePipes(n,cur,src){const orb=cur.map(m=>{const s=new Set();let t=m;for(let k=0;k<4;k++){s.add(t);t=rot(t)}return[...s]});const out=new Array(n*n);
+  function ok(i,m){const x=i%n,y=Math.floor(i/n);
+    if(x===0&&(m&8))return false;if(y===0&&(m&1))return false;if(x===n-1&&(m&2))return false;if(y===n-1&&(m&4))return false;
+    if(x>0){const l=out[i-1];if(!!(l&2)!==!!(m&8))return false}
+    if(y>0){const u=out[i-n];if(!!(u&4)!==!!(m&1))return false}return true}
+  function go(i){if(i===n*n)return evalPipes(n,out,src).solved;for(const m of orb[i]){if(!ok(i,m))continue;out[i]=m;if(go(i+1))return true}return false}
+  return go(0)?out.slice():null}
+
+
+let L=store.get('lvl',1),maxL=store.get('maxL',1),starsMap=store.get('stars',{}),G=null,cur=[],anim=[],cell=60,S=300,ctx=null,moves=0,ev=null,won=false,lampLit=[],shake=0;
+function stars(par,m){return m<=par?3:m<=Math.ceil(par*1.35)+1?2:1}
+function setLevel(l,att){L=Math.max(1,l);store.set('lvl',L);G=genPipes(L);cur=G.cur.slice();anim=new Array(cur.length).fill(null);moves=0;won=false;ev=evalPipes(G.n,cur,G.src);lampLit=G.lamps.map(i=>ev.powered[i]);
+ $('lv').textContent=L;$('par').textContent=G.par;$('mv').textContent=0;$('stars').textContent=starsMap[L]?'★'.repeat(starsMap[L])+'☆'.repeat(3-starsMap[L]):'';updLit();layout();$('prev').disabled=L<=1;$('next').disabled=L>=maxL}
+function updLit(){$('lit').textContent=ev.powered.filter((p,i)=>G.lamps.includes(i)&&p).length+'/'+G.lamps.length}
+function layout(){const w=Math.min($('wrap').clientWidth||340,520);cell=Math.floor(w/G.n);S=cell*G.n;ctx=fitCanvas($('cv'),S,S)}
+const TAU=Math.PI*2;
+function pipePath(x,cx,cy,m,h){x.beginPath();for(let d=0;d<4;d++)if(m&(1<<d)){x.moveTo(cx,cy);x.lineTo(cx+DX[d]*h,cy+DY[d]*h)}}
+function draw(now){const x=ctx,n=G.n;x.clearRect(0,0,S,S);
+ if(shake&&now-shake<350){$('cv').style.transform='translateX('+Math.sin((now-shake)/18)*(1-(now-shake)/350)*5+'px)'}else if(shake){shake=0;$('cv').style.transform=''}
+ x.save();rr(x,0,0,S,S,14);x.clip();x.fillStyle='#0b1f3a';x.fillRect(0,0,S,S);
+ for(let i=0;i<n*n;i++){const cx=(i%n)*cell,cy=Math.floor(i/n)*cell;x.fillStyle=((i%n)+Math.floor(i/n))%2?'#0f2848':'#0d2441';x.fillRect(cx,cy,cell,cell)}
+ const lw=cell*.26;
+ for(const pass of [0,1]){for(let i=0;i<n*n;i++){const m=cur[i];if(!m)continue;const pw=ev.powered[i];const cx=(i%n+.5)*cell,cy=(Math.floor(i/n)+.5)*cell;
+  let a=0;const an=anim[i];if(an){const t=Math.min(1,(now-an.t)/150);a=an.from*(1-(1-(1-t)*(1-t)));if(t>=1)anim[i]=null}
+  x.save();x.translate(cx,cy);x.rotate(a);x.translate(-cx,-cy);x.lineCap='round';x.lineJoin='round';
+  pipePath(x,cx,cy,m,cell/2);
+  if(pass===0){x.strokeStyle='#050d1a';x.lineWidth=lw+cell*.1;x.stroke()}
+  else{x.strokeStyle=pw?'#22c7f0':'#7186a8';x.lineWidth=lw;x.stroke();x.strokeStyle=pw?'#8ff0ff':'#a4b4cf';x.lineWidth=lw*.28;x.save();x.translate(-lw*.18,-lw*.18);x.globalAlpha=.7;x.stroke();x.restore();x.globalAlpha=1;
+   if(pw){x.setLineDash([cell*.1,cell*.22]);x.lineDashOffset=-now/40;x.strokeStyle='rgba(255,255,255,.85)';x.lineWidth=lw*.18;x.stroke();x.setLineDash([])}}
+  x.restore()}
+  if(pass===0)continue}
+ // source + lamps
+ const sx=(G.src%G.n+.5)*cell,sy=(Math.floor(G.src/G.n)+.5)*cell;
+ let g=x.createRadialGradient(sx-cell*.08,sy-cell*.1,2,sx,sy,cell*.34);g.addColorStop(0,'#9be8ff');g.addColorStop(1,'#1480c8');x.fillStyle=g;x.beginPath();x.arc(sx,sy,cell*.33,0,TAU);x.fill();x.strokeStyle='#e9f7ff';x.lineWidth=cell*.05;x.stroke();
+ x.fillStyle='#fff';x.beginPath();x.moveTo(sx,sy-cell*.16);x.quadraticCurveTo(sx+cell*.13,sy+cell*.02,sx,sy+cell*.14);x.quadraticCurveTo(sx-cell*.13,sy+cell*.02,sx,sy-cell*.16);x.fill();
+ G.lamps.forEach((i,k)=>{const cx=(i%n+.5)*cell,cy=(Math.floor(i/n)+.5)*cell,lit=ev.powered[i];
+  if(lit){const p=.8+.2*Math.sin(now/220+k);const gg=x.createRadialGradient(cx,cy,2,cx,cy,cell*.55*p);gg.addColorStop(0,'rgba(255,230,120,.95)');gg.addColorStop(1,'rgba(255,200,60,0)');x.fillStyle=gg;x.beginPath();x.arc(cx,cy,cell*.55,0,TAU);x.fill()}
+  const g2=x.createRadialGradient(cx-cell*.06,cy-cell*.08,1,cx,cy,cell*.24);g2.addColorStop(0,lit?'#fffbe0':'#6a7a99');g2.addColorStop(1,lit?'#ffc933':'#2c3a58');x.fillStyle=g2;x.beginPath();x.arc(cx,cy,cell*.22,0,TAU);x.fill();x.strokeStyle=lit?'#fff3b0':'#4a5c80';x.lineWidth=cell*.04;x.stroke()});
+ x.restore()}
+function loop(now){if(ctx&&G)draw(now);requestAnimationFrame(loop)}
+function tap(i,dir){if(won)return;const k=dir>0?1:3;for(let q=0;q<k;q++)cur[i]=rot(cur[i]);anim[i]={t:performance.now(),from:dir>0?-Math.PI/2:Math.PI/2};moves++;$('mv').textContent=moves;
+ const old=ev.powered.slice();ev=evalPipes(G.n,cur,G.src);let newL=0;G.lamps.forEach((l,k)=>{if(ev.powered[l]&&!old[l]){newL++;const r=$('cv').getBoundingClientRect();FX.burst(r.left+(l%G.n+.5)*cell,r.top+(Math.floor(l/G.n)+.5)*cell,10,{cols:['#ffe066','#fff3b0'],round:true,v:4,up:2,g:.1})}});
+ snd(newL?880:300+Math.random()*60,newL?.14:.05,newL?'triangle':'square',newL?.12:.05);updLit();if(ev.solved)win()}
+function win(){won=true;const st=stars(G.par,moves);if(!starsMap[L]||st>starsMap[L]){starsMap[L]=st;store.set('stars',starsMap)}if(L+1>maxL){maxL=L+1;store.set('maxL',maxL)}
+ $('stars').textContent='★'.repeat(starsMap[L])+'☆'.repeat(3-starsMap[L]);$('next').disabled=false;jingle();
+ setTimeout(()=>{$('wst').textContent='★'.repeat(st)+'☆'.repeat(3-st);$('winmsg').textContent='Solved in '+moves+' turns (par '+G.par+').';$('winov').classList.remove('hide');FX.confetti()},700)}
+const cv=$('cv');cv.addEventListener('pointerdown',e=>{e.preventDefault();const p=ptr(e,cv);const c=Math.floor(p.x/cell),r=Math.floor(p.y/cell);if(c<0||r<0||c>=G.n||r>=G.n)return;const i=r*G.n+c;tap(i,e.button===2?-1:1)});
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+$('prev').onclick=()=>setLevel(L-1);$('next').onclick=()=>setLevel(Math.min(L+1,maxL));
+$('reset').onclick=()=>{setLevel(L);snd(450,.05)};
+$('nxt').onclick=()=>{$('winov').classList.add('hide');setLevel(L+1)};$('rep').onclick=()=>{$('winov').classList.add('hide');setLevel(L)};
+$('menu').onclick=()=>{const g=$('lvgrid');g.innerHTML='';for(let l=1;l<=Math.max(60,maxL);l++){const b=document.createElement('button');b.style.cssText='padding:4px 0;min-height:48px;font-size:14px;line-height:1.1';b.innerHTML=l+'<br><span style="font-size:10px;color:#ffd23f">'+(l>maxL?'🔒':(starsMap[l]?'★'.repeat(starsMap[l]):'·'))+'</span>';b.disabled=l>maxL;if(l===L)b.className='on';b.onclick=()=>{$('menuov').classList.add('hide');setLevel(l)};g.appendChild(b)}$('menuov').classList.remove('hide')};
+$('mclose').onclick=()=>$('menuov').classList.add('hide');
+$('go').onclick=()=>{$('startov').classList.add('hide');snd(660,.08)};
+addEventListener('resize',layout);if(L>maxL)L=maxL;setLevel(L);requestAnimationFrame(loop);
+
+</script></body></html>
