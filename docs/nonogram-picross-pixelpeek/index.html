@@ -37,6 +37,27 @@ button:disabled{opacity:.4;cursor:default}
 body{padding-bottom:env(safe-area-inset-bottom)}
 canvas{display:block;touch-action:none;user-select:none;-webkit-user-select:none}
 
+</style><style id="pf-skin">
+:root{--bg:#f6f0dc;--fg:#2f3b52;--card:#fffdf4;--acc:#e0637a;--acc2:#e0a82e;--mut:#5a6a80;--line:#b9a984;--hf:"Bradley Hand","Marker Felt","Segoe Print","Comic Sans MS",cursive}
+html,body{background-color:#f6f0dc;background-image:linear-gradient(rgba(120,170,205,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,205,.5) 1px,transparent 1px);background-size:22px 22px;font-family:var(--hf);font-size:18px}
+.top{position:relative;background:#fffdf4;border-bottom:0;box-shadow:0 3px 0 rgba(47,59,82,.18),0 5px 8px rgba(47,59,82,.12)}
+.top::before{content:"";position:absolute;left:-8px;top:-5px;width:96px;height:24px;background:rgba(46,160,150,.62);transform:rotate(-7deg);clip-path:polygon(0 8%,4% 0,8% 10%,12% 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%)}
+.top a{color:#5a6a80;font-size:17px;margin-left:14px;font-weight:700}
+.top h1{font-family:var(--hf);font-weight:700;font-size:clamp(17px,5.2vw,28px);color:#2f3b52}
+button{font-family:var(--hf);font-weight:700;font-size:18px;border:2.2px solid #2f3b52;border-radius:255px 14px 225px 14px/14px 225px 14px 255px;background:#fffdf4;color:#2f3b52;box-shadow:2px 3px 0 rgba(47,59,82,.25)}
+button:hover{border-color:#e0637a}
+button.pri{background:#f6cf4a;border-color:#2f3b52;color:#2f3b52}
+button.on{background:#f6b4c0;color:#2f3b52;border-color:#2f3b52}
+.ov{background:rgba(246,240,220,.82)}
+.dlg{background:#fffdf4;border:2.5px solid #2f3b52;border-radius:6px 14px 8px 12px;box-shadow:5px 7px 0 rgba(47,59,82,.2);transform:rotate(-.6deg);position:relative;color:#2f3b52}
+.dlg::before{content:"";position:absolute;left:50%;top:-12px;width:90px;height:24px;margin-left:-45px;background:rgba(224,99,122,.55);transform:rotate(2deg);clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%)}
+.dlg h2{font-family:var(--hf);font-size:34px;margin-top:8px}
+.dlg p,.hud,.hud b,.how,#msg{font-family:var(--hf);font-size:18px;color:#3b4a63}
+.hud b,.how h2{color:#2f3b52}
+.how h2{font-family:var(--hf);font-size:24px}
+#cv{border-radius:2px}
+
+#wrap{background:#fffdf4;border:2.5px solid #2f3b52;border-radius:4px 8px 5px 9px;box-shadow:4px 6px 0 rgba(47,59,82,.2);padding:6px 4px 2px;transform:rotate(.3deg)}
 </style></head><body>
 <div class="top"><a href="../">← Pocketfair</a><h1>Pixelpeek Nonogram</h1><button id="mute" aria-label="Sound">🔊</button></div>
 <div id="app" style="max-width:540px;margin:0 auto;padding:6px 8px 0">
@@ -137,19 +158,18 @@ function layout(){if(!P)return;const W=Math.min($('wrap').clientWidth||360,520);
 function saveState(){if(done){store.set('cur',null);return}store.set('cur',{seed,N,G,mist,el:t0?Math.floor((Date.now()-t0)/1000):0})}
 function lineDone(arr,cl){return lineClues(arr.map(v=>v===1?1:0)).join()===cl.join()}
 function draw(){if(!ctx)return;const x=ctx,fs=Math.max(9,Math.floor(cell*.55));x.clearRect(0,0,CW,CH);
- x.fillStyle='#21184a';rr(x,ox-2,oy-2,N*cell+4,N*cell+4,8);x.fill();
- if(hov){x.fillStyle='rgba(255,255,255,.07)';x.fillRect(ox,oy+hov.r*cell,N*cell,cell);x.fillRect(ox+hov.c*cell,oy,cell,N*cell)}
+ x.fillStyle='#fffdf4';rr(x,ox-2,oy-2,N*cell+4,N*cell+4,3);x.fill();
+ if(hov){x.fillStyle='rgba(224,99,122,.13)';x.fillRect(ox,oy+hov.r*cell,N*cell,cell);x.fillRect(ox+hov.c*cell,oy,cell,N*cell)}
  const now=performance.now();
  for(let r=0;r<N;r++)for(let c=0;c<N;c++){const v=G[r][c],X=ox+c*cell,Y=oy+r*cell;
   if(v===1){let sc=0;const f=flash.find(f=>f.r===r&&f.c===c);if(f)sc=.25*Math.max(0,1-(now-f.t)/200);
-   const col='hsl('+Math.round(r/N*300+20)+',85%,56%)';const g=x.createLinearGradient(X,Y,X,Y+cell);g.addColorStop(0,done?col:'#a98bff');g.addColorStop(1,done?col:'#6d3fd6');x.fillStyle=g;const pd=1.5-sc*cell*.4;rr(x,X+pd,Y+pd,cell-pd*2,cell-pd*2,Math.max(2,cell*.18));x.fill();
-   x.fillStyle='rgba(255,255,255,.28)';rr(x,X+pd+1,Y+pd+1,cell-pd*2-2,(cell-pd*2)*.35,Math.max(2,cell*.12));x.fill()}
-  else if(v===2){x.strokeStyle='#7e72b8';x.lineWidth=Math.max(1.5,cell*.07);x.lineCap='round';const m=cell*.3;x.beginPath();x.moveTo(X+m,Y+m);x.lineTo(X+cell-m,Y+cell-m);x.moveTo(X+cell-m,Y+m);x.lineTo(X+m,Y+cell-m);x.stroke()}}
- x.strokeStyle='rgba(179,165,230,.28)';x.lineWidth=1;x.beginPath();for(let i=0;i<=N;i++){x.moveTo(ox+i*cell,oy);x.lineTo(ox+i*cell,oy+N*cell);x.moveTo(ox,oy+i*cell);x.lineTo(ox+N*cell,oy+i*cell)}x.stroke();
- x.strokeStyle='rgba(255,210,63,.55)';x.lineWidth=1.6;x.beginPath();for(let i=5;i<N;i+=5){x.moveTo(ox+i*cell,oy);x.lineTo(ox+i*cell,oy+N*cell);x.moveTo(ox,oy+i*cell);x.lineTo(ox+N*cell,oy+i*cell)}x.stroke();
- x.font='800 '+fs+'px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';
- for(let r=0;r<N;r++){const cl=P.rc[r],d=lineDone(G[r],cl);x.fillStyle=d?'rgba(179,165,230,.35)':(hov&&hov.r===r?'#ffd23f':'#f1ebff');for(let i=0;i<cl.length;i++)x.fillText(cl[i],ox-6-(cl.length-1-i)*cell*.62-cell*.31,oy+r*cell+cell/2+1)}
- for(let c=0;c<N;c++){const cl=P.cc[c],d=lineDone(G.map(q=>q[c]),cl);x.fillStyle=d?'rgba(179,165,230,.35)':(hov&&hov.c===c?'#ffd23f':'#f1ebff');for(let i=0;i<cl.length;i++)x.fillText(cl[i],ox+c*cell+cell/2,oy-5-(cl.length-1-i)*(fs+3)-fs/2)}
+   const col=done?'hsl('+Math.round(r/N*300+20)+',70%,52%)':'#3b4a63';const pd=1.5-sc*cell*.4;x.save();rr(x,X+pd,Y+pd,cell-pd*2,cell-pd*2,2);x.clip();x.fillStyle=done?'hsla('+Math.round(r/N*300+20)+',70%,52%,.35)':'rgba(59,74,99,.16)';x.fillRect(X,Y,cell,cell);x.strokeStyle=col;x.lineWidth=Math.max(1.2,cell*.075);x.lineCap='round';x.beginPath();const st=Math.max(4,cell*.2);for(let k=-cell;k<cell;k+=st){const j=((r*7+c*3+k)%3)*.4;x.moveTo(X+k+j,Y+cell);x.lineTo(X+k+cell+j,Y)}x.stroke();x.restore()}
+  else if(v===2){x.strokeStyle='#c0392b';x.lineWidth=Math.max(1.8,cell*.08);x.lineCap='round';const m=cell*.3;x.beginPath();x.moveTo(X+m,Y+m);x.lineTo(X+cell-m,Y+cell-m);x.moveTo(X+cell-m,Y+m);x.lineTo(X+m,Y+cell-m);x.stroke()}}
+ x.strokeStyle='rgba(59,74,99,.5)';x.lineWidth=1.1;x.beginPath();for(let i=0;i<=N;i++){x.moveTo(ox+i*cell,oy);x.lineTo(ox+i*cell,oy+N*cell);x.moveTo(ox,oy+i*cell);x.lineTo(ox+N*cell,oy+i*cell)}x.stroke();
+ x.strokeStyle='rgba(47,59,82,.95)';x.lineWidth=2.4;x.beginPath();for(let i=5;i<N;i+=5){x.moveTo(ox+i*cell,oy);x.lineTo(ox+i*cell,oy+N*cell);x.moveTo(ox,oy+i*cell);x.lineTo(ox+N*cell,oy+i*cell)}x.stroke();
+ x.font='700 '+Math.round(fs*1.12)+'px "Bradley Hand","Marker Felt","Comic Sans MS",cursive';x.textAlign='center';x.textBaseline='middle';
+ for(let r=0;r<N;r++){const cl=P.rc[r],d=lineDone(G[r],cl);x.fillStyle=d?'rgba(47,59,82,.28)':(hov&&hov.r===r?'#d1495b':'#2f3b52');for(let i=0;i<cl.length;i++)x.fillText(cl[i],ox-6-(cl.length-1-i)*cell*.62-cell*.31,oy+r*cell+cell/2+1)}
+ for(let c=0;c<N;c++){const cl=P.cc[c],d=lineDone(G.map(q=>q[c]),cl);x.fillStyle=d?'rgba(47,59,82,.28)':(hov&&hov.c===c?'#d1495b':'#2f3b52');for(let i=0;i<cl.length;i++)x.fillText(cl[i],ox+c*cell+cell/2,oy-5-(cl.length-1-i)*(fs+3)-fs/2)}
  if(flash.some(f=>now-f.t<260))dirty=true;else flash=[]}
 function loop(){if(dirty){dirty=false;draw()}requestAnimationFrame(loop)}
 function cellAt(e){const p=ptr(e,$('cv'));const c=Math.floor((p.x-ox)/cell),r=Math.floor((p.y-oy)/cell);return(r>=0&&c>=0&&r<N&&c<N)?{r,c}:null}

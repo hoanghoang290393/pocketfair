@@ -70,14 +70,51 @@ canvas{display:block}
 .bub{z-index:40;background:#fff;border-radius:22px;padding:6px 14px;font-weight:800;font-size:18px;box-shadow:0 5px 0 rgba(0,0,0,.18);pointer-events:none;white-space:nowrap;animation:bubin 1.8s forwards;display:flex;align-items:center;gap:8px}
 .bub i{font-style:normal;font-size:34px}
 @keyframes bubin{0%{opacity:0;margin-top:20px}12%{opacity:1;margin-top:0}85%{opacity:1}100%{opacity:0;margin-top:-14px}}
+</style><style id="pf-skin">
+:root{--pp:#fff7e6;--ink:#25435a;--a1:#3a86ff;--a1d:#1f5fc2;--a2:#e76f51;--a3:#ffb703;--ff:"Avenir Next Condensed","Arial Narrow","Trebuchet MS",system-ui,sans-serif}
+body{font-family:var(--ff);color:var(--ink);background:#8ecae6;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.8%27 numOctaves=%272%27/%3E%3CfeColorMatrix values=%270 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .09 0%27/%3E%3C/filter%3E%3Crect width=%27160%27 height=%27160%27 filter=%27url(%23n)%27/%3E%3C/svg%3E")}
+.top{position:relative;z-index:70;background:var(--pp);color:var(--ink);filter:drop-shadow(0 3px 3px rgba(60,35,15,.3))}
+.top::after{content:"";position:absolute;left:0;right:0;top:100%;height:9px;background:var(--pp);clip-path:polygon(0 0,100% 0,100.0% 5px,98.6% 6px,97.1% 4px,95.7% 4px,94.3% 3px,92.9% 3px,91.4% 8px,90.0% 7px,88.6% 2px,87.1% 4px,85.7% 6px,84.3% 5px,82.9% 6px,81.4% 2px,80.0% 4px,78.6% 6px,77.1% 6px,75.7% 7px,74.3% 2px,72.9% 7px,71.4% 5px,70.0% 3px,68.6% 7px,67.1% 5px,65.7% 7px,64.3% 5px,62.9% 3px,61.4% 3px,60.0% 3px,58.6% 2px,57.1% 2px,55.7% 3px,54.3% 6px,52.9% 8px,51.4% 6px,50.0% 2px,48.6% 8px,47.1% 7px,45.7% 5px,44.3% 8px,42.9% 7px,41.4% 2px,40.0% 4px,38.6% 3px,37.1% 7px,35.7% 3px,34.3% 7px,32.9% 8px,31.4% 5px,30.0% 2px,28.6% 8px,27.1% 4px,25.7% 3px,24.3% 5px,22.9% 4px,21.4% 4px,20.0% 8px,18.6% 2px,17.1% 3px,15.7% 7px,14.3% 2px,12.9% 5px,11.4% 2px,10.0% 5px,8.6% 8px,7.1% 5px,5.7% 3px,4.3% 2px,2.9% 3px,1.4% 5px,0.0% 7px)}
+.top b{font-family:var(--ff);font-weight:900;letter-spacing:.5px}
+.top a{opacity:.8}
+#mute{background:var(--a2);color:#fff;border-radius:46% 54% 50% 50%/52% 48% 52% 48%;box-shadow:0 3px 0 rgba(0,0,0,.2);width:56px;height:44px}
+#stage{font-family:var(--ff)}
+#stage::selection{background:transparent}
+.ov{background:rgba(142,202,230,.5);backdrop-filter:none;-webkit-backdrop-filter:none}
+.ov p{background:var(--pp);color:var(--ink);padding:14px 22px;border-radius:5px 12px 6px 11px;box-shadow:0 2px 0 rgba(255,255,255,.7) inset,0 6px 10px rgba(60,35,15,.3);transform:rotate(-1.5deg);text-shadow:none;font-family:var(--ff);font-weight:800;border:2px dashed rgba(0,0,0,.12);outline:5px solid var(--pp);outline-offset:-1px}
+.hero,.row3{background:var(--pp);padding:8px 22px;border-radius:7px 14px 8px 12px;box-shadow:0 7px 12px rgba(60,35,15,.3);transform:rotate(1.2deg);font-size:54px!important;letter-spacing:8px;animation:none}
+.big{background:var(--a1);border-radius:50% 46% 52% 48%/48% 52% 46% 50%;border:0;color:var(--pp);box-shadow:0 0 0 8px var(--a1d),0 0 0 11px var(--pp),0 14px 16px rgba(60,35,15,.4);text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.big:active{transform:translateY(4px);box-shadow:0 0 0 8px var(--a1d),0 0 0 11px var(--pp),0 6px 8px rgba(60,35,15,.4)}
+.hud,#hud{background:var(--pp);color:var(--ink);border-radius:4px 10px 5px 9px;box-shadow:0 4px 6px rgba(60,35,15,.3);font-family:var(--ff);font-weight:900;border-left:7px solid var(--a1);padding:3px 14px 3px 10px}
+.ps{display:inline-block;position:relative;width:1em;height:1em;vertical-align:-.12em;background:#e0a000;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.ps::before{content:"";position:absolute;inset:20%;background:#ffd34d;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.hud .ps,#hud .ps{width:.9em;height:.9em}
+.stars3,.row3{filter:drop-shadow(0 4px 3px rgba(60,35,15,.4))}
+.row3{filter:none;font-size:56px;display:flex;gap:10px}
+.stars3 .ps,.row3 .ps{width:62px;height:62px}
+.pill{background:var(--pp);border-radius:12px 18px 13px 17px;box-shadow:0 5px 0 rgba(60,35,15,.25),0 7px 8px rgba(60,35,15,.2);color:var(--ink)}
+.spark{width:16px;height:20px;font-size:0;border-radius:2px;box-shadow:0 2px 3px rgba(60,35,15,.35)}
+
+#stage{background:#8ecae6}
+#grass{background:#8ab17d;box-shadow:0 -5px 9px rgba(30,60,30,.35);border-radius:0;height:34%;clip-path:polygon(0 0,100% 0,100.0% 6px,98.8% 7px,97.5% 10px,96.2% 2px,95.0% 9px,93.8% 5px,92.5% 2px,91.2% 4px,90.0% 3px,88.8% 7px,87.5% 9px,86.2% 5px,85.0% 8px,83.8% 10px,82.5% 3px,81.2% 5px,80.0% 2px,78.8% 5px,77.5% 8px,76.2% 6px,75.0% 4px,73.8% 8px,72.5% 4px,71.2% 3px,70.0% 4px,68.8% 9px,67.5% 4px,66.2% 4px,65.0% 2px,63.8% 2px,62.5% 5px,61.2% 5px,60.0% 4px,58.8% 4px,57.5% 6px,56.2% 7px,55.0% 5px,53.8% 10px,52.5% 5px,51.2% 4px,50.0% 5px,48.8% 8px,47.5% 6px,46.2% 2px,45.0% 7px,43.8% 8px,42.5% 4px,41.2% 4px,40.0% 6px,38.8% 3px,37.5% 7px,36.2% 6px,35.0% 2px,33.8% 7px,32.5% 3px,31.2% 6px,30.0% 7px,28.8% 6px,27.5% 9px,26.2% 7px,25.0% 4px,23.8% 9px,22.5% 9px,21.2% 4px,20.0% 2px,18.8% 6px,17.5% 2px,16.2% 7px,15.0% 8px,13.8% 2px,12.5% 10px,11.2% 8px,10.0% 7px,8.8% 8px,7.5% 2px,6.2% 9px,5.0% 2px,3.8% 4px,2.5% 5px,1.2% 3px,0.0% 5px)}
+#stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18%;background:#5c8f5a;z-index:0;pointer-events:none;box-shadow:0 -5px 9px rgba(30,60,30,.35)}
+#clouds{background:radial-gradient(ellipse 60px 24px at 20% 12%,#fff7e6 96%,transparent 100%),radial-gradient(ellipse 80px 28px at 75% 22%,#fff7e6 96%,transparent 100%);filter:drop-shadow(0 4px 3px rgba(30,60,90,.25));opacity:1}
+.hole path{fill:#a98355;fill-opacity:1;stroke:#fbeacb;stroke-width:4;stroke-dasharray:none}
+.hole svg{filter:drop-shadow(0 -2px 1.5px rgba(60,35,15,.55))}
+.hole.tint path{stroke:var(--c);stroke-width:5}
+.hole.full path{fill:var(--c);fill-opacity:1;stroke:#fff7e6}
+.piece{filter:drop-shadow(0 6px 3px rgba(40,25,10,.4))}
+.piece.drag{filter:drop-shadow(0 16px 8px rgba(40,25,10,.4))}
+.piece path{stroke:#fff7e6;stroke-width:5;stroke-linejoin:miter}
+.bub{background:var(--pp);border-radius:4px 12px 5px 11px;box-shadow:0 6px 9px rgba(40,25,10,.3)}
 </style></head><body>
 <header class="top"><a href="../">← Pocketfair</a><b>Peg Pals</b><button id="mute" aria-label="Sound on or off">🔊</button></header>
 <main id="stage">
-<div class="hud">⭐ <span id="sc">0</span></div>
+<div class="hud"><i class="ps"></i> <span id="sc">0</span></div>
 <div id="clouds"></div><div id="grass"></div>
 <div id="holes"></div><div id="tray"></div>
 <div class="ov" id="ovStart"><div class="hero">🔷🔴⭐</div><button class="big" id="play" aria-label="Play">▶</button><p>Drag each shape into its hole!</p></div>
-<div class="ov hide" id="ovWin"><div class="stars3"><span>⭐</span><span>⭐</span><span>⭐</span></div><button class="big" id="next" aria-label="Next round">▶</button></div>
+<div class="ov hide" id="ovWin"><div class="stars3"><span class="ps"></span><span class="ps"></span><span class="ps"></span></div><button class="big" id="next" aria-label="Next round">▶</button></div>
 
 </main>
 <section class="how"><h2>How to play</h2><p>Drag each smiling shape up to the hole with the same outline. When it fits, it snaps in with a happy sound and a little picture shows what the shape looks like in real life. Tap a shape without dragging and the right hole wiggles to help. Each round adds a few more shapes, and later rounds use shapes in different colours.</p>
@@ -96,7 +133,7 @@ function pop(){tone(660,.12,'sine',.11);tone(990,.16,'sine',.09,.06)}
 function boop(){tone(250,.2,'triangle',.09)}
 const muteBtn=$('#mute');function paintMute(){muteBtn.textContent=muted?'🔇':'🔊'}paintMute();
 muteBtn.onclick=()=>{muted=!muted;sv('mute',muted);paintMute();ac()};
-function spark(x,y,txt='⭐'){const e=document.createElement('div');e.className='spark';e.textContent=txt;e.style.left=x+'px';e.style.top=y+'px';$('#stage').appendChild(e);setTimeout(()=>e.remove(),1000)}
+function spark(x,y,txt='⭐'){const e=document.createElement('div');e.className='spark';e.textContent='';e.style.background=['#e63946','#ffb703','#3a86ff','#6a994e','#8e6fc8'][(Math.random()*5)|0];e.style.left=x+'px';e.style.top=y+'px';$('#stage').appendChild(e);setTimeout(()=>e.remove(),1000)}
 function burst(x,y,n=8,set=['⭐','✨','💛','🎈']){for(let i=0;i<n;i++)setTimeout(()=>spark(x+(Math.random()-.5)*160,y+(Math.random()-.5)*100,set[i%set.length]),i*50)}
 document.addEventListener('contextmenu',e=>e.preventDefault());
 // frame-time meter (auto-play QA hook)

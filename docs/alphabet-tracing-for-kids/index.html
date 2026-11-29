@@ -66,10 +66,36 @@ canvas{display:block}
 #cv{flex:1;position:relative;margin-top:8px;border-radius:26px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 4px #fff,0 6px 0 rgba(0,0,0,.08);overflow:hidden}
 #cv canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 #nx.glow{animation:throb .8s ease-in-out infinite;background:#ffd23f}
+</style><style id="pf-skin">
+body{font-family:"Chalkduster","Bradley Hand","Marker Felt","Comic Sans MS",cursive;background:#244638;color:#f4f1e6}
+.top{height:50px;background:linear-gradient(#a8743f,#8a5a30);color:#f4f1e6;box-shadow:0 4px 0 #5f3c1c,0 8px 10px rgba(0,0,0,.3),inset 0 2px 0 rgba(255,255,255,.2);position:relative;z-index:70}
+.top b{font-family:"Chalkduster","Bradley Hand","Marker Felt","Comic Sans MS",cursive;font-size:22px;letter-spacing:1px}
+.top a{opacity:.9}
+#mute{background:rgba(0,0,0,.18);border:2px solid #f4f1e6;border-radius:255px 14px 225px 14px/14px 225px 14px 255px;width:56px;height:44px}
+#stage{background:radial-gradient(ellipse at 30% 20%,#3f7660,#244638 75%)}
+#stage:before{background:radial-gradient(ellipse 160px 40px at 20% 30%,rgba(255,255,255,.06),transparent),radial-gradient(ellipse 220px 50px at 75% 65%,rgba(255,255,255,.05),transparent),radial-gradient(ellipse 120px 30px at 40% 85%,rgba(255,255,255,.06),transparent);animation:none;opacity:1}
+.ov{background:rgba(26,52,41,.82);backdrop-filter:none;-webkit-backdrop-filter:none}
+.ov p{font-family:"Chalkduster","Bradley Hand","Marker Felt","Comic Sans MS",cursive;font-weight:400;font-size:24px;color:#f4f1e6;background:transparent;border:2.5px dashed rgba(244,241,230,.75);border-radius:255px 14px 225px 14px/14px 225px 14px 255px;padding:10px 22px;text-shadow:none}
+.hero{font-size:58px;animation:none;background:rgba(0,0,0,.14);border:2.5px solid rgba(244,241,230,.7);border-radius:14px 24px 16px 22px;padding:4px 20px}
+.big{background:transparent;border:4px solid #f6d86b;border-radius:52% 48% 50% 50%/48% 52% 48% 52%;color:#f6d86b;box-shadow:inset 0 0 0 5px rgba(246,216,107,.18);animation:none;text-shadow:none}
+.big:active{transform:scale(.94);box-shadow:none}
+.hud{background:rgba(0,0,0,.14);border:2.5px solid rgba(244,241,230,.8);border-radius:255px 14px 225px 14px/14px 225px 14px 255px;box-shadow:none;color:#f4f1e6;font-family:"Chalkduster","Bradley Hand","Marker Felt","Comic Sans MS",cursive;padding:2px 14px}
+.ps{width:1em;height:1em;vertical-align:-.12em}
+.pill,.tab{background:rgba(0,0,0,.14);border:2.5px solid rgba(244,241,230,.85);border-radius:255px 14px 225px 14px/14px 225px 14px 255px;box-shadow:none;color:#f4f1e6;font-family:"Chalkduster","Bradley Hand","Marker Felt","Comic Sans MS",cursive}
+.pill:active{transform:scale(.94);box-shadow:none}
+.tab{color:#9fe0a0}
+.tab.on{background:rgba(246,216,107,.2);border-color:#f6d86b;color:#f6d86b;box-shadow:none}
+.lt{background:rgba(0,0,0,.14);border:2.5px solid rgba(244,241,230,.8);border-radius:12px 18px 13px 17px;box-shadow:none;font-family:"Chalkduster","Bradley Hand","Marker Felt","Comic Sans MS",cursive;font-weight:400}
+.lt:active{transform:scale(.95);box-shadow:none}
+.lt.dn{background:rgba(246,216,107,.16);border-color:#f6d86b}
+#pic{background:rgba(0,0,0,.14);border:2.5px solid rgba(244,241,230,.8);border-radius:14px 22px 16px 20px;box-shadow:none}
+#pw{color:#f4f1e6;font-family:"Chalkduster","Bradley Hand","Marker Felt","Comic Sans MS",cursive}
+#cv{background:rgba(0,0,0,.2);border:3px solid rgba(244,241,230,.85);border-radius:10px 20px 12px 18px;box-shadow:0 0 0 7px #8a5a30,0 10px 20px rgba(0,0,0,.35)}
+#nx.glow{background:rgba(246,216,107,.25);animation:throb .8s ease-in-out infinite}
 </style></head><body>
 <header class="top"><a href="../">← Pocketfair</a><b>Letter Trails</b><button id="mute" aria-label="Sound on or off">🔊</button></header>
 <main id="stage">
-<div id="pick"><div id="tabs"><button class="pill tab on" data-m="U" aria-label="Capital letters">ABC</button><button class="pill tab" data-m="L" aria-label="Small letters">abc</button><div class="hud" style="position:static;margin-left:auto">⭐ <span id="sc">0</span></div></div><div id="grid"></div></div>
+<div id="pick"><div id="tabs"><button class="pill tab on" data-m="U" aria-label="Capital letters">ABC</button><button class="pill tab" data-m="L" aria-label="Small letters">abc</button><div class="hud" style="position:static;margin-left:auto"><svg class="ps" viewBox="0 0 24 24"><path d="M12 2.5l3 6.8 7.2.7-5.4 4.8 1.6 7.2L12 18.3 5.6 22l1.6-7.2L1.8 10l7.2-.7z" fill="#f6d86b" stroke="#f4f1e6" stroke-width="1.6" stroke-linejoin="round"/></svg> <span id="sc">0</span></div></div><div id="grid"></div></div>
 <div id="tr" class="hide"><div id="bar"><button class="pill" id="bk" aria-label="Back to letters">☰</button><button class="pill" id="pv" aria-label="Previous letter">◀</button><div id="pic"><span id="pe"></span><b id="pw"></b></div><button class="pill" id="nx" aria-label="Next letter">▶</button></div><div id="cv"><canvas id="c"></canvas></div></div>
 <div class="ov" id="ovStart"><div class="hero">✏️🅰️⭐</div><button class="big" id="play" aria-label="Play">▶</button><p>Trace the letters with your finger!</p></div>
 
@@ -154,7 +180,7 @@ y:[[[20,50],[50,100]],[[80,50],[50,110],[30,135]]],
 z:[[[22,50],[78,50],[22,100],[78,100]]]};
 const WORDS={A:['Apple','🍎'],B:['Bear','🐻'],C:['Cat','🐱'],D:['Dog','🐶'],E:['Elephant','🐘'],F:['Fish','🐟'],G:['Grapes','🍇'],H:['House','🏠'],I:['Ice cream','🍦'],J:['Juice','🧃'],K:['Kite','🪁'],L:['Lion','🦁'],M:['Monkey','🐵'],N:['Nuts','🥜'],O:['Octopus','🐙'],P:['Penguin','🐧'],Q:['Queen','👸'],R:['Rainbow','🌈'],S:['Sun','☀️'],T:['Turtle','🐢'],U:['Umbrella','☂️'],V:['Violin','🎻'],W:['Whale','🐳'],X:['Xylophone','xy'],Y:['Yo-yo','🪀'],Z:['Zebra','🦓']};
 const XY='<svg viewBox="0 0 48 48"><rect x="3" y="6" width="5" height="36" rx="2.5" fill="#fff" stroke="#8b6b3c" stroke-width="0"/><g stroke="#3a3366" stroke-width="1.5"><rect x="5" y="4" width="8" height="40" rx="3" fill="#ff4d6d"/><rect x="15" y="9" width="8" height="35" rx="3" fill="#ff9f1c"/><rect x="25" y="14" width="8" height="30" rx="3" fill="#2ec4b6"/><rect x="35" y="19" width="8" height="25" rx="3" fill="#7b5cff"/></g></svg>';
-const COLS=['#ff4d6d','#ff9f1c','#17b890','#7b5cff'];
+const COLS=['#f2a0b5','#f6a86b','#9fe0a0','#8fd0f0'];
 const LET={U:'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),L:'abcdefghijklmnopqrstuvwxyz'.split('')};
 const dense=s=>{const o=[];for(let i=0;i<s.length-1;i++){const[a,b]=[s[i],s[i+1]],L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(L/1.5));for(let k=0;k<n;k++)o.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])}o.push(s[s.length-1]);return o};
 // ---- tracing engine ----
@@ -193,16 +219,16 @@ function path(s,upto){ctx.beginPath();ctx.moveTo(s[0][0],s[0][1]);const n=upto==
 function draw(t){requestAnimationFrame(draw);ftick(t);if($('#tr').classList.contains('hide')||!W)return;
  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);ctx.translate(ox,oy);ctx.scale(sc,sc);ctx.lineCap='round';ctx.lineJoin='round';
  // guide
- E.dn.forEach(s=>{path(s);ctx.strokeStyle='#e4defa';ctx.lineWidth=19;ctx.stroke();ctx.setLineDash([2,7]);ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();ctx.setLineDash([])});
+ E.dn.forEach(s=>{path(s);ctx.strokeStyle='rgba(244,241,230,.16)';ctx.lineWidth=19;ctx.stroke();ctx.setLineDash([2,8]);ctx.strokeStyle='#f4f1e6';ctx.lineWidth=3.5;ctx.stroke();ctx.setLineDash([])});
  // completed + progress
  E.dn.forEach((s,i)=>{const c=COLS[i%4];if(i<E.si||E.done){path(s);ctx.strokeStyle=c;ctx.lineWidth=17;ctx.stroke();path(s);ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=5;ctx.stroke()}
   else if(i===E.si&&E.p>0){path(s,E.p);ctx.strokeStyle=c;ctx.lineWidth=17;ctx.stroke()}});
  // start markers
  if(!E.done){E.dn.forEach((s,i)=>{if(i<E.si)return;const cur=i===E.si,a=cur?s[E.p]:s[0],b=cur?(1+Math.sin(t/180)*.12):1,r=(cur?11:8)*b;
   ctx.beginPath();ctx.arc(a[0],a[1]-(cur?Math.abs(Math.sin(t/260))*6:0),r,0,7);ctx.fillStyle=cur?'#fff':'rgba(255,255,255,.8)';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=COLS[i%4];ctx.stroke();
-  if(E.dn.length>1){ctx.fillStyle=COLS[i%4];ctx.font='bold 13px Trebuchet MS';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(i+1,a[0],a[1]-(cur?Math.abs(Math.sin(t/260))*6:0)+1)}})}
+  if(E.dn.length>1){ctx.fillStyle=COLS[i%4];ctx.font='700 15px "Chalkduster","Bradley Hand",cursive';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(i+1,a[0],a[1]-(cur?Math.abs(Math.sin(t/260))*6:0)+1)}})}
  // trail
- trail.forEach((p,i)=>{ctx.globalAlpha=i/trail.length*.5;ctx.beginPath();ctx.arc(p[0],p[1],6*(i/trail.length)+1,0,7);ctx.fillStyle='#ffd23f';ctx.fill()});ctx.globalAlpha=1;
+ trail.forEach((p,i)=>{ctx.globalAlpha=i/trail.length*.5;ctx.beginPath();ctx.arc(p[0],p[1],6*(i/trail.length)+1,0,7);ctx.fillStyle='#f6d86b';ctx.fill()});ctx.globalAlpha=1;
  if(E.done){if(!cel)cel=t;const k=Math.min(1,(t-cel)/600);ctx.setTransform(dpr,0,0,dpr,0,0);for(let i=0;i<14;i++){const a=i*.45+t/900,rr=(40+i*7)*k,x=W/2+Math.cos(a)*rr*1.4,y=H/2+Math.sin(a)*rr;ctx.globalAlpha=1-k*.5;ctx.font='22px serif';ctx.fillText(i%2?'⭐':'✨',x,y)}ctx.globalAlpha=1}}
 $('#play').onclick=()=>{ac();$('#ovStart').classList.add('hide');pop()};
 addEventListener('keydown',e=>{if(!$('#ovStart').classList.contains('hide')||$('#tr').classList.contains('hide'))return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});

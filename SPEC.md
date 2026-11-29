@@ -46,3 +46,6 @@ SMOOTH
 - Input latency: pointerdown (not click) for game actions, touch-action:none on the play area, no 300ms delays, no accidental page scroll/zoom while playing, no text selection on long-press.
 - Measure: in headless Chrome run 10s of auto-play and log average frame time via performance.now(); must be ≤ 20 ms on the dev Mac at 1280×800 and at 390 px. Report the number.
 POLISH CHECKLIST (all required): pause/resume on visibilitychange · mute persists · best score persists · works in portrait phone + desktop · no console errors · no horizontal scroll · touch targets ≥ 44px (≥64px for kids) · how-to section ≥ 3 sentences · thumb.png key art eye-catching.
+
+## v4 (29/11, owner: "đừng để phong cách y hệt nhau" = don't make the styles identical)
+Every game follows its assigned art style in STYLES.md for thumb.png/og.png AND the in-game UI (start screen, menus, buttons, HUD type, end screen, background/palette). The old shared template (glossy vector + rays + sparkles + bottom outlined yellow title) is banned. Vary title placement and typeface between games.

@@ -13,3 +13,5 @@
 - Đợt 3 (39 game, tối đa 5/tác tử) phát khi đợt 2 xong.
 - 93 mẫu in 3D: đã giao phiên app-84 (SINHTON/in3d/ gợi ý), phiên này không làm.
 - 29/11 ~13:30: web 26 game + trang chủ kiểu cổng game v2 (linh vật, băng chạy, hàng thể loại). Đợt 3 đã phát ĐỦ 8 nhóm (A,B,C,D,E,F,G,H = 37 game). Kiểm định đợt 2 (24 game) đang chạy 2 tác tử; W2-A thể thao (6) chưa kiểm → gộp vào lượt kiểm đợt 3.
+- 29/11 ~10:05 (giờ máy): ĐÃ LÀM ĐỦ 93 game trong docs/. Web 50 (ready.txt). Đang kiểm định 43: thể thao+chữ (10), bài lá+trẻ em 3 (8), đua xe+cờ 2 (10), hành động+nhịp/đối kháng (7), kinh doanh+chiến thuật (8). PASS → ready.txt → build_hub → push → IndexNow. Chrome headless mồ côi của tác tử cũ ăn CPU; lệnh kill hàng loạt bị Mac chặn → chờ anh cho phép / anh thoát Chrome.
+- Anh 29/11: "đừng để phong cách y hệt nhau" → STYLES.md (15 phong cách, gán đủ 93 slug) + SPEC v4. Đổi phong cách 50 game đã đăng: 4 tác tử S1–S4 đang chạy. 43 game đang kiểm định → sau khi PASS mới đổi phong cách (tránh 2 tác tử sửa cùng tệp), rồi mới đăng.

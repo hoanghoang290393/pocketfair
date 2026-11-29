@@ -49,14 +49,42 @@ canvas{display:block}
 #c{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 #hint{position:absolute;top:0;right:max(8px,env(safe-area-inset-right));z-index:6;min-width:64px;min-height:64px;font-size:28px;padding:0}
 .hud{z-index:6}
+</style><style id="pf-skin">
+:root{--pp:#fff7e6;--ink:#2f4a2a;--a1:#e63946;--a1d:#a82432;--a2:#6a994e;--a3:#ffb703;--ff:"Futura","Avenir Next","Trebuchet MS",system-ui,sans-serif}
+body{font-family:var(--ff);color:var(--ink);background:#6a994e;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.8%27 numOctaves=%272%27/%3E%3CfeColorMatrix values=%270 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .09 0%27/%3E%3C/filter%3E%3Crect width=%27160%27 height=%27160%27 filter=%27url(%23n)%27/%3E%3C/svg%3E")}
+.top{position:relative;z-index:70;background:var(--pp);color:var(--ink);filter:drop-shadow(0 3px 3px rgba(60,35,15,.3))}
+.top::after{content:"";position:absolute;left:0;right:0;top:100%;height:9px;background:var(--pp);clip-path:polygon(0 0,100% 0,100.0% 2px,98.6% 6px,97.1% 7px,95.7% 8px,94.3% 7px,92.9% 6px,91.4% 3px,90.0% 4px,88.6% 7px,87.1% 4px,85.7% 4px,84.3% 7px,82.9% 2px,81.4% 7px,80.0% 5px,78.6% 4px,77.1% 5px,75.7% 7px,74.3% 8px,72.9% 5px,71.4% 5px,70.0% 8px,68.6% 2px,67.1% 4px,65.7% 3px,64.3% 8px,62.9% 4px,61.4% 4px,60.0% 8px,58.6% 4px,57.1% 4px,55.7% 8px,54.3% 7px,52.9% 7px,51.4% 6px,50.0% 3px,48.6% 3px,47.1% 6px,45.7% 7px,44.3% 7px,42.9% 4px,41.4% 3px,40.0% 2px,38.6% 7px,37.1% 2px,35.7% 2px,34.3% 6px,32.9% 4px,31.4% 2px,30.0% 2px,28.6% 4px,27.1% 3px,25.7% 8px,24.3% 5px,22.9% 5px,21.4% 6px,20.0% 5px,18.6% 6px,17.1% 2px,15.7% 8px,14.3% 7px,12.9% 7px,11.4% 2px,10.0% 6px,8.6% 6px,7.1% 7px,5.7% 7px,4.3% 4px,2.9% 3px,1.4% 8px,0.0% 2px)}
+.top b{font-family:var(--ff);font-weight:900;letter-spacing:.5px}
+.top a{opacity:.8}
+#mute{background:var(--a2);color:#fff;border-radius:46% 54% 50% 50%/52% 48% 52% 48%;box-shadow:0 3px 0 rgba(0,0,0,.2);width:56px;height:44px}
+#stage{font-family:var(--ff)}
+#stage::selection{background:transparent}
+.ov{background:rgba(106,153,78,.5);backdrop-filter:none;-webkit-backdrop-filter:none}
+.ov p{background:var(--pp);color:var(--ink);padding:14px 22px;border-radius:5px 12px 6px 11px;box-shadow:0 2px 0 rgba(255,255,255,.7) inset,0 6px 10px rgba(60,35,15,.3);transform:rotate(-1.5deg);text-shadow:none;font-family:var(--ff);font-weight:800;border:2px dashed rgba(0,0,0,.12);outline:5px solid var(--pp);outline-offset:-1px}
+.hero,.row3{background:var(--pp);padding:8px 22px;border-radius:7px 14px 8px 12px;box-shadow:0 7px 12px rgba(60,35,15,.3);transform:rotate(1.2deg);font-size:54px!important;letter-spacing:8px;animation:none}
+.big{background:var(--a1);border-radius:50% 46% 52% 48%/48% 52% 46% 50%;border:0;color:var(--pp);box-shadow:0 0 0 8px var(--a1d),0 0 0 11px var(--pp),0 14px 16px rgba(60,35,15,.4);text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.big:active{transform:translateY(4px);box-shadow:0 0 0 8px var(--a1d),0 0 0 11px var(--pp),0 6px 8px rgba(60,35,15,.4)}
+.hud,#hud{background:var(--pp);color:var(--ink);border-radius:4px 10px 5px 9px;box-shadow:0 4px 6px rgba(60,35,15,.3);font-family:var(--ff);font-weight:900;border-left:7px solid var(--a1);padding:3px 14px 3px 10px}
+.ps{display:inline-block;position:relative;width:1em;height:1em;vertical-align:-.12em;background:#e9a010;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.ps::before{content:"";position:absolute;inset:20%;background:#ffd166;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.hud .ps,#hud .ps{width:.9em;height:.9em}
+.stars3,.row3{filter:drop-shadow(0 4px 3px rgba(60,35,15,.4))}
+.row3{filter:none;font-size:56px;display:flex;gap:10px}
+.stars3 .ps,.row3 .ps{width:62px;height:62px}
+.pill{background:var(--pp);border-radius:12px 18px 13px 17px;box-shadow:0 5px 0 rgba(60,35,15,.25),0 7px 8px rgba(60,35,15,.2);color:var(--ink)}
+.spark{width:16px;height:20px;font-size:0;border-radius:2px;box-shadow:0 2px 3px rgba(60,35,15,.35)}
+
+#stage{background:#6a994e}
+#stage:before{content:"";position:absolute;left:0;right:0;bottom:0;top:auto;height:38%;background:#588157;box-shadow:0 -5px 9px rgba(20,50,20,.35);clip-path:polygon(0 0,100% 0,100.0% 5px,98.6% 7px,97.1% 8px,95.7% 4px,94.3% 5px,92.9% 2px,91.4% 3px,90.0% 4px,88.6% 5px,87.1% 10px,85.7% 5px,84.3% 8px,82.9% 12px,81.4% 2px,80.0% 9px,78.6% 9px,77.1% 9px,75.7% 8px,74.3% 9px,72.9% 11px,71.4% 5px,70.0% 8px,68.6% 3px,67.1% 9px,65.7% 5px,64.3% 2px,62.9% 6px,61.4% 10px,60.0% 8px,58.6% 9px,57.1% 8px,55.7% 3px,54.3% 12px,52.9% 6px,51.4% 3px,50.0% 3px,48.6% 8px,47.1% 11px,45.7% 8px,44.3% 3px,42.9% 12px,41.4% 2px,40.0% 7px,38.6% 5px,37.1% 3px,35.7% 9px,34.3% 12px,32.9% 10px,31.4% 5px,30.0% 11px,28.6% 4px,27.1% 11px,25.7% 3px,24.3% 10px,22.9% 2px,21.4% 9px,20.0% 5px,18.6% 4px,17.1% 11px,15.7% 9px,14.3% 11px,12.9% 9px,11.4% 6px,10.0% 10px,8.6% 7px,7.1% 8px,5.7% 4px,4.3% 4px,2.9% 11px,1.4% 3px,0.0% 10px);animation:none}
+#hint{background:var(--pp);border-radius:48% 52% 46% 54%/52% 46% 54% 48%;box-shadow:0 0 0 5px #ffb703,0 8px 10px rgba(20,50,20,.4)}
 </style></head><body>
 <header class="top"><a href="../">← Pocketfair</a><b>Munch Maze</b><button id="mute" aria-label="Sound on or off">🔊</button></header>
 <main id="stage">
-<div class="hud">🏁 <span id="lv">1</span></div>
+<div class="hud">LEVEL <span id="lv">1</span></div>
 <button class="pill" id="hint" aria-label="Show me the way">💡</button>
 <canvas id="c"></canvas>
 <div class="ov" id="ovStart"><div class="hero">🐭🧀</div><button class="big" id="play" aria-label="Play">▶</button><p>Drag the critter to its treat!</p></div>
-<div class="ov hide" id="ovWin"><div class="stars3"><span>⭐</span><span>⭐</span><span>⭐</span></div><div class="hero" id="winem"></div><button class="big" id="next" aria-label="Next maze">▶</button></div>
+<div class="ov hide" id="ovWin"><div class="stars3"><span class="ps"></span><span class="ps"></span><span class="ps"></span></div><div class="hero" id="winem"></div><button class="big" id="next" aria-label="Next maze">▶</button></div>
 
 </main>
 <section class="how"><h2>How to play</h2><p>Put a finger or the mouse anywhere and drag toward the treat: the critter slides along the corridors and simply stops at walls, so you can never fail. On a computer you can also use the arrow keys. Stuck? Tap the lightbulb to show a trail of paw prints. Every maze is brand new and they get a little bigger each time you win.</p>
@@ -100,11 +128,11 @@ const cx=i=>mx+(i%M.c+.5)*cs,cy=i=>my+(((i/M.c)|0)+.5)*cs;
 function size(){const r0=stage.getBoundingClientRect();W=r0.width;H=r0.height;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;if(!M)return;
  const aw=W-20,ah=H-70;cs=Math.floor(Math.min(aw/M.c,ah/M.r));mx=Math.round((W-cs*M.c)/2);my=Math.round(60+(ah-cs*M.r)/2+4);
  layer=document.createElement('canvas');layer.width=W*dpr;layer.height=H*dpr;const g=layer.getContext('2d');g.scale(dpr,dpr);g.lineCap='round';g.lineJoin='round';
- const pad=cs*.42;g.fillStyle='#2f8f4e';g.beginPath();g.roundRect(mx-pad*.5,my-pad*.5,cs*M.c+pad,cs*M.r+pad,cs*.35);g.shadowColor='rgba(0,0,0,.3)';g.shadowBlur=14;g.shadowOffsetY=6;g.fill();g.shadowColor='transparent';
+ const pad=cs*.42;g.fillStyle='#bc6c25';g.beginPath();g.roundRect(mx-pad*.8,my-pad*.8,cs*M.c+pad*1.6,cs*M.r+pad*1.6,cs*.2);g.shadowColor='rgba(20,40,10,.45)';g.shadowBlur=14;g.shadowOffsetY=6;g.fill();g.shadowColor='transparent';g.fillStyle='#2f6b3a';g.beginPath();g.roundRect(mx-pad*.5,my-pad*.5,cs*M.c+pad,cs*M.r+pad,cs*.12);g.shadowColor='rgba(0,0,0,.3)';g.shadowBlur=6;g.shadowOffsetY=3;g.fill();g.shadowColor='transparent';
  // hedge texture
  g.fillStyle='rgba(255,255,255,.07)';for(let i=0;i<M.c*M.r*3;i++){g.beginPath();g.arc(mx+Math.random()*cs*M.c,my+Math.random()*cs*M.r,cs*.1,0,7);g.fill()}
  const draw=(w,col)=>{g.strokeStyle=col;g.lineWidth=w;g.beginPath();for(let i=0;i<M.c*M.r;i++){const x=cx(i),y=cy(i);g.moveTo(x,y);g.lineTo(x,y+.01);if(M.o[i]&2){g.moveTo(x,y);g.lineTo(cx(i+1),y)}if(M.o[i]&4){g.moveTo(x,y);g.lineTo(x,cy(i+M.c))}}g.stroke()};
- draw(cs*.9,'#1f6b38');draw(cs*.74,'#f6e7b4');draw(cs*.6,'#fff4cf')}
+ draw(cs*.9,'#a7c957');draw(cs*.84,'#1d4d29');draw(cs*.74,'#f2e8cf');draw(cs*.6,'#fbf3dc')}
 function canMove(i,d){return !!(M.o[i]&[1,2,4,8][d])}
 const DV=[-1,1,'c',-1];
 function nb(i,d){return d===0?i-M.c:d===1?i+1:d===2?i+M.c:i-1}
@@ -124,9 +152,9 @@ function frame(t){requestAnimationFrame(frame);ftick(t);if(!M||!layer)return;
  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);ctx.drawImage(layer,0,0,W,H);
  ctx.textAlign='center';ctx.textBaseline='middle';
  // paw trail
- ctx.fillStyle='rgba(255,170,90,.55)';trail.forEach(i=>{if(i!==cur){ctx.beginPath();ctx.arc(cx(i),cy(i),cs*.1,0,7);ctx.fill()}});
+ ctx.fillStyle='rgba(231,111,81,.65)';trail.forEach(i=>{if(i!==cur){ctx.beginPath();ctx.arc(cx(i),cy(i),cs*.1,0,7);ctx.fill()}});
  // hint
- if(hintAt&&t-hintAt<3500){ctx.fillStyle='#ff5fa2';hintPath.forEach((i,k)=>{const a=(t/200-k*.35);ctx.globalAlpha=.4+.6*Math.max(0,Math.sin(a));ctx.beginPath();ctx.arc(cx(i),cy(i),cs*.15,0,7);ctx.fill()});ctx.globalAlpha=1}
+ if(hintAt&&t-hintAt<3500){ctx.fillStyle='#e63946';hintPath.forEach((i,k)=>{const a=(t/200-k*.35);ctx.globalAlpha=.4+.6*Math.max(0,Math.sin(a));ctx.beginPath();ctx.arc(cx(i),cy(i),cs*.15,0,7);ctx.fill()});ctx.globalAlpha=1}
  // treat
  const pu=1+Math.sin(t/260)*.1;ctx.font=Math.floor(cs*.62*pu)+'px "Apple Color Emoji","Segoe UI Emoji",sans-serif';ctx.save();ctx.translate(cx(goal),cy(goal));ctx.rotate(Math.sin(t/400)*.12);ctx.fillText(pair[1],0,2);ctx.restore();
  // critter

@@ -61,10 +61,34 @@ canvas{display:block}
 #cvw{flex:1;position:relative;margin-top:8px;border-radius:26px;background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 4px #fff;overflow:hidden}
 #cvw canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 #nx.glow{animation:throb .8s ease-in-out infinite;background:#ffd23f}
+</style><style id="pf-skin">
+body{font-family:"Bradley Hand","Marker Felt","Segoe Print","Comic Sans MS",cursive;background:#fbf6e6;color:#2f3b52}
+.top{height:50px;background:#fffdf4;box-shadow:0 2px 0 #2f3b52,0 6px 8px rgba(47,59,82,.15);position:relative;z-index:70}
+.top b{font-family:"Bradley Hand","Marker Felt","Segoe Print","Comic Sans MS",cursive;font-size:28px;color:#d1495b}
+.top a{font-size:17px;opacity:.85;font-weight:700}
+#mute{background:#fffdf4;border:2.5px solid #2f3b52;border-radius:255px 14px 225px 14px/14px 225px 14px 255px;width:56px;height:44px}
+#stage{background:#fbf6e6 repeating-linear-gradient(#fbf6e6 0 29px,rgba(120,170,215,.55) 29px 30px)}
+#stage:before{background:linear-gradient(90deg,transparent 54px,rgba(225,100,100,.65) 54px 56px,transparent 56px)}
+.ov{background:rgba(251,246,230,.8);backdrop-filter:none;-webkit-backdrop-filter:none}
+.ov p{font-family:"Bradley Hand","Marker Felt","Segoe Print","Comic Sans MS",cursive;font-weight:700;font-size:28px;background:#fffdf4;border:2.5px solid #2f3b52;border-radius:255px 14px 225px 14px/14px 225px 14px 255px;padding:10px 22px;box-shadow:3px 5px 0 rgba(47,59,82,.22);text-shadow:none;transform:rotate(-1.2deg)}
+.hero{font-size:56px;background:#fffdf4;border:2.5px solid #2f3b52;border-radius:12px 22px 14px 20px;padding:6px 20px;box-shadow:4px 6px 0 rgba(47,59,82,.22);transform:rotate(1.5deg)}
+.big{background:repeating-linear-gradient(45deg,rgba(255,255,255,.2) 0 3px,transparent 3px 8px),#f08a24;border:4px solid #2f3b52;border-radius:52% 48% 50% 50%/48% 52% 48% 52%;box-shadow:5px 7px 0 rgba(47,59,82,.3);color:#fffdf4;animation:none;text-shadow:2px 2px 0 rgba(47,59,82,.5)}
+.big:active{transform:translate(3px,4px);box-shadow:2px 3px 0 rgba(47,59,82,.3)}
+.hud{background:#fffdf4;border:2.5px solid #2f3b52;border-radius:255px 14px 225px 14px/14px 225px 14px 255px;box-shadow:3px 4px 0 rgba(47,59,82,.22);color:#2f3b52;font-family:"Bradley Hand","Marker Felt","Segoe Print","Comic Sans MS",cursive;padding:2px 14px}
+.ps{width:1em;height:1em;vertical-align:-.12em}
+.pill{background:#fffdf4;border:2.5px solid #2f3b52;border-radius:255px 14px 225px 14px/14px 225px 14px 255px;box-shadow:3px 4px 0 rgba(47,59,82,.25);color:#2f3b52;font-family:"Bradley Hand","Marker Felt","Segoe Print","Comic Sans MS",cursive}
+.pill:active{transform:translate(2px,3px);box-shadow:1px 1px 0 rgba(47,59,82,.25)}
+#mt{font-family:"Bradley Hand","Marker Felt","Segoe Print","Comic Sans MS",cursive;color:#d1495b;font-weight:700;font-size:30px}
+.pt{background:#fffdf4;border:2.5px solid #2f3b52;border-radius:8px 14px 9px 13px;box-shadow:3px 5px 0 rgba(47,59,82,.22);transform:rotate(-.8deg)}
+.pt:nth-child(even){transform:rotate(.9deg)}
+.pt b{background:#2f3b52;font-family:"Bradley Hand","Marker Felt","Segoe Print","Comic Sans MS",cursive}
+#pn{font-family:"Bradley Hand","Marker Felt","Segoe Print","Comic Sans MS",cursive;color:#d1495b;font-size:28px;background:#fffdf4;border:2.5px solid #2f3b52;border-radius:255px 14px 225px 14px/14px 225px 14px 255px;box-shadow:3px 4px 0 rgba(47,59,82,.22)}
+#cvw{background:rgba(255,253,244,.8);border:2.5px solid #2f3b52;border-radius:10px 18px 12px 16px;box-shadow:4px 6px 0 rgba(47,59,82,.2)}
+#nx.glow{background:#f6cf4a}
 </style></head><body>
 <header class="top"><a href="../">← Pocketfair</a><b>Dotty Pals</b><button id="mute" aria-label="Sound on or off">🔊</button></header>
 <main id="stage">
-<div id="menu"><div id="mt"><span>Pick a picture!</span><div class="hud" style="position:static">⭐ <span id="sc">0</span></div></div><div id="mg"></div></div>
+<div id="menu"><div id="mt"><span>Pick a picture!</span><div class="hud" style="position:static"><svg class="ps" viewBox="0 0 24 24"><path d="M12 2.5l3 6.8 7.2.7-5.4 4.8 1.6 7.2L12 18.3 5.6 22l1.6-7.2L1.8 10l7.2-.7z" fill="#f6d86b" stroke="#2f3b52" stroke-width="1.6" stroke-linejoin="round"/></svg> <span id="sc">0</span></div></div><div id="mg"></div></div>
 <div id="play2" class="hide"><div id="bar"><button class="pill" id="bk" aria-label="Back to pictures">☰</button><div id="pn"></div><button class="pill" id="nx" aria-label="Next picture">▶</button></div><div id="cvw"><canvas id="c"></canvas></div></div>
 <div class="ov" id="ovStart"><div class="hero">1️⃣2️⃣3️⃣</div><button class="big" id="play" aria-label="Play">▶</button><p>Connect the dots to find the surprise!</p></div>
 
@@ -136,9 +160,9 @@ PICS.forEach(p=>{p.dots=sample(p.pts,p.n)});
 const cv=$('#c'),ctx=cv.getContext('2d');
 let finT=0,done=ld('done',{}),cur=null,k=0,W=0,H=0,dpr=1,sc=1,ox=0,oy=0,fin=0,fp=null,t0=0;
 function stars(){return Object.keys(done).length}
-function draw0(g,P,col,ex){g.beginPath();P.pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fillStyle=col;g.fill();g.lineJoin='round';g.lineWidth=3;g.strokeStyle='rgba(255,255,255,.9)';g.stroke();if(ex){g.save();g.clip();ex(g);g.restore()}}
+function draw0(g,P,col,ex){g.beginPath();P.pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fillStyle=col;g.fill();g.lineJoin='round';g.lineWidth=3;g.strokeStyle='#2f3b52';g.stroke();if(ex){g.save();g.clip();ex(g);g.restore()}}
 function buildMenu(){const mg=$('#mg');mg.innerHTML='';PICS.forEach((P,i)=>{const b=document.createElement('button');b.className='pt';b.setAttribute('aria-label',P.nm+', '+P.n+' dots');const c=document.createElement('canvas');c.width=c.height=200;const g=c.getContext('2d');g.scale(2,2);const d=!!done[P.nm];
- g.save();g.translate(4,4);g.scale(.92,.92);if(d){draw0(g,P,P.f,P.ex);g.lineWidth=3;P.pts.length;}else{g.beginPath();P.pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fillStyle='#f0ecff';g.fill();g.strokeStyle='#cfc6f5';g.lineWidth=2;g.stroke();P.dots.forEach((q,j)=>C(g,q[0],q[1],2.6,'#00a7c4'))}g.restore();
+ g.save();g.translate(4,4);g.scale(.92,.92);if(d){draw0(g,P,P.f,P.ex);g.lineWidth=3;P.pts.length;}else{g.beginPath();P.pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fillStyle='#fffdf4';g.fill();g.strokeStyle='#8a94a6';g.lineWidth=2;g.setLineDash([3,3]);g.stroke();g.setLineDash([]);P.dots.forEach((q,j)=>C(g,q[0],q[1],2.6,'#2f3b52'))}g.restore();
  b.appendChild(c);b.insertAdjacentHTML('beforeend','<b>1–'+P.n+'</b>'+(d?'<i>⭐</i>':''));b.onclick=()=>open(P);mg.appendChild(b)});$('#sc').textContent=stars()}
 function open(P){ac();cur=P;k=0;fin=0;finT=0;fp=null;$('#menu').classList.add('hide');$('#play2').classList.remove('hide');$('#nx').classList.remove('glow');$('#pn').textContent=P.nm+' · 1–'+P.n;size();pop()}
 function size(){if($('#play2').classList.contains('hide'))return;const r=$('#cvw').getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;const S=Math.min(W,H)*.9;sc=S/100;ox=(W-S)/2;oy=(H-S)/2}
@@ -157,17 +181,17 @@ $('#nx').onclick=()=>{const i=PICS.indexOf(cur);let j=(i+1)%PICS.length;for(let 
 function frame(t){requestAnimationFrame(frame);ftick(t);if(!cur||!W)return;const P=cur,g=ctx;if(fin&&!finT)finT=t;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);g.translate(ox,oy);g.scale(sc,sc);g.lineCap='round';g.lineJoin='round';
  const n=P.n,D=P.dots;
  // lines
- for(let i=1;i<Math.min(k,n);i++){g.strokeStyle='hsl('+(i*360/n)+',80%,55%)';g.lineWidth=2.4;g.beginPath();g.moveTo(D[i-1][0],D[i-1][1]);g.lineTo(D[i][0],D[i][1]);g.stroke()}
- if(k>n){g.strokeStyle='hsl(0,80%,55%)';g.lineWidth=2.4;g.beginPath();g.moveTo(D[n-1][0],D[n-1][1]);g.lineTo(D[0][0],D[0][1]);g.stroke()}
- if(!fin&&fp&&k>0){const a=D[(k-1)%n];g.strokeStyle='rgba(0,167,196,.55)';g.setLineDash([2,3]);g.lineWidth=1.6;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(fp[0],fp[1]);g.stroke();g.setLineDash([])}
+ for(let i=1;i<Math.min(k,n);i++){g.strokeStyle='hsl('+(i*360/n)+',72%,48%)';g.lineWidth=3.2;g.beginPath();g.moveTo(D[i-1][0],D[i-1][1]);g.lineTo(D[i][0],D[i][1]);g.stroke()}
+ if(k>n){g.strokeStyle='hsl(0,72%,48%)';g.lineWidth=3.2;g.beginPath();g.moveTo(D[n-1][0],D[n-1][1]);g.lineTo(D[0][0],D[0][1]);g.stroke()}
+ if(!fin&&fp&&k>0){const a=D[(k-1)%n];g.strokeStyle='rgba(47,59,82,.5)';g.setLineDash([2,3]);g.lineWidth=1.6;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(fp[0],fp[1]);g.stroke();g.setLineDash([])}
  // reveal
  if(fin){const a=Math.min(1,(t-finT)/700),e=1+(1-a)*-.1+Math.sin(a*3.14)*.06;g.save();g.translate(50,50);g.scale(e,e);g.translate(-50,-50);g.globalAlpha=a;draw0(g,P,P.f,P.ex);g.restore();g.globalAlpha=1}
  // dots + numbers
- const cx=D.reduce((s,d)=>s+d[0],0)/n,cy=D.reduce((s,d)=>s+d[1],0)/n,fs=Math.max(11,Math.min(20,sc*4.2))/sc;g.font='bold '+fs+'px "Trebuchet MS",sans-serif';g.textAlign='center';g.textBaseline='middle';
+ const cx=D.reduce((s,d)=>s+d[0],0)/n,cy=D.reduce((s,d)=>s+d[1],0)/n,fs=Math.max(11,Math.min(20,sc*4.2))/sc;g.font='700 '+(fs*1.2)+'px "Marker Felt","Bradley Hand","Comic Sans MS",cursive';g.textAlign='center';g.textBaseline='middle';
  const nxt=k%n;
  D.forEach((d,i)=>{const used=i<k&&k<=n||k>n;const isN=!fin&&i===nxt&&k<=n;const r=(isN?3.4+Math.sin(t/160)*.7:2.5);
-  if(!(fin&&t-finT>600)){C(g,d[0],d[1],r,isN?'#ff5fa2':used?'#17b890':'#00a7c4');C(g,d[0],d[1],r*.4,'#fff');
-   let vx=d[0]-cx,vy=d[1]-cy,L=Math.hypot(vx,vy)||1;vx/=L;vy/=L;const lx=d[0]+vx*(r+fs*.7),ly=d[1]+vy*(r+fs*.7);g.lineWidth=fs*.28;g.strokeStyle='#fff';g.strokeText(i+1,lx,ly);g.fillStyle=isN?'#d4237a':'#2b2350';g.fillText(i+1,lx,ly)}});
+  if(!(fin&&t-finT>600)){C(g,d[0],d[1],r,isN?'#d1495b':'#2f3b52');C(g,d[0],d[1],r*.4,'#fbf6e6');
+   let vx=d[0]-cx,vy=d[1]-cy,L=Math.hypot(vx,vy)||1;vx/=L;vy/=L;const lx=d[0]+vx*(r+fs*.7),ly=d[1]+vy*(r+fs*.7);g.lineWidth=fs*.28;g.strokeStyle='#fbf6e6';g.strokeText(i+1,lx,ly);g.fillStyle=isN?'#d1495b':'#2f3b52';g.fillText(i+1,lx,ly)}});
  if(!fin&&k>n-1&&k<=n){}
 }
 $('#play').onclick=()=>{ac();$('#ovStart').classList.add('hide');pop()};

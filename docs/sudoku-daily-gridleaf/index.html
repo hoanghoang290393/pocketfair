@@ -53,6 +53,36 @@ button{transition:transform .08s,background .15s}button:active{transform:scale(.
 .tools{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
 .tools button{flex:1;min-width:64px;font-size:14px;padding:6px}
 
+</style><style id="pf-skin">:root{--bg:#f5eddd;--fg:#3f372c;--card:#fbf6e9;--acc:#6f9a82;--acc2:#a9c5d8;--mut:#8c7f6b;--line:#d8c9ac}
+html,body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.27 0 0 0 0 0.16 0 0 0 0.30 0'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse 70% 35% at 10% 6%,#e8b4b866,transparent 70%),radial-gradient(ellipse 60% 40% at 95% 45%,#a9c5d855,transparent 70%),radial-gradient(ellipse 70% 40% at 20% 100%,#c9d9a866,transparent 70%),#f5eddd!important;background-attachment:fixed!important;color:#3f372c;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif!important;font-weight:400}
+.top{background:transparent!important;border-bottom:1px solid #d8c9ac!important}
+.top a{font-style:italic;letter-spacing:.02em}
+.top h1{font:italic 400 24px/1.1 "Iowan Old Style",Palatino,Georgia,serif!important;letter-spacing:.04em}
+button{font-family:inherit!important;font-weight:400;border-radius:22px 18px 24px 16px / 18px 24px 16px 22px;background:#fbf6e9;border:1px solid #d8c9ac;color:#3f372c;box-shadow:0 2px 6px #8c7f6b33}
+button:hover{border-color:#6f9a82}
+button.pri,button.on{background:linear-gradient(135deg,#6f9a82ee,#6f9a82b0);border-color:#6f9a8288;color:#fffdf6;font-weight:600;font-style:italic;box-shadow:0 3px 10px #6f9a8255}
+.ov{background:#f5edddd9!important}
+.dlg{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.27 0 0 0 0 0.16 0 0 0 0.30 0'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E"),#fbf6e9!important;border:1px solid #d8c9ac!important;border-radius:34px 20px 30px 22px / 22px 32px 20px 30px!important;box-shadow:0 10px 36px #8c7f6b55!important;position:relative}
+.dlg h2{font:italic 400 32px/1.1 "Iowan Old Style",Palatino,Georgia,serif;letter-spacing:.02em}
+.dlg::before{content:"";position:absolute;inset:-14px -10px auto auto;width:120px;height:90px;background:radial-gradient(ellipse,#e8b4b888,transparent 70%);z-index:-1;border-radius:50%}
+.how h2{font-style:italic;font-weight:400;font-size:20px}
+.how{font-family:"Iowan Old Style",Palatino,Georgia,serif}
+
+:root{--ink:#b9a47e;--cell:#fdf9ef;--given:#3d3427;--user:#4a76a4;--hl:#f2e9d2;--sel:#cde0d2;--same:#ead6e0}
+#bd{border:2px solid var(--ink);border-radius:8px 5px 9px 6px;gap:1px;box-shadow:0 8px 24px #a9c5d855,0 0 0 6px #fbf6e9,0 0 0 7px #d8c9ac}
+.c{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-weight:400;transition:background .25s}
+.c.g{font-weight:700;color:var(--given)}
+.c.r{background:var(--hl)}
+.c.s{box-shadow:inset 0 0 16px #6f9a8266}
+.c.bad{color:#b8475a!important;background:#f3d6d9!important;font-style:italic}
+.nt{font-style:italic;color:#9a8b72}
+#pad button{font-family:inherit;font-size:24px;font-weight:400;font-style:italic;border-radius:26px 14px 22px 16px / 16px 24px 14px 26px}
+#pad button small{font-style:normal}
+.hud{font-style:italic;font-size:15px}
+.modes button{font-size:15px;font-style:italic}
+.modes button.pri{background:linear-gradient(135deg,#e8b4b8dd,#e8b4b899);color:#5a2a33;border-color:#e8b4b8}
+.tools button{font-size:14px;font-style:italic}
+#startov .dlg button.pri{font-size:20px!important;font-family:inherit}
 </style></head><body>
 <header class="top"><a href="../">← Pocketfair</a><h1>Gridleaf Sudoku</h1><button id="mute" aria-label="Toggle sound">🔊</button></header>
 <div id="app">

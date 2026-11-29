@@ -40,6 +40,23 @@ button{transition:transform .08s,background .15s}button:active{transform:scale(.
 #cv{display:block;width:100%;touch-action:none;border-radius:18px}
 .tools{display:flex;gap:8px;margin-top:8px}.tools button{flex:1}
 
+</style><style id="pf-skin">:root{--bg:#e1efec;--fg:#1d3a3a;--card:#ffffff;--acc:#e0577a;--acc2:#a8335a;--mut:#58807c;--line:#a6c7c1}
+html,body{background:linear-gradient(180deg,#e1efec,#f5faf8) fixed,#e1efec!important;color:#1d3a3a;font-family:"Avenir Next","Trebuchet MS","Segoe UI",system-ui,sans-serif!important}
+.top{background:#ffffff!important;border-bottom:3px solid #a6c7c1!important;box-shadow:0 3px 0 #a6c7c1}
+.top a{font-weight:700;letter-spacing:.02em}
+.top h1{font:800 18px "Avenir Next","Trebuchet MS","Segoe UI",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+button{font-family:inherit!important;font-weight:700;border-radius:4px!important;background:#ffffff;border:2px solid #a6c7c1;color:#1d3a3a;box-shadow:0 4px 0 #a6c7c1;transform:translateY(0);transition:transform .06s,box-shadow .06s}
+button:hover{border-color:#a8335a}
+button:active{transform:translateY(3px)!important;box-shadow:0 1px 0 #a6c7c1!important}
+button.pri,button.on{background:#e0577a;color:#fff;border-color:#a8335a;box-shadow:0 5px 0 #a8335a;text-shadow:0 1px 0 #a8335a}
+.ov{background:#e1efeccc!important}
+.dlg{background:#ffffff!important;border:3px solid #1d3a3a!important;border-radius:6px!important;box-shadow:8px 8px 0 #a6c7c1!important;position:relative}
+.dlg h2{font:800 28px "Avenir Next","Trebuchet MS","Segoe UI",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.dlg::after{content:"";position:absolute;right:-3px;top:-3px;width:46px;height:23px;background:linear-gradient(135deg,transparent 50%,#e0577a 50%);clip-path:polygon(100% 0,0 0,100% 100%)}
+.how h2{text-transform:uppercase;letter-spacing:.1em;font-size:15px}
+
+.hud .st{border-radius:4px!important;border:2px solid #a6c7c1;background:#fff;box-shadow:0 4px 0 #a6c7c1;font-weight:800}
+.hud .st b{text-shadow:none!important;font-weight:800;font-size:26px}
 </style></head><body>
 <header class="top"><a href="../">← Pocketfair</a><h1>Cratefit</h1><button id="mute" aria-label="Toggle sound">🔊</button></header>
 <div id="app"><div class="hud"><div class="st">SCORE<b id="sc">0</b></div><div class="st">BEST<b id="bs">0</b></div><div class="st">COMBO<b id="cb">x0</b></div></div>
@@ -78,31 +95,36 @@ function newSet(g,rnd,score){for(let tries=0;tries<50;tries++){const s=[0,1,2].m
 function isOver(g,pieces){return pieces.every(p=>!p||!anyFit(g,SH[p.id]))}
 //#/LOGIC
 const $=id=>document.getElementById(id);const cv=$('cv'),ctx=cv.getContext('2d');
-const COL=[null,'#ff6b6b','#ffb938','#2ec4b6','#9b6bff','#8bd450','#4aa8ff'];
+const COL=[null,'#ef6a5b','#f2b23a','#2fb9a8','#7d6af0','#7cc24a','#3f9be0'];
+const TONE=COL.map(c=>{if(!c)return null;const n=parseInt(c.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255,m=(k)=>'rgb('+Math.min(255,Math.round(r*k))+','+Math.min(255,Math.round(g*k))+','+Math.min(255,Math.round(b*k))+')';return[m(1.18),m(.9),m(.68)]});
 let G=new Array(81).fill(0),P=[null,null,null],score=0,best=PF.get('best',0),combo=0,over=false,W=0,Hh=0,cs=0,m=0,bx=0,by=0,dpr=1,drag=null,fx=[],pops=[],pl=[],shake=0,t0=0,started=false,coolDown=0;
 function layout(){W=Math.min($('app').clientWidth-20,480);dpr=Math.min(2,window.devicePixelRatio||1);m=W*.02;cs=(W-m*2)/9;bx=m;by=m;Hh=Math.round(m*2+cs*9+cs*3.6);cv.style.height=Hh+'px';cv.width=Math.round(W*dpr);cv.height=Math.round(Hh*dpr)}
 function trayPos(i){const sh=SH[P[i].id],h=sh.length,w=sh[0].length;const sc=Math.min(.62,(W/3*.86)/(w*cs),(cs*3.0)/(h*cs));const z=cs*sc;const cx=W/3*(i+.5),cy=by+cs*9+m+cs*1.8;return{z,x:cx-w*z/2,y:cy-h*z/2}}
-function gem(x,y,z,col,a){const r=z*.2;ctx.globalAlpha=a===undefined?1:a;ctx.fillStyle=col;ctx.beginPath();ctx.roundRect(x+1,y+1,z-2,z-2,r);ctx.fill();const g=ctx.createLinearGradient(x,y,x,y+z);g.addColorStop(0,'rgba(255,255,255,.45)');g.addColorStop(.5,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(0,0,0,.25)');ctx.fillStyle=g;ctx.beginPath();ctx.roundRect(x+1,y+1,z-2,z-2,r);ctx.fill();ctx.fillStyle='rgba(255,255,255,.5)';ctx.beginPath();ctx.roundRect(x+z*.18,y+z*.14,z*.36,z*.12,z*.06);ctx.fill();ctx.globalAlpha=1}
-function shapeDraw(sh,x,y,z,col,a){for(let i=0;i<sh.length;i++)for(let j=0;j<sh[0].length;j++)if(sh[i][j])gem(x+j*z,y+i*z,z,COL[col],a)}
+function gem(x,y,z,col,a){const t=TONE[col]||TONE[1],w=z+2,X=x-1,Y=y-1;ctx.globalAlpha=a===undefined?1:a;
+ if(a===undefined||a>.5){ctx.fillStyle='rgba(31,51,71,.2)';ctx.beginPath();ctx.moveTo(X+w*.5+3,Y+3);ctx.lineTo(X+w+3,Y+w*.25+3);ctx.lineTo(X+w+3,Y+w*.75+3);ctx.lineTo(X+w*.5+3,Y+w+3);ctx.lineTo(X+3,Y+w*.75+3);ctx.lineTo(X+3,Y+w*.25+3);ctx.closePath();ctx.fill()}
+ ctx.fillStyle=t[0];ctx.beginPath();ctx.moveTo(X+w*.5,Y);ctx.lineTo(X+w,Y+w*.25);ctx.lineTo(X+w*.5,Y+w*.5);ctx.lineTo(X,Y+w*.25);ctx.closePath();ctx.fill();
+ ctx.fillStyle=t[1];ctx.beginPath();ctx.moveTo(X,Y+w*.25);ctx.lineTo(X+w*.5,Y+w*.5);ctx.lineTo(X+w*.5,Y+w);ctx.lineTo(X,Y+w*.75);ctx.closePath();ctx.fill();
+ ctx.fillStyle=t[2];ctx.beginPath();ctx.moveTo(X+w*.5,Y+w*.5);ctx.lineTo(X+w,Y+w*.25);ctx.lineTo(X+w,Y+w*.75);ctx.lineTo(X+w*.5,Y+w);ctx.closePath();ctx.fill();ctx.globalAlpha=1}
+function shapeDraw(sh,x,y,z,col,a){for(let i=0;i<sh.length;i++)for(let j=0;j<sh[0].length;j++)if(sh[i][j])gem(x+j*z,y+i*z,z,col,a)}
 function targetCell(){if(!drag)return null;const sh=SH[P[drag.i].id];const c=Math.round((drag.x-bx)/cs),r=Math.round((drag.y-by)/cs);return {r,c,ok:canPlace(G,sh,r,c)}}
 function render(ts){requestAnimationFrame(render);t0=ts;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,Hh);
  ctx.save();if(shake>0){ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.88;if(shake<.3)shake=0}
- const bg=ctx.createLinearGradient(0,0,0,Hh);bg.addColorStop(0,'#2a2250');bg.addColorStop(1,'#1a1535');ctx.fillStyle=bg;ctx.beginPath();ctx.roundRect(0,0,W,Hh,18);ctx.fill();
- ctx.fillStyle='rgba(0,0,0,.28)';ctx.beginPath();ctx.roundRect(bx-4,by-4,cs*9+8,cs*9+8,12);ctx.fill();
- for(let r=0;r<9;r++)for(let c=0;c<9;c++){const alt=((Math.floor(r/3)+Math.floor(c/3))%2);ctx.fillStyle=alt?'rgba(255,255,255,.10)':'rgba(255,255,255,.04)';ctx.beginPath();ctx.roundRect(bx+c*cs+1.5,by+r*cs+1.5,cs-3,cs-3,cs*.14);ctx.fill()}
+ const bg=ctx.createLinearGradient(0,0,0,Hh);bg.addColorStop(0,'#cfe6f2');bg.addColorStop(1,'#eaf4f8');ctx.fillStyle=bg;ctx.beginPath();ctx.roundRect(0,0,W,Hh,18);ctx.fill();
+ ctx.fillStyle='#8fb0c2';ctx.beginPath();ctx.roundRect(bx-4+4,by-4+5,cs*9+8,cs*9+8,6);ctx.fill();ctx.fillStyle='#9fbccd';ctx.beginPath();ctx.roundRect(bx-4,by-4,cs*9+8,cs*9+8,6);ctx.fill();
+ for(let r=0;r<9;r++)for(let c=0;c<9;c++){const alt=((Math.floor(r/3)+Math.floor(c/3))%2);ctx.fillStyle=alt?'#c4d9e5':'#b3ccdb';ctx.beginPath();ctx.roundRect(bx+c*cs+1.5,by+r*cs+1.5,cs-3,cs-3,2);ctx.fill()}
  const tc=targetCell();let hl=new Set();
  if(tc&&tc.ok){const sh=SH[P[drag.i].id];const g2=G.slice();place(g2,sh,tc.r,tc.c,P[drag.i].col);const f=fullLines(g2);clearLines(g2,f).forEach(i=>hl.add(i));
-  for(let i=0;i<sh.length;i++)for(let j=0;j<sh[0].length;j++)if(sh[i][j])gem(bx+(tc.c+j)*cs,by+(tc.r+i)*cs,cs,COL[P[drag.i].col],.38)}
+  for(let i=0;i<sh.length;i++)for(let j=0;j<sh[0].length;j++)if(sh[i][j])gem(bx+(tc.c+j)*cs,by+(tc.r+i)*cs,cs,P[drag.i].col,.38)}
  for(let i=0;i<81;i++){if(!G[i])continue;const r=Math.floor(i/9),c=i%9;let a=1,z=cs,ox=0;const pp=pl[i];if(pp){const k=Math.min(1,(ts-pp)/180);z=cs*(0.7+0.3*(1-Math.pow(1-k,3))+(k<1?Math.sin(k*3.14)*.1:0));ox=(cs-z)/2;if(k>=1)pl[i]=0}
-  gem(bx+c*cs+ox,by+r*cs+ox,z,COL[G[i]]);if(hl.has(i)){ctx.fillStyle='rgba(255,255,255,'+(.25+.2*Math.sin(ts*.02))+')';ctx.beginPath();ctx.roundRect(bx+c*cs+1,by+r*cs+1,cs-2,cs-2,cs*.18);ctx.fill()}}
+  gem(bx+c*cs+ox,by+r*cs+ox,z,G[i]);if(hl.has(i)){ctx.fillStyle='rgba(255,255,255,'+(.3+.25*Math.sin(ts*.02))+')';ctx.beginPath();ctx.roundRect(bx+c*cs+1,by+r*cs+1,cs-2,cs-2,2);ctx.fill()}}
  // tray
- ctx.fillStyle='rgba(0,0,0,.22)';ctx.beginPath();ctx.roundRect(m,by+cs*9+m*.5,W-m*2,cs*3.4,14);ctx.fill();
+ ctx.fillStyle='#b8d0dd';ctx.beginPath();ctx.roundRect(m,by+cs*9+m*.5,W-m*2,cs*3.4,6);ctx.fill();
  for(let i=0;i<3;i++){if(!P[i]||(drag&&drag.i===i))continue;const t=trayPos(i);const bob=Math.sin(ts*.003+i*2)*1.5;const ok=anyFit(G,SH[P[i].id]);shapeDraw(SH[P[i].id],t.x,t.y+bob,t.z,P[i].col,ok?1:.35)}
  if(drag){const sh=SH[P[drag.i].id];shapeDraw(sh,drag.x,drag.y,cs,P[drag.i].col,.96)}
- for(let k=fx.length-1;k>=0;k--){const q=fx[k];q.x+=q.vx;q.y+=q.vy;q.vy+=.3;q.l--;if(q.l<=0){fx.splice(k,1);continue}ctx.globalAlpha=q.l/q.m;ctx.fillStyle=q.c;ctx.fillRect(q.x,q.y,q.z,q.z);ctx.globalAlpha=1}
- for(let k=pops.length-1;k>=0;k--){const q=pops[k];q.y-=.9;q.l--;if(q.l<=0){pops.splice(k,1);continue}ctx.globalAlpha=Math.min(1,q.l/20);ctx.font='900 '+q.s+'px system-ui,sans-serif';ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='#2a1450';ctx.strokeText(q.t,q.x,q.y);ctx.fillStyle=q.c;ctx.fillText(q.t,q.x,q.y);ctx.globalAlpha=1}
+ for(let k=fx.length-1;k>=0;k--){const q=fx[k];q.x+=q.vx;q.y+=q.vy;q.vy+=.3;q.l--;if(q.l<=0){fx.splice(k,1);continue}ctx.globalAlpha=q.l/q.m;ctx.fillStyle=q.c;ctx.beginPath();ctx.moveTo(q.x,q.y-q.z);ctx.lineTo(q.x+q.z,q.y);ctx.lineTo(q.x,q.y+q.z);ctx.lineTo(q.x-q.z,q.y);ctx.fill();ctx.globalAlpha=1}
+ for(let k=pops.length-1;k>=0;k--){const q=pops[k];q.y-=.9;q.l--;if(q.l<=0){pops.splice(k,1);continue}ctx.globalAlpha=Math.min(1,q.l/20);ctx.font='900 '+q.s+'px "Avenir Next","Trebuchet MS",sans-serif';ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='#1d3a3a';ctx.strokeText(q.t,q.x,q.y);ctx.fillStyle=q.c;ctx.fillText(q.t,q.x,q.y);ctx.globalAlpha=1}
  ctx.restore()}
-function pop(t,x,y,s,c){pops.push({t,x,y,s,c:c||'#ffe066',l:50})}
+function pop(t,x,y,s,c){pops.push({t,x,y,s,c:c||'#ffd75e',l:50})}
 function burst(i){const r=Math.floor(i/9),c=i%9;const col=COL[Math.max(1,G[i]||1)];for(let k=0;k<5;k++){const a=Math.random()*7,v=1.5+Math.random()*3;fx.push({x:bx+(c+.5)*cs,y:by+(r+.5)*cs,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,l:30,m:30,c:Math.random()<.3?'#fff':col,z:2+Math.random()*cs*.12})}}
 function ui(){$('sc').textContent=score;$('bs').textContent=best;$('cb').textContent='x'+combo}
 function deal(){P=newSet(G,Math.random,score)}

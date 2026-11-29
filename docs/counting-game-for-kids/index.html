@@ -57,9 +57,37 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background
 .burst{position:absolute;width:14px;height:14px;border-radius:50%;pointer-events:none;z-index:70;animation:bu .6s forwards}
 @keyframes bu{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
 
+</style><style id="pf-skin">
+:root{--pp:#fbf6ea;--pp2:#eadfc8;--ink:#4d4650;--a1:#7fb0c9;--a1d:#4f819c;--a2:#efc66a;--ff:"Avenir Next Rounded","Arial Rounded MT Bold",ui-rounded,system-ui,sans-serif;--cs:0 12px 18px rgba(70,45,45,.26),inset 0 -8px 12px rgba(80,40,40,.14),inset 0 7px 10px rgba(255,255,255,.55)}
+body{font-family:var(--ff);color:var(--ink);background:#d6ebe3}
+.top{position:relative;z-index:70;height:48px;background:linear-gradient(var(--pp),var(--pp2));color:var(--ink);border-radius:0 0 26px 26px;box-shadow:0 8px 14px rgba(70,45,45,.2),inset 0 -5px 8px rgba(80,40,40,.1),inset 0 5px 8px rgba(255,255,255,.7)}
+.top b{font-weight:900;font-size:19px}
+.top a{opacity:.75}
+#mute{background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.7),var(--a2) 60%);border-radius:50%;width:44px;height:44px;box-shadow:var(--cs)}
+.ov{background:rgba(214,235,227,.5);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.ov p{background:linear-gradient(var(--pp),var(--pp2));color:var(--ink);padding:14px 26px;border-radius:30px;box-shadow:var(--cs);text-shadow:none;font-weight:900;font-family:var(--ff)}
+.hero,.row3,.stars3{background:linear-gradient(var(--pp),var(--pp2));padding:8px 28px;border-radius:40px;box-shadow:var(--cs);animation:none}
+.hero{font-size:56px;letter-spacing:8px}
+.big{background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.75),var(--a1) 52%,var(--a1d));border-radius:50%;border:0;color:#fff;box-shadow:0 16px 22px rgba(70,45,45,.3),inset 0 -12px 18px rgba(80,30,30,.22),inset 0 9px 14px rgba(255,255,255,.4);text-shadow:0 3px 3px rgba(80,30,30,.3)}
+.big:active{transform:scale(.94);box-shadow:0 6px 10px rgba(70,45,45,.3),inset 0 -8px 12px rgba(80,30,30,.22),inset 0 6px 10px rgba(255,255,255,.4)}
+.hud,#hud{background:linear-gradient(var(--pp),var(--pp2));color:var(--ink);border-radius:26px;box-shadow:var(--cs);font-family:var(--ff);font-weight:900;padding:5px 16px}
+.cst{width:1em;height:1em;vertical-align:-.14em;filter:drop-shadow(-2px -2px 2px rgba(255,255,255,.6)) drop-shadow(2px 4px 3px rgba(120,80,30,.4))}
+.stars3 .cst,.row3 .cst{width:62px;height:62px;margin:0 3px}
+.hud .cst,#hud .cst{width:.95em;height:.95em}
+.pill{background:linear-gradient(var(--pp),var(--pp2));border-radius:30px;box-shadow:var(--cs);color:var(--ink)}
+.spark{width:18px;height:18px;font-size:0;border-radius:50%;box-shadow:inset -3px -4px 5px rgba(0,0,0,.18),inset 2px 2px 4px rgba(255,255,255,.6),0 3px 4px rgba(70,45,45,.3)}
+
+#stage{background:linear-gradient(#dcefe6,#bfe0d4)}
+.badge{background:linear-gradient(#fbf6ea,#eadfc8);border-radius:44px;box-shadow:var(--cs);color:#e58f7b;font-weight:900}
+.dots i{background:radial-gradient(circle at 35% 30%,#fff8,#e58f7b 55%,#c26d5a);box-shadow:0 3px 4px rgba(70,45,45,.3)}
+.bal{position:relative;filter:drop-shadow(0 14px 8px rgba(70,60,70,.22))}
+.bal::after{content:"";position:absolute;left:9%;right:9%;top:3%;height:68%;border-radius:50%;background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.4),transparent 52%);box-shadow:inset -10px -14px 18px rgba(80,40,60,.18);pointer-events:none}
+.fruit svg{filter:drop-shadow(0 6px 3px rgba(60,40,40,.3)) saturate(.85)}
+.basket svg{filter:drop-shadow(0 8px 5px rgba(80,50,30,.3)) saturate(.8)}
+.burst{box-shadow:inset -2px -3px 3px rgba(0,0,0,.2),0 2px 3px rgba(0,0,0,.2)}
 </style></head><body>
 <header class="top"><a href="../">← Pocketfair</a><b>Pop and Count</b><button id="mute" aria-label="Sound on or off">🔊</button></header>
-<main id="stage"><div id="hud">⭐ <span id="sc">0</span></div><div id="area"></div>
+<main id="stage"><div id="hud"><svg class="cst" viewBox="0 0 100 100"><path d="M50 10L61 38L91 40L68 59L76 88L50 72L24 88L32 59L9 40L39 38Z" fill="#efc66a" stroke="#efc66a" stroke-width="10" stroke-linejoin="round"/><path d="M50 22L57 40L76 42L61 54" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg> <span id="sc">0</span></div><div id="area"></div>
 <div class="ov" id="ovStart"><div style="font-size:64px">🎈🍎🧺</div><button class="big" id="play" aria-label="Play">▶</button><p>Tap and count!</p></div></main>
 <section class="how"><h2>How to play</h2><p>Tap the big orange button to start. In the fruit rounds, tap each piece of fruit to drop it into the basket and watch the number grow as you count. In the balloon rounds, look at the big number on top and tap the balloon that has the same number of dots to pop it. Every round earns a star, and the numbers get a little bigger as you collect more.</p>
 <p><b>For parents:</b> this free counting game for kids practices counting from 1 to 10, one-to-one correspondence and number recognition. Nobody can lose: a wrong balloon just wobbles, and after two tries the right one gently bounces to help. No reading, no timers, no ads, and no data is collected.</p></section>
@@ -76,9 +104,9 @@ const ld=(k,d)=>{try{const v=localStorage.getItem(K+k);return v===null?d:v}catch
 const muteBtn=$('#mute');muteBtn.textContent=muted?'🔇':'🔊';
 muteBtn.onclick=()=>{muted=!muted;sv('mute',muted?'1':'0');muteBtn.textContent=muted?'🔇':'🔊';if(!muted){ac();tone(660,.12)}};
 document.addEventListener('visibilitychange',()=>{if(AC){document.hidden?AC.suspend():AC.resume()}});
-function confetti(n){const st=$('#stage');const em=['⭐','🎈','✨','🌈','🎉'];for(let i=0;i<(n||26);i++){const s=document.createElement('span');s.textContent=em[i%em.length];s.style.cssText='position:absolute;top:-30px;left:'+Math.random()*100+'%;font-size:'+(22+Math.random()*22)+'px;z-index:80;pointer-events:none;transition:transform '+(1.6+Math.random()*1.4)+'s ease-in,opacity 2.8s;';st.appendChild(s);requestAnimationFrame(()=>{s.style.transform='translateY('+(st.clientHeight+60)+'px) rotate('+(Math.random()*540-270)+'deg)';s.style.opacity='.2'});setTimeout(()=>s.remove(),3200)}}
+function confetti(n){const st=$('#stage');const PC=['#e58f7b','#efc66a','#a6c79a','#7fb0c9','#b69ad0','#e8a3b8'];for(let i=0;i<(n||26);i++){const s=document.createElement('span');s.style.cssText='position:absolute;top:-30px;left:'+Math.random()*100+'%;width:18px;height:18px;border-radius:50%;background:'+PC[i%6]+';box-shadow:inset -3px -4px 5px rgba(0,0,0,.18),inset 2px 2px 4px rgba(255,255,255,.6);z-index:80;pointer-events:none;transition:transform '+(1.6+Math.random()*1.4)+'s ease-in,opacity 2.8s;';st.appendChild(s);requestAnimationFrame(()=>{s.style.transform='translateY('+(st.clientHeight+60)+'px) rotate('+(Math.random()*540-270)+'deg)';s.style.opacity='.2'});setTimeout(()=>s.remove(),3200)}}
 
-const COL=['#ff5d73','#ffb020','#5fd068','#4ea8ff','#a77bff','#ff8fc7'];
+const COL=['#e58f7b','#efc66a','#a6c79a','#7fb0c9','#b69ad0','#e8a3b8'];
 const FR={
 apple:'<circle cx="50" cy="58" r="32" fill="#ee4b4b"/><path d="M50 28q0-12 8-16" stroke="#6b3a1f" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M54 24q14-10 24 0q-12 10-24 0z" fill="#4fb04f"/><ellipse cx="37" cy="46" rx="5" ry="10" fill="#fff" opacity=".35" transform="rotate(20 37 46)"/>',
 orange:'<circle cx="50" cy="56" r="33" fill="#ff9f1c"/><path d="M50 24q10-14 22-6q-8 10-22 6z" fill="#4fb04f"/><ellipse cx="38" cy="44" rx="5" ry="9" fill="#fff" opacity=".35" transform="rotate(20 38 44)"/>',
