@@ -48,3 +48,11 @@ piano-for-kids
 maze-game-for-kids
 dot-to-dot-for-kids
 whack-a-mole-for-kids
+spider-solitaire-webspin
+freecell-solitaire-tidecell
+hearts-card-game-velvethearts
+crazy-eights-card-game-eightfall
+dominoes-game-clackyard
+spot-the-difference-for-kids
+jigsaw-puzzle-for-kids
+virtual-pet-for-kids
