@@ -21,3 +21,6 @@ endless-runner-game-dashling
 mini-golf-game-bumpy-links
 sudoku-daily-gridleaf
 block-puzzle-9x9-cratefit
+solitaire-classic-foxdeck
+mahjong-solitaire-moontiles
+match-3-garden-bloomburst

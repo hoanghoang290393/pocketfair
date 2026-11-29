@@ -9,11 +9,13 @@ W2-C Logic puzzles: nonogram (generated, unique) · minesweeper (no-guess genera
 W2-D Shooter 2: side-scrolling jet shooter vs robots · city/sky defense (intercept falling meteors) · carnival target gallery · thrust-ship asteroid drifter · descending-formation invader shooter (original look) · tower defense vs slimes (paths, 6 tower types, 20 waves)
 W2-E Kids 2: shape sorter · alphabet tracing (A–Z, a–z) · piano/music toy with songs · maze generator for kids · dot-to-dot · pop-the-moles
 ## Đợt 3 (37) — mỗi tác tử tối đa 5 game để giữ chất lượng (chuẩn v3 trong SPEC.md)
-W3-A Platform/action: handmade platformer (≥15 levels) · wall-jump climber · grappling-hook swing · bullet-hell survival · jetpack cave flyer · gravity-flip runner
+W3-A Platform/action: handmade platformer (≥15 levels) · wall-jump climber · grappling-hook swing · bullet-hell survival · gravity-flip runner
 W3-B Racing: hill-climb bike physics · parking challenge · highway traffic dodge · boat race vs AI · top-down kart vs AI with items
 W3-C Cards: spider solitaire · freecell · hearts vs 3 AI · crazy-eights-style shedding game (original deck look) · dominoes vs AI
 W3-D Word: falling-words typing · daily word scramble · letter-grid word finder · word search (play + print)
 W3-H Genres còn thiếu: roguelike dungeon crawler (turn-based, procedural floors, loot) · rhythm tap game (synth music generated, 3 songs) · 1v1 cartoon robot fighting (combos, vs AI + 2P) · cut-the-rope-style physics puzzle (original creature/levels ≥20) · mini tycoon (lemonade/theme-park style management)
-W3-E Sim/idle/io: idle bakery clicker · merge board · fishing · cooking/serve customers time-management · snake arena vs bots · territory capture vs bots
+W3-E Sim/idle/io: idle bakery clicker · merge board · fishing · cooking/serve customers time-management · territory capture vs bots
 W3-F Board/brain 2: fleet hunt (battleship-style) vs AI · code breaker (colour pegs) · five-dice scoring game · snakes-and-ladders-style kids race · dots-and-boxes vs AI
 W3-G Kids 3: spot the difference (procedural scenes) · kids jigsaw · feed & care for a pet
+
+## Tiến độ (cập nhật 29/11 ~13:00): đợt 1+1b+2 = 56 game đã làm; đợt 3 = 37 (A5 B5 C5 D4 E5 F5 G3 H5) → tổng 93. Đang chạy: A, B, C, E, F, H. Chưa phát: D (chữ), G (trẻ em 3).

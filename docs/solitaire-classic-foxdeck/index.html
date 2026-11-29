@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Foxdeck Solitaire – Free Online Solitaire Game, No Download</title>
+<meta name="description" content="Foxdeck: classic Klondike solitaire with draw 1 or draw 3, undo, auto-finish and a win show. Free to play in your browser, no sign-up.">
+<link rel="canonical" href="https://hoanghoang290393.github.io/pocketfair/solitaire-classic-foxdeck/">
+<meta property="og:title" content="Foxdeck Solitaire – Free Online Solitaire Game">
+<meta property="og:description" content="Foxdeck: classic Klondike solitaire with draw 1 or draw 3, undo, auto-finish and a win show. Free to play in your browser, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hoanghoang290393.github.io/pocketfair/solitaire-classic-foxdeck/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Foxdeck Solitaire", "genre": "Solitaire", "gamePlatform": "Web browser", "applicationCategory": "Game", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/json" id="pf-meta">{"genre": "Card", "ages": "all ages", "blurb": "Classic Klondike solitaire: draw 1 or 3, undo, auto-finish", "emoji": "🦊", "color": "#1b7a4f", "name": "Foxdeck Solitaire", "slug": "solitaire-classic-foxdeck"}</script>
+<style>
+:root{--bg:#0b2a21;--fg:#eef7f1;--card:#12392d;--acc:#f08a24;--acc2:#ffd166;--mut:#9cc3b2;--line:#25564a}
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+.top{padding-top:max(8px,env(safe-area-inset-top))!important;padding-left:max(14px,env(safe-area-inset-left))!important;padding-right:max(14px,env(safe-area-inset-right))!important;display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+.top a{color:var(--mut);text-decoration:none;font-size:14px;white-space:nowrap}
+.top h1{flex:1;margin:0;font-size:19px;text-align:center}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;padding:8px 14px;min-height:42px}
+button:hover{border-color:var(--acc)}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+#mute{padding:6px 10px;min-height:40px}
+.how{max-width:560px;margin:18px auto 0;padding:0 16px;color:var(--mut)}
+.how h2{font-size:17px;color:var(--fg);margin:0 0 6px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
+.ov.hide{display:none}
+.dlg{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px;max-width:360px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.dlg h2{margin:0 0 6px;font-size:26px}.dlg p{margin:6px 0 14px;color:var(--mut)}
+.dlg button{margin:4px}
+body{padding-bottom:env(safe-area-inset-bottom)}
+button{transition:transform .08s,background .15s}button:active{transform:scale(.95)}
+
+#wrap{max-width:760px;margin:0 auto;padding:6px 8px 0}
+.hud{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;margin:4px 0 6px}
+.hud .st{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 10px;font-size:13px;color:var(--mut);min-width:72px;text-align:center}
+.hud .st b{color:var(--fg);font-size:16px;display:block;line-height:1.1}
+.hud button{padding:6px 12px;min-height:40px;font-size:14px}
+#cv{display:block;margin:0 auto;touch-action:none;border-radius:14px;background:radial-gradient(ellipse at 50% 30%,#1f8a63,#0d4a38 70%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.07)}
+#auto{display:none}
+
+</style></head><body>
+<header class="top"><a href="../">← Pocketfair</a><h1>Foxdeck Solitaire</h1><button id="mute" aria-label="Toggle sound">🔊</button></header>
+<div id="wrap">
+<div class="hud"><div class="st">TIME<b id="tm">0:00</b></div><div class="st">MOVES<b id="mv">0</b></div><div class="st">BEST<b id="bs">–</b></div>
+<button id="undo">↶ Undo</button><button id="auto" class="pri">✨ Auto-finish</button><button id="new">New</button></div>
+<canvas id="cv" aria-label="Solitaire table"></canvas></div>
+<div class="ov" id="startov"><div class="dlg"><h2>🦊 Foxdeck</h2><p>Classic Klondike solitaire. Drag cards, or tap a card to send it where it fits.</p><button class="pri" id="d1" style="font-size:18px;padding:12px 26px">▶ Play · Draw 1</button><br><button id="d3">Draw 3 (harder)</button></div></div>
+<div class="ov hide" id="winov"><div class="dlg"><h2>🎉 You won!</h2><p id="winmsg"></p><button class="pri" id="again">Deal again</button></div></div>
+<section class="how"><h2>How to play Foxdeck Solitaire</h2><p>Move all 52 cards onto the four foundation piles at the top right, building each suit up from Ace to King. On the table, build columns downward in alternating colours (a red 7 on a black 8). Tap the deck to turn over cards; drag a card or a run of cards to move it, or just tap a card to send it to the best spot. Only Kings fill empty columns. Use Undo as often as you like, and Auto-finish appears when every card is face up. Choose Draw 1 for a relaxed game or Draw 3 for the classic challenge.</p></section>
+<!--PF-MORE--><section style="max-width:900px;margin:24px auto;padding:0 16px;font:15px/1.6 system-ui,sans-serif"><b>More free games:</b><div style="display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 6px"><a href="../daily-word-ladder/" style="display:inline-flex;flex-direction:column;gap:4px;width:80px;text-decoration:none;color:inherit;font:600 12px/1.2 system-ui,sans-serif;text-align:center"><img src="../daily-word-ladder/thumb.png" width="80" height="60" alt="" loading="lazy" style="display:block;width:80px;height:60px;object-fit:cover;border-radius:12px;box-shadow:0 2px 6px #0004"><span>Rungle</span></a><a href="../daily-sum-path/" style="display:inline-flex;flex-direction:column;gap:4px;width:80px;text-decoration:none;color:inherit;font:600 12px/1.2 system-ui,sans-serif;text-align:center"><img src="../daily-sum-path/thumb.png" width="80" height="60" alt="" loading="lazy" style="display:block;width:80px;height:60px;object-fit:cover;border-radius:12px;box-shadow:0 2px 6px #0004"><span>Sumtrail</span></a><a href="../memory-game-for-kids/" style="display:inline-flex;flex-direction:column;gap:4px;width:80px;text-decoration:none;color:inherit;font:600 12px/1.2 system-ui,sans-serif;text-align:center"><img src="../memory-game-for-kids/thumb.png" width="80" height="60" alt="" loading="lazy" style="display:block;width:80px;height:60px;object-fit:cover;border-radius:12px;box-shadow:0 2px 6px #0004"><span>Critter Pairs</span></a><a href="../counting-game-for-kids/" style="display:inline-flex;flex-direction:column;gap:4px;width:80px;text-decoration:none;color:inherit;font:600 12px/1.2 system-ui,sans-serif;text-align:center"><img src="../counting-game-for-kids/thumb.png" width="80" height="60" alt="" loading="lazy" style="display:block;width:80px;height:60px;object-fit:cover;border-radius:12px;box-shadow:0 2px 6px #0004"><span>Pop and Count</span></a><a href="../coloring-game-for-kids/" style="display:inline-flex;flex-direction:column;gap:4px;width:80px;text-decoration:none;color:inherit;font:600 12px/1.2 system-ui,sans-serif;text-align:center"><img src="../coloring-game-for-kids/thumb.png" width="80" height="60" alt="" loading="lazy" style="display:block;width:80px;height:60px;object-fit:cover;border-radius:12px;box-shadow:0 2px 6px #0004"><span>Tappy Crayons</span></a><a href="../archery-game-bowberry-range/" style="display:inline-flex;flex-direction:column;gap:4px;width:80px;text-decoration:none;color:inherit;font:600 12px/1.2 system-ui,sans-serif;text-align:center"><img src="../archery-game-bowberry-range/thumb.png" width="80" height="60" alt="" loading="lazy" style="display:block;width:80px;height:60px;object-fit:cover;border-radius:12px;box-shadow:0 2px 6px #0004"><span>Bowberry Range</span></a><a href="../space-shooter-comet-corps/" style="display:inline-flex;flex-direction:column;gap:4px;width:80px;text-decoration:none;color:inherit;font:600 12px/1.2 system-ui,sans-serif;text-align:center"><img src="../space-shooter-comet-corps/thumb.png" width="80" height="60" alt="" loading="lazy" style="display:block;width:80px;height:60px;object-fit:cover;border-radius:12px;box-shadow:0 2px 6px #0004"><span>Comet Corps</span></a><a href="../bubble-shooter-ricobubble/" style="display:inline-flex;flex-direction:column;gap:4px;width:80px;text-decoration:none;color:inherit;font:600 12px/1.2 system-ui,sans-serif;text-align:center"><img src="../bubble-shooter-ricobubble/thumb.png" width="80" height="60" alt="" loading="lazy" style="display:block;width:80px;height:60px;object-fit:cover;border-radius:12px;box-shadow:0 2px 6px #0004"><span>Ricobubble</span></a></div><a href="../">All games &rarr;</a></section><!--/PF-MORE-->
+<script>
+const SLUG="solitaire-classic-foxdeck";
+
+const PF={k:'pf-'+SLUG+'-',get(k,d){try{const v=localStorage.getItem(PF.k+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(PF.k+k,JSON.stringify(v))}catch(e){}},
+ muted:false,ac:null,
+ tone(f,d,type,vol,delay){if(PF.muted)return;try{if(!PF.ac)PF.ac=new (window.AudioContext||window.webkitAudioContext)();const c=PF.ac;if(c.state==='suspended')c.resume();const o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.value=f;const t=c.currentTime+(delay||0);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.12,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+0.02)}catch(e){}}};
+PF.muted=PF.get('muted',false);
+(function(){const b=document.getElementById('mute');const u=()=>{b.textContent=PF.muted?'\u{1F507}':'\u{1F50A}'};u();b.onclick=()=>{PF.muted=!PF.muted;PF.set('muted',PF.muted);u();if(!PF.muted)PF.tone(660,.1)}})();
+
+
+//#LOGIC
+const SUITN=['S','H','D','C'];
+function isRed(s){return s===1||s===2}
+function canTab(card,top){if(!top)return card.r===13;return top.up&&isRed(top.s)!==isRed(card.s)&&top.r===card.r+1}
+function canFound(card,pile){if(!pile.length)return card.r===1;const t=pile[pile.length-1];return t.s===card.s&&card.r===t.r+1}
+function shuffle(a,rnd){for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function newGame(rnd){const d=[];for(let s=0;s<4;s++)for(let r=1;r<=13;r++)d.push({s,r,up:false});shuffle(d,rnd);
+ const tab=[];for(let c=0;c<7;c++){const col=[];for(let k=0;k<=c;k++){const x=d.pop();x.up=(k===c);col.push(x)}tab.push(col)}
+ return {stock:d,waste:[],found:[[],[],[],[]],tab}}
+//#/LOGIC
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let G=null,undo=[],W=0,H=0,gap,cw,ch,tabTop,availH,dpr=1,dirty=true,drawN=1,moves=0,secs=0,timerOn=false,hidden=false,drag=null,anims=null,won=false,autoT=null,du,dd;
+const $=id=>document.getElementById(id);
+function fmt(t){return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
+function resize(){const wrap=$('wrap');W=Math.min(wrap.clientWidth-16,740);dpr=Math.min(2,window.devicePixelRatio||1);gap=Math.max(4,Math.round(W*0.014));cw=(W-gap*8)/7;ch=cw*1.4;tabTop=gap*2+ch;
+ availH=Math.max(window.innerHeight-tabTop-130,ch*3.4);const fit=(availH-ch)/(6*.43+12);du=Math.min(ch*.62,Math.max(ch*.28,fit));dd=du*.43;H=Math.ceil(tabTop+availH);cv.style.width=W+'px';cv.style.height=H+'px';cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);dirty=true;if(won)anims=null}
+const colX=c=>gap+c*(cw+gap);
+function colYs(c){const col=G.tab[c];let sum=0;for(let i=0;i<col.length-1;i++)sum+=col[i].up?du:dd;const s=sum>0?Math.min(1,(availH-ch)/sum):1;const ys=[];let y=tabTop;for(let i=0;i<col.length;i++){ys.push(y);y+=(col[i].up?du:dd)*s}return ys}
+function wasteVis(){const n=G.waste.length;const k=drawN===3?Math.min(3,n):Math.min(1,n);return k}
+function wasteX(j,k){return colX(1)+(k>1?(j)*cw*0.24:0)}
+// ---------- drawing
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function suit(s,cx,cy,z){ctx.save();ctx.translate(cx,cy);ctx.scale(z,z);ctx.beginPath();
+ if(s===1||s===0){const f=s===0?-1:1;ctx.scale(1,f);ctx.moveTo(0,0.95);ctx.bezierCurveTo(-1.5,0.1,-1.1,-0.95,-0.5,-0.95);ctx.bezierCurveTo(-0.2,-0.95,0,-0.7,0,-0.45);ctx.bezierCurveTo(0,-0.7,0.2,-0.95,0.5,-0.95);ctx.bezierCurveTo(1.1,-0.95,1.5,0.1,0,0.95);ctx.fill();
+  if(s===0){ctx.beginPath();ctx.moveTo(-0.08,0.5);ctx.lineTo(-0.35,1.05);ctx.lineTo(0.35,1.05);ctx.lineTo(0.08,0.5);ctx.fill()}}
+ else if(s===2){ctx.moveTo(0,-1);ctx.lineTo(0.75,0);ctx.lineTo(0,1);ctx.lineTo(-0.75,0);ctx.closePath();ctx.fill()}
+ else{ctx.arc(0,-0.5,0.42,0,7);ctx.arc(-0.48,0.2,0.42,0,7);ctx.arc(0.48,0.2,0.42,0,7);ctx.fill();ctx.beginPath();ctx.moveTo(-0.1,0.1);ctx.lineTo(-0.3,1);ctx.lineTo(0.3,1);ctx.lineTo(0.1,0.1);ctx.fill()}
+ ctx.restore()}
+const RN=[,'A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+function drawCard(c,x,y,sel){
+ ctx.save();ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=3;ctx.shadowOffsetY=1;
+ rr(x,y,cw,ch,cw*0.1);
+ if(!c.up){ctx.fillStyle='#14506b';ctx.fill();ctx.shadowColor='transparent';ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke();
+  ctx.save();rr(x+cw*0.08,y+cw*0.08,cw*0.84,ch-cw*0.16,cw*0.06);ctx.clip();ctx.fillStyle='#1b7a9c';ctx.fillRect(x,y,cw,ch);
+  ctx.strokeStyle='rgba(255,200,120,.55)';ctx.lineWidth=1;const st=cw*0.2;for(let k=-ch;k<cw+ch;k+=st){ctx.beginPath();ctx.moveTo(x+k,y);ctx.lineTo(x+k+ch,y+ch);ctx.moveTo(x+k,y+ch);ctx.lineTo(x+k+ch,y);ctx.stroke()}
+  const fx=x+cw/2,fy=y+ch/2,fr=cw*0.3;ctx.fillStyle='#ff9a3c';ctx.beginPath();ctx.moveTo(fx-fr,fy-fr*0.2);ctx.lineTo(fx-fr*0.95,fy-fr*1.35);ctx.lineTo(fx-fr*0.25,fy-fr*0.7);ctx.lineTo(fx+fr*0.25,fy-fr*0.7);ctx.lineTo(fx+fr*0.95,fy-fr*1.35);ctx.lineTo(fx+fr,fy-fr*0.2);ctx.lineTo(fx,fy+fr);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(fx-fr*0.7,fy+fr*0.1);ctx.lineTo(fx,fy+fr);ctx.lineTo(fx+fr*0.7,fy+fr*0.1);ctx.lineTo(fx,fy+fr*0.35);ctx.fill();ctx.fillStyle='#222';ctx.beginPath();ctx.arc(fx-fr*0.4,fy-fr*0.15,fr*0.1,0,7);ctx.arc(fx+fr*0.4,fy-fr*0.15,fr*0.1,0,7);ctx.fill();
+  ctx.restore();ctx.restore();return}
+ ctx.fillStyle='#fffdf6';ctx.fill();ctx.shadowColor='transparent';ctx.strokeStyle=sel?'#ffd166':'#b9b3a0';ctx.lineWidth=sel?3:1;ctx.stroke();
+ const red=isRed(c.s);ctx.fillStyle=red?'#d6262f':'#1b2433';
+ const fs=Math.max(11,cw*0.27);ctx.font='700 '+fs+'px system-ui,Arial,sans-serif';ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(RN[c.r],x+cw*0.08,y+cw*0.05);
+ suit(c.s,x+cw*0.08+fs*0.32,y+cw*0.05+fs*1.3,fs*0.3);
+ if(c.r>10||c.r===1){suit(c.s,x+cw*0.5,y+ch*0.58,cw*0.3);if(c.r>10){ctx.font='700 '+cw*0.34+'px Georgia,serif';ctx.textAlign='center';ctx.fillText(RN[c.r],x+cw*0.5,y+ch*0.2)}}
+ else{const pp={2:[[.5,.28],[.5,.82]],3:[[.5,.25],[.5,.55],[.5,.85]],4:[[.39,.28],[.65,.28],[.39,.82],[.65,.82]],5:[[.39,.28],[.65,.28],[.5,.55],[.39,.82],[.65,.82]],6:[[.39,.28],[.65,.28],[.39,.55],[.65,.55],[.39,.82],[.65,.82]],7:[[.39,.28],[.65,.28],[.5,.4],[.39,.55],[.65,.55],[.39,.82],[.65,.82]],8:[[.39,.28],[.65,.28],[.5,.4],[.39,.55],[.65,.55],[.5,.7],[.39,.82],[.65,.82]],9:[[.39,.26],[.65,.26],[.39,.46],[.65,.46],[.5,.55],[.39,.66],[.65,.66],[.39,.86],[.65,.86]],10:[[.39,.26],[.65,.26],[.5,.36],[.39,.46],[.65,.46],[.39,.66],[.65,.66],[.5,.76],[.39,.86],[.65,.86]]}[c.r];
+  for(const p of pp)suit(c.s,x+cw*p[0]+(p[0]===.5?0:0),y+ch*(0.1+p[1]*0.88)-ch*0.04,cw*0.097)}
+ ctx.restore()}
+function slot(x,y,label){ctx.save();rr(x,y,cw,ch,cw*0.1);ctx.fillStyle='rgba(0,0,0,.18)';ctx.fill();ctx.strokeStyle='rgba(255,255,255,.25)';ctx.lineWidth=1.5;ctx.stroke();if(label){ctx.fillStyle='rgba(255,255,255,.35)';ctx.font='700 '+cw*0.4+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,x+cw/2,y+ch/2)}ctx.restore()}
+function render(){if(!G)return;ctx.setTransform(dpr,0,0,dpr,0,0);
+ if(anims){stepAnims();return}
+ ctx.clearRect(0,0,W,H);
+ slot(colX(0),gap,G.stock.length?'':'↺');if(G.stock.length)drawCard({up:false},colX(0),gap);
+ const dg=drag?drag.cards:[];
+ slot(colX(1),gap);const k=wasteVis(),n=G.waste.length;for(let j=0;j<k;j++){const c=G.waste[n-k+j];if(drag&&drag.cards[0]===c)continue;drawCard(c,wasteX(j,k),gap)}
+ for(let i=0;i<4;i++){slot(colX(3+i),gap,'A');const p=G.found[i];let top=p[p.length-1];if(drag&&top===drag.cards[0])top=p[p.length-2];if(top)drawCard(top,colX(3+i),gap)}
+ for(let c=0;c<7;c++){const col=G.tab[c];if(!col.length)slot(colX(c),tabTop,'K');const ys=colYs(c);col.forEach((cd,i)=>{if(dg.indexOf(cd)>=0)return;drawCard(cd,colX(c),ys[i],cd===hintC)})}
+ if(drag){drag.cards.forEach((cd,i)=>drawCard(cd,drag.x,drag.y+i*du))}
+ dirty=false}
+let hintC=null;
+function loop(){if(dirty||anims)render();requestAnimationFrame(loop)}
+// ---------- hit test
+function hit(x,y){if(x>=colX(0)&&x<=colX(0)+cw&&y>=gap&&y<=gap+ch)return{t:'stock'};
+ const k=wasteVis();if(k&&y>=gap&&y<=gap+ch){const wx=wasteX(k-1,k);if(x>=wx&&x<=wx+cw)return{t:'waste'}}
+ for(let i=0;i<4;i++)if(x>=colX(3+i)&&x<=colX(3+i)+cw&&y>=gap&&y<=gap+ch)return{t:'found',i};
+ for(let c=0;c<7;c++){if(x<colX(c)||x>colX(c)+cw)continue;const col=G.tab[c];if(!col.length){if(y>=tabTop)return{t:'tab',c,i:-1};continue}const ys=colYs(c);for(let i=col.length-1;i>=0;i--)if(y>=ys[i]&&y<=ys[i]+ch)return col[i].up?{t:'tab',c,i}:{t:'tab',c,i:-2};if(y>ys[col.length-1])return{t:'tab',c,i:-2}}
+ return null}
+function cardsOf(s){if(s.t==='waste')return G.waste.length?[G.waste[G.waste.length-1]]:[];if(s.t==='found'){const p=G.found[s.i];return p.length?[p[p.length-1]]:[]}if(s.t==='tab'&&s.i>=0)return G.tab[s.c].slice(s.i);return[]}
+function canMove(s,d){const cs=cardsOf(s);if(!cs.length)return false;if(d.t==='tab'){if(s.t==='tab'&&s.c===d.c)return false;const p=G.tab[d.c];return canTab(cs[0],p[p.length-1])}if(d.t==='found'){return cs.length===1&&canFound(cs[0],G.found[d.i])}return false}
+function snap(){return JSON.stringify({stock:G.stock,waste:G.waste,found:G.found,tab:G.tab,moves})}
+function pushUndo(){undo.push(snap());if(undo.length>300)undo.shift()}
+function startTimer(){if(!timerOn){timerOn=true}}
+function afterMove(){moves++;startTimer();hintC=null;ui();checkWin();dirty=true}
+function doMove(s,d){pushUndo();const cs=cardsOf(s);
+ if(s.t==='waste')G.waste.pop();else if(s.t==='found')G.found[s.i].pop();else G.tab[s.c].splice(s.i);
+ if(d.t==='tab')G.tab[d.c].push(...cs);else G.found[d.i].push(...cs);
+ if(s.t==='tab'){const col=G.tab[s.c];if(col.length&&!col[col.length-1].up)col[col.length-1].up=true}
+ PF.tone(d.t==='found'?880:520,.07,'triangle');afterMove()}
+function bestTarget(s){const cs=cardsOf(s);if(!cs.length)return null;
+ if(cs.length===1&&s.t!=='found'){for(let i=0;i<4;i++)if(canMove(s,{t:'found',i}))return{t:'found',i}}
+ let empty=null;for(let c=0;c<7;c++){if(s.t==='tab'&&s.c===c)continue;const d={t:'tab',c};if(canMove(s,d)){if(G.tab[c].length)return d;if(!(s.t==='tab'&&s.i===0))empty=empty||d}}return empty}
+function drawStock(){pushUndo();if(G.stock.length){const n=Math.min(drawN,G.stock.length);for(let i=0;i<n;i++){const c=G.stock.pop();c.up=true;G.waste.push(c)}PF.tone(400,.05,'square',.05)}else{if(!G.waste.length){undo.pop();return}while(G.waste.length){const c=G.waste.pop();c.up=false;G.stock.push(c)}PF.tone(300,.08,'square',.05)}afterMove()}
+// ---------- input
+let down=null;
+function pos(e){const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+cv.addEventListener('pointerdown',e=>{if(!G||won||autoT)return;e.preventDefault();const p=pos(e);const h=hit(p.x,p.y);down={h,p,moved:false};
+ try{cv.setPointerCapture(e.pointerId)}catch(_){}
+ if(h&&(h.t==='waste'||h.t==='found'||(h.t==='tab'&&h.i>=0))){const cs=cardsOf(h);const ys=h.t==='tab'?colYs(h.c)[h.i]:gap;const x0=h.t==='tab'?colX(h.c):h.t==='waste'?wasteX(wasteVis()-1,wasteVis()):colX(3+h.i);down.cs=cs;down.ox=p.x-x0;down.oy=p.y-ys;down.x0=x0;down.y0=ys}});
+cv.addEventListener('pointermove',e=>{if(!down||!down.cs)return;const p=pos(e);if(!down.moved&&Math.hypot(p.x-down.p.x,p.y-down.p.y)<6)return;down.moved=true;drag={cards:down.cs,x:p.x-down.ox,y:p.y-down.oy};dirty=true});
+function ov(a,b){const x=Math.max(0,Math.min(a.x+cw,b.x+cw)-Math.max(a.x,b.x)),y=Math.max(0,Math.min(a.y+ch,b.y+ch)-Math.max(a.y,b.y));return x*y}
+cv.addEventListener('pointerup',e=>{if(!down)return;const d=down;down=null;
+ if(d.moved&&drag){const box={x:drag.x,y:drag.y};drag=null;let best=null,bv=cw*ch*0.18;
+  for(let i=0;i<4;i++){const v=ov(box,{x:colX(3+i),y:gap});if(v>bv&&canMove(d.h,{t:'found',i})){bv=v;best={t:'found',i}}}
+  for(let c=0;c<7;c++){const col=G.tab[c],ys=col.length?colYs(c)[col.length-1]:tabTop;const v=ov(box,{x:colX(c),y:ys});if(v>bv&&canMove(d.h,{t:'tab',c})){bv=v;best={t:'tab',c}}}
+  if(best)doMove(d.h,best);else PF.tone(160,.08,'sawtooth',.04);dirty=true;return}
+ drag=null;dirty=true;const h=d.h;if(!h)return;
+ if(h.t==='stock'){drawStock();return}
+ if(h.t==='tab'&&h.i<0)return;if(h.t==='tab'&&h.i===-2)return;
+ if(h.t==='found')return;
+ const t=bestTarget(h);if(t)doMove(h,t);else PF.tone(160,.08,'sawtooth',.04)});
+cv.addEventListener('pointercancel',()=>{down=null;drag=null;dirty=true});
+// ---------- game flow
+function ui(){$('mv').textContent=moves;$('tm').textContent=fmt(secs);const b=PF.get('best'+drawN,null);$('bs').textContent=b===null?'–':fmt(b);
+ const can=G&&!won&&G.stock.length===0&&G.waste.length===0&&G.tab.every(c=>c.every(x=>x.up));$('auto').style.display=can?'inline-block':'none'}
+function start(n){drawN=n;undo=[];moves=0;secs=0;timerOn=false;won=false;anims=null;clearInterval(autoT);autoT=null;G=newGame(Math.random);hintC=null;$('startov').classList.add('hide');$('winov').classList.add('hide');resize();ui();dirty=true;PF.tone(520,.08,'triangle')}
+function checkWin(){if(G.found.every(p=>p.length===13)){won=true;timerOn=false;const b=PF.get('best'+drawN,null);let nb=false;if(b===null||secs<b){PF.set('best'+drawN,secs);nb=true}ui();
+  $('winmsg').textContent='Solved in '+fmt(secs)+' with '+moves+' moves'+(nb?' – a new best time!':'.');startWin();[523,659,784,1047].forEach((f,i)=>PF.tone(f,.25,'triangle',.12,i*.14))}}
+function startWin(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);const list=[];let t=0;for(let r=13;r>=1;r--)for(let s=0;s<4;s++){list.push({c:{s,r,up:true},x:colX(3+s),y:gap,vx:(Math.random()<.5?-1:1)*(1.5+Math.random()*3.5),vy:-2-Math.random()*3,at:t++*5})}
+ anims={list,f:0};setTimeout(()=>{if(won)$('winov').classList.remove('hide')},3800)}
+function stepAnims(){const a=anims;a.f++;for(const o of a.list){if(a.f<o.at)continue;o.x+=o.vx;o.y+=o.vy;o.vy+=0.35;if(o.y+ch>H){o.y=H-ch;o.vy*=-0.78}drawCard(o.c,o.x,o.y)}}
+function autoFinish(){if(autoT)return;autoT=setInterval(()=>{let moved=false;const srcs=[{t:'waste'}];for(let c=0;c<7;c++){const col=G.tab[c];if(col.length)srcs.push({t:'tab',c,i:col.length-1})}
+ for(const s of srcs){for(let i=0;i<4;i++){if(canMove(s,{t:'found',i})){doMove(s,{t:'found',i});moved=true;break}}if(moved)break}
+ if(!moved||won){clearInterval(autoT);autoT=null}},110)}
+function doUndo(){if(!undo.length||won||autoT)return;const s=JSON.parse(undo.pop());G.stock=s.stock;G.waste=s.waste;G.found=s.found;G.tab=s.tab;moves=s.moves;hintC=null;ui();dirty=true;PF.tone(300,.06,'triangle',.06)}
+$('undo').onclick=doUndo;$('auto').onclick=autoFinish;$('new').onclick=()=>start(drawN);$('again').onclick=()=>start(drawN);
+$('d1').onclick=()=>start(1);$('d3').onclick=()=>start(3);
+document.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space',' '].includes(e.code)||e.key===' ')e.preventDefault();if(e.key==='u'||e.key==='z')doUndo();if(e.key==='n')start(drawN)});
+document.addEventListener('visibilitychange',()=>{hidden=document.hidden});
+setInterval(()=>{if(timerOn&&!hidden&&!won){secs++;$('tm').textContent=fmt(secs)}},1000);
+window.addEventListener('resize',()=>{if(G)resize()});
+G=newGame(Math.random);resize();ui();requestAnimationFrame(loop);
+
+</script>
+</body></html>
