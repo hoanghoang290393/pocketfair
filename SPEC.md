@@ -1,5 +1,5 @@
 # Pocketfair — free mini games, play instantly, no sign-up
-Site: https://hoanghoang290393.github.io/pocketfair/  (GitHub Pages, repo hoanghoang290393/pocketfair, folder docs/)
+Site: https://play.macappkit.com/  (GitHub Pages, repo hoanghoang290393/pocketfair, folder docs/)
 Hub page docs/index.html is built by build_hub.py from each game's meta block. Owner (main session) does hub/sitemap/deploy.
 
 ## Each game = ONE self-contained file: docs/<slug>/index.html
@@ -8,7 +8,7 @@ Hub page docs/index.html is built by build_hub.py from each game's meta block. O
 - Works on phone (touch, 360–430 px wide, portrait) AND desktop (mouse + keyboard). Layout scales to the viewport; no horizontal scroll. Pause when tab hidden.
 - First play within 1 tap: big Play button, 1-line how-to on screen. Restart instantly. Best score / progress in localStorage (key prefix "pf-<slug>-"). Wrap localStorage in try/catch.
 - Kid-safe content everywhere (no violence/gore, no chat, no data collection). English UI.
-- Required in <head>: <title>NAME – Free Online GENRE Game, No Download</title>, meta description (≤155 chars), <link rel="canonical" href="https://hoanghoang290393.github.io/pocketfair/<slug>/">, og:title, og:description, og:image = https://hoanghoang290393.github.io/pocketfair/<slug>/og.png, twitter:card summary_large_image, viewport meta, JSON-LD {"@type":"VideoGame","name":..,"genre":..,"gamePlatform":"Web browser","offers":{"price":"0","priceCurrency":"USD"}}.
+- Required in <head>: <title>NAME – Free Online GENRE Game, No Download</title>, meta description (≤155 chars), <link rel="canonical" href="https://play.macappkit.com/<slug>/">, og:title, og:description, og:image = https://play.macappkit.com/<slug>/og.png, twitter:card summary_large_image, viewport meta, JSON-LD {"@type":"VideoGame","name":..,"genre":..,"gamePlatform":"Web browser","offers":{"price":"0","priceCurrency":"USD"}}.
 - Required meta block for the hub (exact id):
   <script type="application/json" id="pf-meta">{"name":"…","slug":"…","genre":"Puzzle|Arcade|Kids|Party|Daily|Word|Board|Strategy","ages":"4+|8+|all ages|teens & adults","blurb":"≤90 chars","emoji":"one emoji","color":"#hex"}</script>
 - Top bar: small link "← Pocketfair" to "../" + game name + mute button. Below the game: 3–5 sentence "How to play" section (real text, helps SEO) and the literal comment <!--PF-MORE--> (the hub builder injects cross-links there).

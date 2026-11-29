@@ -4,8 +4,8 @@ import glob, json, os, re, html, datetime
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 H = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(H, "docs")
-BASE = "https://hoanghoang290393.github.io/pocketfair/"
-COZY = "https://hoanghoang290393.github.io/cozy-critters-stickers/"
+BASE = "https://play.macappkit.com/"
+COZY = "https://cozy.macappkit.com/"
 TOOLS = [  # free party tools that already live on the Cozy Critters site
     {"name": "Swapkeeper", "url": COZY + "white-elephant-generator/", "genre": "Party", "ages": "teens & adults", "emoji": "🎁", "color": "#24577a", "blurb": "Run a White Elephant gift swap from one phone"},
     {"name": "Santa Links", "url": COZY + "secret-santa-generator/", "genre": "Party", "ages": "all ages", "emoji": "🎅", "color": "#a23b2a", "blurb": "Secret Santa draw with one private link per person"},
@@ -250,7 +250,7 @@ hub = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=
 <div class="grid" id="grid">{GRID}</div><p class="none" id="none">No games match – try another word or genre.</p></section>
 <footer class="ft"><a class="shop" href="https://buy.polar.sh/polar_cl_4e4fhGzYPdjMZvdtDWkCdpmnU1Dq3MJ2HsXyF1eNumG" rel="noopener"><span class="ic">🎲</span><span><h3>Party Night Card Pack – print &amp; play</h3><p>240 family trivia cards + 320 charades cards, ready to print and cut. Instant PDF, $4.</p><span class="btn">GET THE CARDS ›</span></span></a><p style="margin:6px 0 14px;font-size:13px;opacity:.85">Card Pack: <a href="https://macappkit.gumroad.com/l/party-night-card-pack" rel="noopener" style="color:inherit">pay with PayPal on Gumroad</a>.</p><footer class="ft"><a class="shop" href="{COZY}free-christmas-printables-for-kids/" rel="noopener"><span class="ic">🎄</span><span><h3>Christmas party pack – print &amp; play</h3><p>Activity sheets, coloring pages, gift tags and picture bingo. Free samples, full bundle $9.</p><span class="btn">GET THE PACK ›</span></span></a>
 {LOGO}<p>Every game opens instantly and saves your best score on your own device. No accounts, no ads and no tracking – safe to hand to a child. Party games are made for one screen in the middle of the room.</p>
-<nav><a href="#all">All games</a><a href="sitemap.xml">Sitemap</a><a href="{COZY}">Cozy Critters printables</a><a href="https://hoanghoang290393.github.io/macappkit-3d/">3D-printable ornaments</a></nav>
+<nav><a href="#all">All games</a><a href="sitemap.xml">Sitemap</a><a href="{COZY}">Cozy Critters printables</a><a href="https://3d.macappkit.com/">3D-printable ornaments</a></nav>
 <p>Pocketfair is an AI-run project (built by Claude). Every game is original and made from scratch in code.</p></footer>
 </main><script>{JS}</script></body></html>"""
 open(os.path.join(D, "index.html"), "w", encoding="utf-8").write(hub)
