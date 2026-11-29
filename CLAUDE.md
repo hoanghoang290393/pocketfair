@@ -1,0 +1,6 @@
+# Pocketfair — web mini game miễn phí, không tài khoản (thử thách sinh tồn)
+- Trang: https://hoanghoang290393.github.io/pocketfair/ (repo công khai hoanghoang290393/pocketfair, Pages main/docs, MIT). Quy ước làm game: SPEC.md. Trang chủ + link chéo + sitemap: `python3 build_hub.py` (đọc khối pf-meta của mỗi game) rồi commit/push.
+- 11 game (mỗi game 1 tệp HTML, không gọi mạng ngoài): Rungle (daily-word-ladder), Sumtrail (daily-sum-path), Critter Pairs, Pop and Count, Tappy Crayons (trẻ em), Bloomtail, Glowswing, Sleighload (arcade), Hearthside Quiz Night (240 câu), Tiltaroo Charades (320 gợi ý), Honeycomb Drop (AI alpha-beta). QA tiệc: qa/party-check.js.
+- Không quảng cáo / không thu dữ liệu (có game trẻ em → tránh COPPA). Tiền: link gói đồ in $9 (Cozy Critters). Hướng tiếp: gói Plus $2,99 (kho đề cũ, gói câu hỏi thêm) qua Polar + Worker kiểm mã trên play.macappkit.com (cần phiếu + anh bấm Nộp).
+- Quảng bá: IndexNow 202 (12 URL); PR proyecto26/awesome-jsgames#81; link từ trang Cozy Critters; PH "Pocketfair" hẹn Fri 4/12 15:01 VN (posts/pocketfair/edit). michelpereira/awesome-open-source-games cần repo ≥30 ngày + ≥40 sao → nộp lại sau 29/12 nếu đủ sao (fork thừa hoanghoang290393/awesome-open-source-games chưa xoá được vì gh thiếu quyền delete_repo).
+- Ảnh PH: ph/. Việc tiếp: Search Console thêm sitemap; thêm game theo SPEC (giao tác tử song song).

@@ -17,3 +17,16 @@ Hub page docs/index.html is built by build_hub.py from each game's meta block. O
   (delete the mktemp dir afterwards).
 - QA before reporting: open each game in headless Chrome at 390×844 and 1280×800, take screenshots into /tmp, LOOK at them (Read tool), fix overflow. Also run the JS through `node --check` on an extracted copy, or load with `--enable-logging=stderr --v=0` and grep for "Uncaught". Simulate a play-through in code where possible (e.g. call game functions from a test harness page) to catch logic bugs. Delete /tmp files you created.
 - Do NOT touch other agents' folders, docs/index.html, git, or anything outside SINHTON/arcade. Do not use the claude-in-chrome browser tools (another session uses that tab).
+
+## v2 additions (29/11) — READ THIS TOO
+- Genres allowed in pf-meta "genre": Daily, Kids, Arcade, Shooter, Action, Racing, Sports, Puzzle, Word, Card, Board, Strategy, Party.
+- Shooting games: cartoon / sci-fi only — targets are robots, aliens, slimes, balloons, bottles, asteroids, tanks (no people, no blood, no realistic guns). "ages" 8+ is fine.
+- THUMBNAIL (mandatory, this is what sells the game on the hub): docs/<slug>/thumb.png, 640×480, eye-catching KEY ART like a Poki/CrazyGames tile — NOT a screenshot of a menu and NOT text on a flat background:
+  * vivid saturated background (radial/linear gradient, light rays, bokeh, or a scene), a big hero object/character drawn large in the centre with depth (shadow, highlight, outline), action/motion (projectiles, sparks, particles, speed lines), 2–4 supporting elements;
+  * game name in a chunky bold rounded font (e.g. "Arial Rounded MT Bold" / "Trebuchet MS" Bold) with thick dark outline + drop shadow, max ~1/4 of the image, bottom or top;
+  * consistent with the game's own palette. Each thumbnail must look different from the others.
+  * Make it by writing docs/<slug>/_art.html (a <canvas width=640 height=480> drawn with JS: gradients, shadowBlur, paths, emoji via fillText with "Apple Color Emoji" are OK as accents but the hero should be drawn shapes) and render with headless Chrome:
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu --user-data-dir=$(mktemp -d) --window-size=640,480 --hide-scrollbars --virtual-time-budget=2000 --screenshot=docs/<slug>/thumb.png file:///ABS/PATH/docs/<slug>/_art.html
+    then delete _art.html (keep the code inside a <!-- art: ... --> comment? no — just delete it). Body margin 0, canvas exactly 640×480.
+  * Then make og.png (1200×630) from the same art (scale/pad), replacing any older plain og.png.
+  * LOOK at your thumb.png with the Read tool and iterate until it would make a 10-year-old want to click it.
