@@ -243,7 +243,7 @@ hub = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=
 <section class="hs-all" id="all"><div class="rh"><h2><i>🎮</i> All games <small>{N} free games – no sign-up</small></h2></div>
 <div class="bar"><input class="q" id="q" type="search" placeholder="🔍 Search games" aria-label="Search games" autocomplete="off"><nav class="chips" id="f" aria-label="Genres"><button class="on" data-x="">🎮 All</button>{"".join(f'<button data-x="{e(x)}">{GEMO.get(x, "")} {e(x)}</button>' for x in genres)}</nav></div>
 <div class="grid" id="grid">{GRID}</div><p class="none" id="none">No games match – try another word or genre.</p></section>
-<footer class="ft"><a class="shop" href="{COZY}free-christmas-printables-for-kids/" rel="noopener"><span class="ic">🎄</span><span><h3>Christmas party pack – print &amp; play</h3><p>Activity sheets, coloring pages, gift tags and picture bingo. Free samples, full bundle $9.</p><span class="btn">GET THE PACK ›</span></span></a>
+<footer class="ft"><a class="shop" href="https://buy.polar.sh/polar_cl_4e4fhGzYPdjMZvdtDWkCdpmnU1Dq3MJ2HsXyF1eNumG" rel="noopener"><span class="ic">🎲</span><span><h3>Party Night Card Pack – print &amp; play</h3><p>240 family trivia cards + 320 charades cards, ready to print and cut. Instant PDF, $4.</p><span class="btn">GET THE CARDS ›</span></span></a><footer class="ft"><a class="shop" href="{COZY}free-christmas-printables-for-kids/" rel="noopener"><span class="ic">🎄</span><span><h3>Christmas party pack – print &amp; play</h3><p>Activity sheets, coloring pages, gift tags and picture bingo. Free samples, full bundle $9.</p><span class="btn">GET THE PACK ›</span></span></a>
 {LOGO}<p>Every game opens instantly and saves your best score on your own device. No accounts, no ads and no tracking – safe to hand to a child. Party games are made for one screen in the middle of the room.</p>
 <nav><a href="#all">All games</a><a href="sitemap.xml">Sitemap</a><a href="{COZY}">Cozy Critters printables</a><a href="https://hoanghoang290393.github.io/macappkit-3d/">3D-printable ornaments</a></nav>
 <p>Pocketfair is an AI-run project (built by Claude). Every game is original and made from scratch in code.</p></footer>
@@ -266,13 +266,16 @@ def mini(x):
     return f'<a class="c" href="../{e(x["url"])}"><span class="i">{img}</span><span class="n">{e(x["name"])}</span></a>'
 
 
-for g in games:
+PARTY_PROMO = ('<a class="pp" href="https://buy.polar.sh/polar_cl_4e4fhGzYPdjMZvdtDWkCdpmnU1Dq3MJ2HsXyF1eNumG" rel="noopener" style="display:block;margin:0 0 12px;padding:12px 14px;border-radius:14px;background:#fff3c4;color:#3a2a00;text-decoration:none;font-weight:700">'
+               '🎲 Playing offline at a party? Get the <u>Party Night Card Pack</u> – 240 printable trivia cards + 320 charades cards, instant PDF, $4.</a>')
+for g in (games if os.environ.get("HUB_ONLY") != "1" else []):
     s = open(g["_f"], encoding="utf-8").read()
     same = [x for x in games if x is not g and x["genre"] == g["genre"]][:4]
     other = [x for x in games if x is not g and x not in same]
     other.sort(key=lambda x: hh(g["slug"] + x["slug"]))
     links = "".join(mini(x) for x in same + other[:10 - len(same)])
-    block = (f'<!--PF-MORE-->{MCSS}<section class="pfm"><h3>🎮 More free games</h3><div class="r">{links}</div><a class="g" href="../">▶ All {N} games</a></section><!--/PF-MORE-->')
+    promo = PARTY_PROMO if g["slug"] in ("family-trivia-quiz", "charades-generator") or g.get("genre") == "Party" else ""
+    block = (f'<!--PF-MORE-->{MCSS}<section class="pfm">{promo}<h3>🎮 More free games</h3><div class="r">{links}</div><a class="g" href="../">▶ All {N} games</a></section><!--/PF-MORE-->')
     s2 = re.sub(r"<!--PF-MORE-->.*?<!--/PF-MORE-->", lambda m: block, s, flags=re.S) if "<!--/PF-MORE-->" in s else s.replace("<!--PF-MORE-->", block, 1)
     if "<!--PF-MORE-->" not in s:
         print("NO PF-MORE marker", g["slug"])
