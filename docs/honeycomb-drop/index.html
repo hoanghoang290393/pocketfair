@@ -43,6 +43,26 @@ svg{width:100%;height:auto;touch-action:manipulation;display:block}
 .stat{font-size:14px;opacity:.85;line-height:1.5}
 .how{max-width:1000px;margin:0 auto;padding:6px 18px 30px;color:#ffe9b8;font-size:15px;line-height:1.5}.how h2{color:#fff}
 .hint{font-size:13px;opacity:.75;margin:6px 0 0}
+</style><style id="pfskin">
+html,body{background:radial-gradient(900px 520px at 50% -8%,rgba(255,190,90,.5),transparent 65%),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.004 .3' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.12  0 0 0 0 0.05  0 0 0 0 0.0  0 0 0 0.55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),linear-gradient(#5a3418,#27140a) fixed;color:#f6e3bd;font-family:Georgia,serif}
+.top{max-width:none;margin:0 0 14px;padding:10px 18px;background:linear-gradient(#3b2210,#24130a);border-bottom:4px solid #e0a84a;box-shadow:0 6px 0 #4d3209,0 12px 18px rgba(0,0,0,.5)}
+.top a{color:#f2c46a;font:700 13px "Rockwell","American Typewriter","Courier New",Georgia,serif;letter-spacing:.08em;text-transform:uppercase}
+.top h1{font:900 26px "Rockwell","American Typewriter","Courier New",Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:#1a0b02;text-shadow:0 0 8px rgba(255,150,30,.65);background:linear-gradient(#f4c64a,#c8860e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 #000)}
+.top button{background:linear-gradient(#f4d27a,#c8860e);color:#2a1204;border:2px solid #4d2f06;border-radius:8px;box-shadow:0 3px 0 #4d2f06;min-height:44px;min-width:44px}
+.panel{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.004 .3' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.12  0 0 0 0 0.05  0 0 0 0 0.0  0 0 0 0.55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),linear-gradient(#4a2a12,#2c180a);border:3px solid #e0a84a;border-radius:6px;box-shadow:inset 0 0 0 4px #2a1507,inset 0 0 0 5px rgba(240,190,100,.45),0 14px 30px rgba(0,0,0,.6);padding:20px 18px}
+h2{font:900 15px "Rockwell","American Typewriter","Courier New",Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:#f2c46a;text-shadow:0 1px 0 #000;border-bottom:2px dashed rgba(240,190,100,.4);padding-bottom:4px}
+.chip{border:2px solid #4d2f06;background:linear-gradient(#e6b54f,#b97a12);color:#2a1204;border-radius:8px;font:700 14px "Rockwell","American Typewriter","Courier New",Georgia,serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 3px 0 #4d2f06;min-height:44px;text-shadow:0 1px 0 rgba(255,240,190,.5)}
+.chip.on{background:linear-gradient(#8a5524,#5e3515);color:#ffe7ae;border-color:#1e0f05;box-shadow:inset 0 3px 6px rgba(0,0,0,.6);text-shadow:0 -1px 0 #000}
+.btn{font:900 18px "Rockwell","American Typewriter","Courier New",Georgia,serif;letter-spacing:.1em;text-transform:uppercase;border:2px solid #4d1608;border-radius:8px;color:#fff1d6;background:linear-gradient(#e56a44,#b0361b 60%,#8a2410);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 0 #4d1608;min-height:46px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #4d1608}.btn.gh{background:linear-gradient(#e6b54f,#b97a12);color:#2a1204;border-color:#4d2f06;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 0 #4d2f06;font-size:14px}
+#status{font:900 22px "Rockwell","American Typewriter","Courier New",Georgia,serif;letter-spacing:.06em;color:#f6e3bd;background:rgba(18,8,2,.6);border-radius:6px;box-shadow:inset 0 3px 8px rgba(0,0,0,.75),0 1px 0 rgba(255,220,160,.2);padding:6px 10px}
+.boardw{filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
+.cellbg{fill:#34190a;stroke:#e0a84a;stroke-width:2.5}
+.col:hover{fill:rgba(255,220,140,.14)}
+.pc{filter:drop-shadow(0 4px 2px rgba(0,0,0,.6))}
+.stat{color:#e8d0a0}.hint{color:#d9bf8e}
+.how{color:#ecd8b0}.how h2{font-size:18px;color:#f2c46a;border:0}
+@media(max-width:480px){.top{padding:8px 10px;gap:6px}.top h1{font-size:14px;letter-spacing:.05em}.top a{font-size:11px;letter-spacing:0}}
 </style></head><body>
 <div class="top"><a href="../">← Pocketfair</a><h1>Honeycomb Drop</h1><button id="mute" aria-label="Sound on/off">🔊</button></div>
 <main>
@@ -101,26 +121,26 @@ const sv=(k,v)=>{try{localStorage.setItem(P+k,JSON.stringify(v))}catch(e){}};
 const ld=(k,d)=>{try{const v=localStorage.getItem(P+k);return v==null?d:JSON.parse(v)}catch(e){return d}};
 let S={mode:ld("mode","ai"),lvl:ld("lvl",2),first:ld("first",1),muted:ld("muted",false)};
 let st,hist=[],over=false,busy=false,winW=null,actx=null,rec=ld("rec",{1:[0,0,0],2:[0,0,0],3:[0,0,0],p:[0,0,0]});
-const DX=60,DY=34.5,R=28,PC={1:"#ff5d5d",2:"#35d0c0"};
+const DX=60,DY=34.5,R=28,PC={1:"#f4c64a",2:"#d9a878"};
 function pos(c,r){return[40+c*DX,40+(7-Y2(c,r))*DY]}
 function audio(){if(!actx){try{actx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(actx&&actx.state==="suspended")actx.resume()}
 function beep(f,d,t,v){if(S.muted||!actx)return;const o=actx.createOscillator(),g=actx.createGain();o.type=t||"sine";o.frequency.value=f;o.connect(g);g.connect(actx.destination);const n=actx.currentTime;g.gain.setValueAtTime(v||.12,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.start(n);o.stop(n+d)}
 $("mute").onclick=()=>{S.muted=!S.muted;sv("muted",S.muted);$("mute").textContent=S.muted?"🔇":"🔊"};$("mute").textContent=S.muted?"🔇":"🔊";
 function chips(el,opts,sel,cb){el.innerHTML="";opts.forEach(o=>{const b=document.createElement("button");b.className="chip"+(sel===o.v?" on":"");b.textContent=o.t;b.onclick=()=>cb(o.v);el.appendChild(b)})}
-function names(p){if(S.mode==="ai")return p===S.first?"You":"Computer";return p===1?"Coral":"Teal"}
+function names(p){if(S.mode==="ai")return p===S.first?"You":"Computer";return p===1?"Honey":"Walnut"}
 function renderOpts(){chips($("mode"),[{v:"ai",t:"🤖 Computer"},{v:"pp",t:"👥 Pass & play"}],S.mode,v=>{S.mode=v;sv("mode",v);renderOpts();newGame()});
  $("aiopts").style.display=S.mode==="ai"?"":"none";
  chips($("lvl"),[{v:1,t:"Easy"},{v:2,t:"Medium"},{v:3,t:"Hard"}],S.lvl,v=>{S.lvl=v;sv("lvl",v);renderOpts();newGame()});
- chips($("first"),[{v:1,t:"Me (coral)"},{v:2,t:"Computer first"}],S.first,v=>{S.first=v;sv("first",v);renderOpts();newGame()});
- const r=S.mode==="ai"?rec[S.lvl]:rec.p;$("stat").textContent=(S.mode==="ai"?["","Easy","Medium","Hard"][S.lvl]+" record: ":"Pass & play: ")+(S.mode==="ai"?r[0]+" wins · "+r[1]+" losses · "+r[2]+" draws":r[0]+" Coral · "+r[1]+" Teal · "+r[2]+" draws")}
+ chips($("first"),[{v:1,t:"Me (honey)"},{v:2,t:"Computer first"}],S.first,v=>{S.first=v;sv("first",v);renderOpts();newGame()});
+ const r=S.mode==="ai"?rec[S.lvl]:rec.p;$("stat").textContent=(S.mode==="ai"?["","Easy","Medium","Hard"][S.lvl]+" record: ":"Pass & play: ")+(S.mode==="ai"?r[0]+" wins · "+r[1]+" losses · "+r[2]+" draws":r[0]+" Honey · "+r[1]+" Walnut · "+r[2]+" draws")}
 function build(){const svg=$("svg");const W=40*2+6*DX,H=40*2+14*DY/1;svg.setAttribute("viewBox",`0 28 ${W} 506`);let h="";
  for(let c=0;c<NC;c++)for(let r=0;r<HT[c];r++){const[x,y]=pos(c,r);h+=`<polygon class="cellbg" points="${hexPts(x,y,38)}"/>`}
- h+=`<g id="pcs"></g>`;
+ h+=`<defs><radialGradient id="wd1" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffe9a0"/><stop offset=".55" stop-color="#e3a634"/><stop offset="1" stop-color="#a5650c"/></radialGradient><radialGradient id="wd2" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#a8774a"/><stop offset=".55" stop-color="#5e3518"/><stop offset="1" stop-color="#2a1408"/></radialGradient></defs><g id="pcs"></g>`;
  for(let c=0;c<NC;c++){const[x,y0]=pos(c,0),[,y1]=pos(c,HT[c]-1);h+=`<rect class="col" data-c="${c}" x="${x-DX/2}" y="${y1-R-6}" width="${DX}" height="${y0-y1+2*R+12}" rx="14"><title>Column ${c+1}</title></rect>`}
  svg.innerHTML=h;svg.querySelectorAll(".col").forEach(r=>r.onclick=()=>humanMove(+r.dataset.c))}
 function hexPts(x,y,r){let s=[];for(let k=0;k<6;k++){const a=Math.PI/180*(60*k);s.push((x+r*Math.cos(a)).toFixed(1)+","+(y+r*Math.sin(a)).toFixed(1))}return s.join(" ")}
 function piece(i,p,anim,win){const c=COLOF[i],r=ROWOF[i];const[x,y]=pos(c,r);const top=pos(c,HT[c]-1)[1]-DY*2;
- return `<g class="pc${anim?" drop":""}${win?" win":""}" style="--f:${(top-y).toFixed(0)}px"><circle cx="${x}" cy="${y}" r="${R}" fill="${PC[p]}" stroke="#fff6" stroke-width="3"/>${p===1?`<circle cx="${x}" cy="${y}" r="9" fill="#fff8"/>`:`<polygon points="${x},${y-11} ${x+11},${y} ${x},${y+11} ${x-11},${y}" fill="#fff8"/>`}</g>`}
+ return `<g class="pc${anim?" drop":""}${win?" win":""}" style="--f:${(top-y).toFixed(0)}px"><circle cx="${x}" cy="${y}" r="${R}" fill="url(#wd${p})" stroke="#1d0d03" stroke-width="2.5"/><circle cx="${x}" cy="${y}" r="${R-7}" fill="none" stroke="#0003" stroke-width="2"/>${p===1?`<circle cx="${x}" cy="${y}" r="9" fill="#0005"/>`:`<polygon points="${x},${y-11} ${x+11},${y} ${x},${y+11} ${x-11},${y}" fill="#0005"/>`}</g>`}
 function draw(animIdx){let h="";for(let i=0;i<NCELL;i++)if(st.b[i])h+=piece(i,st.b[i],i===animIdx,winW&&winW.includes(i));$("pcs").innerHTML=h}
 function status(){let t;if(over){t=winW?`🎉 ${names(st.b[winW[0]])} win${names(st.b[winW[0]])==="You"?"":"s"}!`.replace("You wins","You win"):"🤝 Draw!"}else t=(S.mode==="ai"&&st.turn!==S.first?"Computer is thinking… 🤔":(S.mode==="ai"?"Your turn":names(st.turn)+"'s turn")+" "+(st.turn===1?"●":"◆"));
  const e=$("status");e.textContent=t;e.style.color=over?"#ffd37a":PC[st.turn]}

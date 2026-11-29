@@ -41,14 +41,46 @@ button{transition:transform .08s,background .15s}button:active{transform:scale(.
 #cv{display:block;margin:0 auto;touch-action:none;border-radius:14px;background:radial-gradient(ellipse at 50% 30%,#1f8a63,#0d4a38 70%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.07)}
 #auto{display:none}
 
+</style><style id="pfskin">
+:root{--bg:#f0e4c8;--fg:#1f2f48;--card:#f0e4c8;--acc:#c4501f;--accfg:#f0e4c8;--mut:#4c5a70;--line:#1f2f48}
+html,body{background:#f0e4c8 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.2 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");color:#1f2f48;font-family:"Rockwell",Georgia,serif}
+.top{background:#1f2f48;border-bottom:5px solid #1f2f48;padding:10px 14px}
+.top a{color:#f0e4c8;font:700 13px "Rockwell","Rockwell Extra Bold","American Typewriter",Georgia,serif;letter-spacing:.1em;text-transform:uppercase}
+.top h1{font:900 24px "Rockwell","Rockwell Extra Bold","American Typewriter",Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:#f0e4c8}
+button{font-family:"Rockwell","Rockwell Extra Bold","American Typewriter",Georgia,serif;font-weight:700;letter-spacing:.07em;text-transform:uppercase;font-size:14px;border:3px solid #1f2f48;border-radius:0;background:#f0e4c8;color:#1f2f48;box-shadow:4px 4px 0 #1f2f48;transition:transform .08s,box-shadow .08s}
+button:hover{border-color:#1f2f48;background:#e8c35a}button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #1f2f48}button:disabled{opacity:.45;box-shadow:none}
+button.pri,button.on{background:#c4501f;color:#f0e4c8;border-color:#1f2f48}
+#mute{box-shadow:3px 3px 0 #f0e4c8;border-color:#f0e4c8;background:#1f2f48;color:#f0e4c8}
+#st{font:700 17px "Rockwell","Rockwell Extra Bold","American Typewriter",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;background:#1f2f48;color:#f0e4c8;padding:7px 10px;margin:8px 0 12px;min-height:36px}
+#cv{border-radius:0;box-shadow:0 0 0 5px #1f2f48,9px 9px 0 5px #c4501f}
+.row{margin:18px 0 6px}#rec{font:italic 14px "Rockwell",Georgia,serif;color:#4c5a70}
+.how{color:#1f2f48}.how h2{font:900 22px "Rockwell","Rockwell Extra Bold","American Typewriter",Georgia,serif;letter-spacing:.1em;text-transform:uppercase;border-bottom:4px solid #c4501f;display:inline-block;padding-bottom:3px}
+.ov{background:rgba(20,30,40,.84)}
+.dlg{background:#f0e4c8 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.2 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");border:5px solid #1f2f48;border-radius:0;box-shadow:0 0 0 7px #c4501f,12px 12px 0 7px #1f2f48}
+.dlg h2{font-family:"Rockwell","Rockwell Extra Bold","American Typewriter",Georgia,serif;text-transform:uppercase}.dlg p{color:#1f2f48;font-family:"Rockwell",Georgia,serif}
+.lbl{font:700 12px "Rockwell","Rockwell Extra Bold","American Typewriter",Georgia,serif;color:#1f2f48;letter-spacing:.18em}
+.seg button{font-size:13px}.big{font-size:16px}
+@media(max-width:480px){.top h1{font-size:16px!important;letter-spacing:.1em!important}.dlg h2{max-width:100%}}
+
+.top{background:#c4501f;border-bottom:5px solid #1f2f48}.top a,.top h1{color:#f0e4c8}.top h1{text-transform:none;font-size:26px;letter-spacing:.04em}
+#mute{background:#c4501f;border-color:#f0e4c8;color:#f0e4c8;box-shadow:3px 3px 0 #1f2f48}
+.hud{margin:12px 0}.hud .st{background:#f0e4c8;border:3px solid #1f2f48;border-radius:0;box-shadow:3px 3px 0 #1f2f48;color:#1f2f48;font:700 11px "Rockwell",serif;letter-spacing:.15em}
+.hud .st b{font:900 20px "Rockwell",serif;letter-spacing:0}.hud button{min-height:44px}
+#cv{border-radius:0;background:#7d8a3c url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.2 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");box-shadow:0 0 0 5px #1f2f48,9px 9px 0 5px #c4501f}
+.dlg{max-width:360px;padding:84px 20px 22px;box-shadow:0 0 0 7px #c4501f,12px 12px 0 7px #1f2f48;position:relative}
+.dlg::before{content:"";position:absolute;left:50%;top:-46px;width:104px;height:104px;margin-left:-52px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%231f2f48'/><path d='M18 14L38 34H62L82 14L88 52L50 90L12 52Z' fill='%23c4501f'/><path d='M26 50L50 90L74 50L50 62Z' fill='%23f0e4c8'/><path d='M30 44L44 50L32 56ZM70 44L56 50L68 56Z' fill='%231f2f48'/><circle cx='50' cy='84' r='4' fill='%231f2f48'/></svg>") center/cover;border:5px solid #f0e4c8;border-radius:50%;box-shadow:0 0 0 5px #1f2f48}
+.dlg h2{font-size:48px;line-height:.9;margin:0 0 4px;color:#c4501f;font-weight:900;text-transform:lowercase}
+.dlg h2::after{content:"SOLITAIRE";display:block;font:700 14px "Rockwell",serif;letter-spacing:.5em;color:#1f2f48;margin-top:8px;border-top:3px solid #1f2f48;padding-top:6px;text-transform:uppercase}
+#winov .dlg h2{font-size:38px}#winov .dlg h2::after{content:"WELL PLAYED"}
+.dlg p{font-size:15px}
 </style></head><body>
 <header class="top"><a href="../">← Pocketfair</a><h1>Foxdeck Solitaire</h1><button id="mute" aria-label="Toggle sound">🔊</button></header>
 <div id="wrap">
 <div class="hud"><div class="st">TIME<b id="tm">0:00</b></div><div class="st">MOVES<b id="mv">0</b></div><div class="st">BEST<b id="bs">–</b></div>
 <button id="undo">↶ Undo</button><button id="auto" class="pri">✨ Auto-finish</button><button id="new">New</button></div>
 <canvas id="cv" aria-label="Solitaire table"></canvas></div>
-<div class="ov" id="startov"><div class="dlg"><h2>🦊 Foxdeck</h2><p>Classic Klondike solitaire. Drag cards, or tap a card to send it where it fits.</p><button class="pri" id="d1" style="font-size:18px;padding:12px 26px">▶ Play · Draw 1</button><br><button id="d3">Draw 3 (harder)</button></div></div>
-<div class="ov hide" id="winov"><div class="dlg"><h2>🎉 You won!</h2><p id="winmsg"></p><button class="pri" id="again">Deal again</button></div></div>
+<div class="ov" id="startov"><div class="dlg"><h2>foxdeck</h2><p>Classic Klondike solitaire. Drag cards, or tap a card to send it where it fits.</p><button class="pri" id="d1" style="font-size:18px;padding:12px 26px">▶ Play · Draw 1</button><br><button id="d3">Draw 3 (harder)</button></div></div>
+<div class="ov hide" id="winov"><div class="dlg"><h2>You won!</h2><p id="winmsg"></p><button class="pri" id="again">Deal again</button></div></div>
 <section class="how"><h2>How to play Foxdeck Solitaire</h2><p>Move all 52 cards onto the four foundation piles at the top right, building each suit up from Ace to King. On the table, build columns downward in alternating colours (a red 7 on a black 8). Tap the deck to turn over cards; drag a card or a run of cards to move it, or just tap a card to send it to the best spot. Only Kings fill empty columns. Use Undo as often as you like, and Auto-finish appears when every card is face up. Choose Draw 1 for a relaxed game or Draw 3 for the classic challenge.</p></section>
 <!--PF-MORE--><style>.pfm{max-width:940px;margin:28px auto;padding:16px 0 12px;border-radius:24px;background:linear-gradient(160deg,#4a1fa8,#2a1272);border:3px solid #ffffff44;box-shadow:0 6px 0 #0004,0 12px 24px #0004;color:#fff;font:15px/1.4 system-ui,sans-serif;overflow:hidden}.pfm h3{margin:0 16px 4px;font:900 1.2rem/1.2 ui-rounded,'SF Pro Rounded','Arial Rounded MT Bold','Trebuchet MS',system-ui,sans-serif;text-shadow:0 2px 0 #1a0b4d}.pfm .r{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:12px 16px 14px;scroll-snap-type:x proximity}.pfm .r::-webkit-scrollbar{display:none}.pfm a.c{flex:0 0 132px;scroll-snap-align:start;text-decoration:none;color:#fff;transition:transform .18s}.pfm a.c:hover{transform:translateY(-4px)}.pfm a.c:active{transform:scale(.95)}.pfm .i{display:block;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:2.5px solid #ffffff55;box-shadow:0 4px 0 #0004}.pfm .i img{display:block;width:100%;height:100%;object-fit:cover}.pfm .i span{display:flex;align-items:center;justify-content:center;height:100%;font-size:2.4rem}.pfm .n{display:block;margin-top:5px;font:800 .8rem/1.15 ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pfm .g{display:inline-block;margin:0 16px;padding:11px 22px;border-radius:15px;text-decoration:none;font:900 .95rem ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif;color:#4a2300;background:linear-gradient(#fff08a,#ffc21a 55%,#ff9d00);box-shadow:inset 0 2px 0 #fffc,0 4px 0 #b45f00}.pfm .g:active{transform:translateY(3px);box-shadow:0 1px 0 #b45f00}</style><section class="pfm"><h3>🎮 More free games</h3><div class="r"><a class="c" href="../match-3-garden-bloomburst/"><span class="i"><img src="../match-3-garden-bloomburst/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Bloomburst</span></a><a class="c" href="../shooting-gallery-game-boothblast/"><span class="i"><img src="../shooting-gallery-game-boothblast/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Boothblast</span></a><a class="c" href="../dot-to-dot-for-kids/"><span class="i"><img src="../dot-to-dot-for-kids/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Dotty Pals</span></a><a class="c" href="../space-shooter-comet-corps/"><span class="i"><img src="../space-shooter-comet-corps/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Comet Corps</span></a><a class="c" href="../honeycomb-drop/"><span class="i"><img src="../honeycomb-drop/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Honeycomb Drop</span></a><a class="c" href="../memory-game-for-kids/"><span class="i"><img src="../memory-game-for-kids/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Critter Pairs</span></a><a class="c" href="../pipe-puzzle-flowfix/"><span class="i"><img src="../pipe-puzzle-flowfix/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Flowfix Pipes</span></a><a class="c" href="../gomoku-game-fivefield/"><span class="i"><img src="../gomoku-game-fivefield/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Fivefield Gomoku</span></a><a class="c" href="../maze-game-for-kids/"><span class="i"><img src="../maze-game-for-kids/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Munch Maze</span></a><a class="c" href="../reversi-game-flipside/"><span class="i"><img src="../reversi-game-flipside/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Flipside Reversi</span></a></div><a class="g" href="../">▶ All 50 games</a></section><!--/PF-MORE-->
 <script>
@@ -91,23 +123,23 @@ function suit(s,cx,cy,z){ctx.save();ctx.translate(cx,cy);ctx.scale(z,z);ctx.begi
  ctx.restore()}
 const RN=[,'A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 function drawCard(c,x,y,sel){
- ctx.save();ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=3;ctx.shadowOffsetY=1;
+ ctx.save();ctx.shadowColor='rgba(31,47,72,.5)';ctx.shadowBlur=0;ctx.shadowOffsetX=2;ctx.shadowOffsetY=2;
  rr(x,y,cw,ch,cw*0.1);
- if(!c.up){ctx.fillStyle='#14506b';ctx.fill();ctx.shadowColor='transparent';ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke();
-  ctx.save();rr(x+cw*0.08,y+cw*0.08,cw*0.84,ch-cw*0.16,cw*0.06);ctx.clip();ctx.fillStyle='#1b7a9c';ctx.fillRect(x,y,cw,ch);
-  ctx.strokeStyle='rgba(255,200,120,.55)';ctx.lineWidth=1;const st=cw*0.2;for(let k=-ch;k<cw+ch;k+=st){ctx.beginPath();ctx.moveTo(x+k,y);ctx.lineTo(x+k+ch,y+ch);ctx.moveTo(x+k,y+ch);ctx.lineTo(x+k+ch,y);ctx.stroke()}
-  const fx=x+cw/2,fy=y+ch/2,fr=cw*0.3;ctx.fillStyle='#ff9a3c';ctx.beginPath();ctx.moveTo(fx-fr,fy-fr*0.2);ctx.lineTo(fx-fr*0.95,fy-fr*1.35);ctx.lineTo(fx-fr*0.25,fy-fr*0.7);ctx.lineTo(fx+fr*0.25,fy-fr*0.7);ctx.lineTo(fx+fr*0.95,fy-fr*1.35);ctx.lineTo(fx+fr,fy-fr*0.2);ctx.lineTo(fx,fy+fr);ctx.closePath();ctx.fill();
+ if(!c.up){ctx.fillStyle='#1f2f48';ctx.fill();ctx.shadowColor='transparent';ctx.strokeStyle='#f0e4c8';ctx.lineWidth=1.5;ctx.stroke();
+  ctx.save();rr(x+cw*0.08,y+cw*0.08,cw*0.84,ch-cw*0.16,cw*0.06);ctx.clip();ctx.fillStyle='#2a3d5e';ctx.fillRect(x,y,cw,ch);
+  ctx.strokeStyle='rgba(196,80,31,.75)';ctx.lineWidth=1;const st=cw*0.2;for(let k=-ch;k<cw+ch;k+=st){ctx.beginPath();ctx.moveTo(x+k,y);ctx.lineTo(x+k+ch,y+ch);ctx.moveTo(x+k,y+ch);ctx.lineTo(x+k+ch,y);ctx.stroke()}
+  const fx=x+cw/2,fy=y+ch/2,fr=cw*0.3;ctx.fillStyle='#c4501f';ctx.beginPath();ctx.moveTo(fx-fr,fy-fr*0.2);ctx.lineTo(fx-fr*0.95,fy-fr*1.35);ctx.lineTo(fx-fr*0.25,fy-fr*0.7);ctx.lineTo(fx+fr*0.25,fy-fr*0.7);ctx.lineTo(fx+fr*0.95,fy-fr*1.35);ctx.lineTo(fx+fr,fy-fr*0.2);ctx.lineTo(fx,fy+fr);ctx.closePath();ctx.fill();
   ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(fx-fr*0.7,fy+fr*0.1);ctx.lineTo(fx,fy+fr);ctx.lineTo(fx+fr*0.7,fy+fr*0.1);ctx.lineTo(fx,fy+fr*0.35);ctx.fill();ctx.fillStyle='#222';ctx.beginPath();ctx.arc(fx-fr*0.4,fy-fr*0.15,fr*0.1,0,7);ctx.arc(fx+fr*0.4,fy-fr*0.15,fr*0.1,0,7);ctx.fill();
   ctx.restore();ctx.restore();return}
- ctx.fillStyle='#fffdf6';ctx.fill();ctx.shadowColor='transparent';ctx.strokeStyle=sel?'#ffd166':'#b9b3a0';ctx.lineWidth=sel?3:1;ctx.stroke();
- const red=isRed(c.s);ctx.fillStyle=red?'#d6262f':'#1b2433';
- const fs=Math.max(11,cw*0.27);ctx.font='700 '+fs+'px system-ui,Arial,sans-serif';ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(RN[c.r],x+cw*0.08,y+cw*0.05);
+ ctx.fillStyle='#f0e4c8';ctx.fill();ctx.shadowColor='transparent';ctx.strokeStyle=sel?'#e8a020':'#1f2f48';ctx.lineWidth=sel?3.5:1.6;ctx.stroke();
+ const red=isRed(c.s);ctx.fillStyle=red?'#c4501f':'#1f2f48';
+ const fs=Math.max(11,cw*0.27);ctx.font='900 '+fs+'px Rockwell,Georgia,serif';ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(RN[c.r],x+cw*0.08,y+cw*0.05);
  suit(c.s,x+cw*0.08+fs*0.32,y+cw*0.05+fs*1.3,fs*0.3);
  if(c.r>10||c.r===1){suit(c.s,x+cw*0.5,y+ch*0.58,cw*0.3);if(c.r>10){ctx.font='700 '+cw*0.34+'px Georgia,serif';ctx.textAlign='center';ctx.fillText(RN[c.r],x+cw*0.5,y+ch*0.2)}}
  else{const pp={2:[[.5,.28],[.5,.82]],3:[[.5,.25],[.5,.55],[.5,.85]],4:[[.39,.28],[.65,.28],[.39,.82],[.65,.82]],5:[[.39,.28],[.65,.28],[.5,.55],[.39,.82],[.65,.82]],6:[[.39,.28],[.65,.28],[.39,.55],[.65,.55],[.39,.82],[.65,.82]],7:[[.39,.28],[.65,.28],[.5,.4],[.39,.55],[.65,.55],[.39,.82],[.65,.82]],8:[[.39,.28],[.65,.28],[.5,.4],[.39,.55],[.65,.55],[.5,.7],[.39,.82],[.65,.82]],9:[[.39,.26],[.65,.26],[.39,.46],[.65,.46],[.5,.55],[.39,.66],[.65,.66],[.39,.86],[.65,.86]],10:[[.39,.26],[.65,.26],[.5,.36],[.39,.46],[.65,.46],[.39,.66],[.65,.66],[.5,.76],[.39,.86],[.65,.86]]}[c.r];
   for(const p of pp)suit(c.s,x+cw*p[0]+(p[0]===.5?0:0),y+ch*(0.1+p[1]*0.88)-ch*0.04,cw*0.097)}
  ctx.restore()}
-function slot(x,y,label){ctx.save();rr(x,y,cw,ch,cw*0.1);ctx.fillStyle='rgba(0,0,0,.18)';ctx.fill();ctx.strokeStyle='rgba(255,255,255,.25)';ctx.lineWidth=1.5;ctx.stroke();if(label){ctx.fillStyle='rgba(255,255,255,.35)';ctx.font='700 '+cw*0.4+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,x+cw/2,y+ch/2)}ctx.restore()}
+function slot(x,y,label){ctx.save();rr(x,y,cw,ch,cw*0.1);ctx.fillStyle='rgba(31,47,72,.22)';ctx.fill();ctx.strokeStyle='rgba(240,228,200,.7)';ctx.lineWidth=2;ctx.stroke();if(label){ctx.fillStyle='rgba(240,228,200,.7)';ctx.font='700 '+cw*0.4+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,x+cw/2,y+ch/2)}ctx.restore()}
 function render(){if(!G)return;ctx.setTransform(dpr,0,0,dpr,0,0);
  if(anims){stepAnims();return}
  ctx.clearRect(0,0,W,H);
