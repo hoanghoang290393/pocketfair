@@ -62,6 +62,10 @@ for g in games:
     g["new"] = g in newest
     g["hot"] = (not g["new"]) and g["thumb"] and hh(g["slug"]) % 5 == 0 and g["genre"] != "Daily"
 N = len(games); today = datetime.date.today().isoformat()
+OFF_URL = "https://buy.polar.sh/polar_cl_KalBanEho5opD2IwXpJfyTP8Qyyazq9SGdwrw0wUbmr"
+OFFLINE = (f'<a href="{OFF_URL}" rel="noopener" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;box-sizing:border-box;width:calc(100% - 28px);max-width:1100px;margin:18px auto 0;padding:14px 18px;border-radius:18px;background:linear-gradient(90deg,#ffd84a,#ff9f43);color:#2a1600;text-decoration:none;font-weight:800;box-shadow:0 6px 0 #b8641a">'
+           f'<span style="font-size:30px">💾</span><span style="flex:1">Play with no internet: download all {N} games in one ZIP<br><small style="font-weight:600;opacity:.8">Plane, classroom, laptop with no Wi-Fi. Unzip, open index.html, play. One-time $2.</small></span>'
+           '<span style="background:#2a1600;color:#ffd84a;padding:9px 14px;border-radius:12px;white-space:nowrap">GET THE PACK ›</span></a>')
 
 def tile(g, grid=False, eager=False):
     k = e(g.get("color", "#555"))
@@ -238,6 +242,7 @@ hub = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=
 <style>{CSS}</style></head><body>{SYMBOL}<div class="bgl"></div><div class="pt" aria-hidden="true">{PART}</div><main class="w">
 <header class="top"><a class="brand" href="./" aria-label="Pocketfair home">{LOGO}<span class="wm">Pocket<span>fair</span></span></a><div class="cnt"><b>{N}</b> free games</div></header>
 {HERO}
+{OFFLINE}
 <div class="trust">{"".join(f"<span>{t}</span>" for t in trust)}</div>
 {DAILY}{ROWS}
 <section class="hs-all" id="all"><div class="rh"><h2><i>🎮</i> All games <small>{N} free games – no sign-up</small></h2></div>
@@ -275,7 +280,8 @@ for g in (games if os.environ.get("HUB_ONLY") != "1" else []):
     other.sort(key=lambda x: hh(g["slug"] + x["slug"]))
     links = "".join(mini(x) for x in same + other[:10 - len(same)])
     promo = PARTY_PROMO if g["slug"] in ("family-trivia-quiz", "charades-generator") or g.get("genre") == "Party" else ""
-    block = (f'<!--PF-MORE-->{MCSS}<section class="pfm">{promo}<h3>🎮 More free games</h3><div class="r">{links}</div><a class="g" href="../">▶ All {N} games</a></section><!--/PF-MORE-->')
+    off = "" if g.get("genre") == "Kids" else f'<p style="margin:10px 0 0;font-size:13px;opacity:.85">💾 No Wi-Fi coming up? <a href="{OFF_URL}" rel="noopener" style="color:inherit">Download all {N} games for offline play ($2)</a></p>'
+    block = (f'<!--PF-MORE-->{MCSS}<section class="pfm">{promo}<h3>🎮 More free games</h3><div class="r">{links}</div><a class="g" href="../">▶ All {N} games</a>{off}</section><!--/PF-MORE-->')
     s2 = re.sub(r"<!--PF-MORE-->.*?<!--/PF-MORE-->", lambda m: block, s, flags=re.S) if "<!--/PF-MORE-->" in s else s.replace("<!--PF-MORE-->", block, 1)
     if "<!--PF-MORE-->" not in s:
         print("NO PF-MORE marker", g["slug"])
