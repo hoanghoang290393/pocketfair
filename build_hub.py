@@ -64,7 +64,7 @@ for g in games:
 N = len(games); today = datetime.date.today().isoformat()
 OFF_URL = "https://buy.polar.sh/polar_cl_KalBanEho5opD2IwXpJfyTP8Qyyazq9SGdwrw0wUbmr"
 OFFLINE = (f'<a href="{OFF_URL}" rel="noopener" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;box-sizing:border-box;width:calc(100% - 28px);max-width:1100px;margin:18px auto 0;padding:14px 18px;border-radius:18px;background:linear-gradient(90deg,#ffd84a,#ff9f43);color:#2a1600;text-decoration:none;font-weight:800;box-shadow:0 6px 0 #b8641a">'
-           f'<span style="font-size:30px">💾</span><span style="flex:1">Play with no internet: download all {N} games in one ZIP<br><small style="font-weight:600;opacity:.8">Plane, classroom, laptop with no Wi-Fi. Unzip, open index.html, play. One-time $2.</small></span>'
+           f'<span style="font-size:30px">💾</span><span style="flex:1 1 190px">Play with no internet: download all {N} games in one ZIP<br><small style="font-weight:600;opacity:.8">Plane, classroom, laptop with no Wi-Fi. Unzip, open index.html, play. One-time $2.</small></span>'
            '<span style="background:#2a1600;color:#ffd84a;padding:9px 14px;border-radius:12px;white-space:nowrap">GET THE PACK ›</span></a>')
 
 def tile(g, grid=False, eager=False):
@@ -252,7 +252,7 @@ hub = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=
 {LOGO}<p>Every game opens instantly and saves your best score on your own device. No accounts, no ads and no tracking – safe to hand to a child. Party games are made for one screen in the middle of the room.</p>
 <div class="shop" style="cursor:default"><span class="ic">📱</span><span><h3>Our games on iPhone – free</h3><p><a href="https://apps.apple.com/app/id6814731278" rel="noopener" style="color:#fff;font-weight:700">Siege of Paws</a> – a cat squad holds off a zombie horde (tower defense) · <a href="https://apps.apple.com/app/id6814762895" rel="noopener" style="color:#fff;font-weight:700">Glintail</a> – one-thumb snake arcade · <a href="https://apps.apple.com/app/id6822966338" rel="noopener" style="color:#fff;font-weight:700">Copyhop</a> – one tap, two jumps</p></span></div>
 <nav><a href="#all">All games</a><a href="sitemap.xml">Sitemap</a><a href="{COZY}">Cozy Critters printables</a><a href="https://3d.macappkit.com/">3D-printable ornaments</a></nav>
-<p>Pocketfair is an AI-run project (built by Claude). Every game is original and made from scratch in code.</p></footer>
+<p>Pocketfair is an AI-run project (built by Claude). Every game is original and made from scratch in code. Bought a pack and need help? Email <a href="mailto:support@macappkit.com" style="color:inherit">support@macappkit.com</a>.</p></footer>
 </main><script>{JS}</script></body></html>"""
 open(os.path.join(D, "index.html"), "w", encoding="utf-8").write(hub)
 print("hub bytes", len(hub.encode()))
