@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Letter Trails – Free Online Alphabet Tracing Game, No Download</title>
+<meta name="description" content="Free alphabet tracing game for kids. Trace A to Z and a to z with your finger, follow the stroke guide and collect stars. No ads, no sign-up.">
+<link rel="canonical" href="https://hoanghoang290393.github.io/pocketfair/alphabet-tracing-for-kids/">
+<meta property="og:title" content="Letter Trails – Free Online Alphabet Tracing Game">
+<meta property="og:description" content="Free alphabet tracing game for kids. Trace A to Z and a to z with your finger, follow the stroke guide and collect stars. No ads, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hoanghoang290393.github.io/pocketfair/alphabet-tracing-for-kids/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Letter Trails", "genre": "Alphabet Tracing", "gamePlatform": "Web browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/json" id="pf-meta">{"name": "Letter Trails", "slug": "alphabet-tracing-for-kids", "genre": "Kids", "ages": "3+", "blurb": "Trace every letter A to Z with a finger and win stars.", "emoji": "✏️", "color": "#7b5cff"}</script>
+<style>:root{--bg:#fff1c9}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:"Trebuchet MS","Avenir Next",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fff;color:#3a3366;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.top{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 10px;padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right));background:#fff}
+.top a{font-size:13px;color:inherit;opacity:.7;text-decoration:none;padding:14px 8px}
+.top b{font-size:18px;letter-spacing:.3px}
+#mute{width:56px;height:44px;border:0;background:#eef0ff;border-radius:14px;font-size:20px;cursor:pointer}
+#stage{position:relative;height:calc(100vh - 44px);height:calc(100dvh - 44px);min-height:430px;overflow:hidden;touch-action:none;background:var(--bg)}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(255,255,255,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:50;text-align:center;padding:20px;animation:fadein .3s}
+.ov.hide{display:none}
+@keyframes fadein{from{opacity:0}}
+.big{width:116px;height:116px;border-radius:50%;border:0;background:linear-gradient(#ff9a6b,#ff6a3d);color:#fff;font-size:54px;box-shadow:0 8px 0 #c94a22,0 14px 24px rgba(0,0,0,.2);cursor:pointer;padding:0 0 0 9px;animation:throb 1.4s ease-in-out infinite}
+.big:active{transform:translateY(6px);box-shadow:0 2px 0 #c94a22}
+@keyframes throb{50%{transform:scale(1.07)}}
+.ov p{margin:0;font-size:22px;font-weight:700;max-width:320px;text-shadow:0 2px 0 #fff}
+.hero{font-size:68px;letter-spacing:6px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.how{max-width:640px;margin:0 auto;padding:24px 18px 40px;line-height:1.55;font-size:16px;-webkit-user-select:text;user-select:text}
+.how h2{margin-top:0}
+.spark{position:absolute;font-size:30px;pointer-events:none;z-index:60;animation:fl 1s forwards;transform:translate(-50%,-50%)}
+@keyframes fl{to{transform:translate(-50%,-150%) scale(1.6) rotate(20deg);opacity:0}}
+.hud{position:absolute;top:8px;left:max(10px,env(safe-area-inset-left));z-index:5;font-size:24px;font-weight:800;background:rgba(255,255,255,.85);padding:4px 14px;border-radius:18px;box-shadow:0 3px 0 rgba(0,0,0,.12);color:#3a3366}
+.pill{border:0;border-radius:20px;min-width:64px;min-height:64px;font-size:30px;background:#fff;box-shadow:0 5px 0 rgba(0,0,0,.18);cursor:pointer;font-family:inherit;color:#3a3366}
+.pill:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.stars3{font-size:64px;letter-spacing:6px}
+.stars3 span{display:inline-block;animation:pp .6s backwards}
+.stars3 span:nth-child(2){animation-delay:.15s}.stars3 span:nth-child(3){animation-delay:.3s}
+@keyframes pp{from{transform:scale(0) rotate(-90deg)}}
+canvas{display:block}
+@media (prefers-reduced-motion:reduce){.big,.hero{animation:none}}
+
+#stage{background:linear-gradient(#fff4cf,#ffe3f0)}
+#stage:before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.7) 0 6px,transparent 7px) 0 0/46px 46px;opacity:.5;animation:bgm 12s linear infinite}
+@keyframes bgm{to{background-position:46px 46px}}
+#pick,#tr{position:absolute;inset:0;display:flex;flex-direction:column;padding:8px 10px 10px}
+.hide{display:none!important}
+#tabs{display:flex;gap:10px;align-items:center;padding:2px 2px 8px}
+.tab{font-size:28px;font-weight:900;min-width:92px;color:#7b5cff}
+.tab.on{background:#7b5cff;color:#fff;box-shadow:0 5px 0 #4a30c4}
+#grid{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:9px;align-content:center;max-width:min(620px,calc((100dvh - 150px)*5/6));min-width:min(100%,330px);width:100%;margin:0 auto;position:relative}
+.lt{position:relative;border:0;border-radius:20px;aspect-ratio:1;min-height:64px;background:#fff;font:900 clamp(32px,9vw,54px)/1 "Arial Rounded MT Bold","Trebuchet MS",sans-serif;color:var(--c);box-shadow:0 6px 0 rgba(0,0,0,.14);cursor:pointer;padding:0}
+.lt:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.14)}
+.lt i{position:absolute;right:5px;top:3px;font-size:16px;font-style:normal}
+.lt.dn{background:#fffbe0}
+#bar{display:flex;align-items:center;gap:8px;justify-content:space-between;position:relative}
+#bar .pill{min-width:64px;width:64px;padding:0;flex:none}
+#pic{min-width:0;display:flex;align-items:center;gap:10px;background:#fff;border-radius:22px;padding:4px 10px;box-shadow:0 5px 0 rgba(0,0,0,.12);min-height:64px;flex:1;justify-content:center;max-width:300px}
+#pe{font-size:44px;line-height:1;display:inline-block}#pe svg{width:48px;height:48px;display:block}
+#pw{font-size:18px;line-height:1.1;color:#5a4bd1;text-align:left}
+#pic.pop #pe{animation:pp2 .8s}
+@keyframes pp2{30%{transform:scale(1.7) rotate(-12deg)}60%{transform:scale(1.4) rotate(10deg)}}
+#cv{flex:1;position:relative;margin-top:8px;border-radius:26px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 4px #fff,0 6px 0 rgba(0,0,0,.08);overflow:hidden}
+#cv canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#nx.glow{animation:throb .8s ease-in-out infinite;background:#ffd23f}
+</style></head><body>
+<header class="top"><a href="../">← Pocketfair</a><b>Letter Trails</b><button id="mute" aria-label="Sound on or off">🔊</button></header>
+<main id="stage">
+<div id="pick"><div id="tabs"><button class="pill tab on" data-m="U" aria-label="Capital letters">ABC</button><button class="pill tab" data-m="L" aria-label="Small letters">abc</button><div class="hud" style="position:static;margin-left:auto">⭐ <span id="sc">0</span></div></div><div id="grid"></div></div>
+<div id="tr" class="hide"><div id="bar"><button class="pill" id="bk" aria-label="Back to letters">☰</button><button class="pill" id="pv" aria-label="Previous letter">◀</button><div id="pic"><span id="pe"></span><b id="pw"></b></div><button class="pill" id="nx" aria-label="Next letter">▶</button></div><div id="cv"><canvas id="c"></canvas></div></div>
+<div class="ov" id="ovStart"><div class="hero">✏️🅰️⭐</div><button class="big" id="play" aria-label="Play">▶</button><p>Trace the letters with your finger!</p></div>
+
+</main>
+<section class="how"><h2>How to play</h2><p>Pick a letter, then follow the bouncing dot with your finger or mouse along the fat rainbow track. Strokes are numbered in the order a teacher would write them. Stay roughly on the track and the colour fills in; finish all the strokes to earn a star and see a picture of a word that starts with the letter. Switch between capital ABC and small abc letters at the top.</p>
+<p><b>For parents:</b> This free alphabet tracing game for kids builds letter recognition, correct stroke order and pencil control before handwriting. The track is wide and forgiving, there is no timer and no failing, and nothing is collected. Stars are saved on your device only.</p></section>
+<!--PF-MORE--><style>.pfm{max-width:940px;margin:28px auto;padding:16px 0 12px;border-radius:24px;background:linear-gradient(160deg,#4a1fa8,#2a1272);border:3px solid #ffffff44;box-shadow:0 6px 0 #0004,0 12px 24px #0004;color:#fff;font:15px/1.4 system-ui,sans-serif;overflow:hidden}.pfm h3{margin:0 16px 4px;font:900 1.2rem/1.2 ui-rounded,'SF Pro Rounded','Arial Rounded MT Bold','Trebuchet MS',system-ui,sans-serif;text-shadow:0 2px 0 #1a0b4d}.pfm .r{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:12px 16px 14px;scroll-snap-type:x proximity}.pfm .r::-webkit-scrollbar{display:none}.pfm a.c{flex:0 0 132px;scroll-snap-align:start;text-decoration:none;color:#fff;transition:transform .18s}.pfm a.c:hover{transform:translateY(-4px)}.pfm a.c:active{transform:scale(.95)}.pfm .i{display:block;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:2.5px solid #ffffff55;box-shadow:0 4px 0 #0004}.pfm .i img{display:block;width:100%;height:100%;object-fit:cover}.pfm .i span{display:flex;align-items:center;justify-content:center;height:100%;font-size:2.4rem}.pfm .n{display:block;margin-top:5px;font:800 .8rem/1.15 ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pfm .g{display:inline-block;margin:0 16px;padding:11px 22px;border-radius:15px;text-decoration:none;font:900 .95rem ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif;color:#4a2300;background:linear-gradient(#fff08a,#ffc21a 55%,#ff9d00);box-shadow:inset 0 2px 0 #fffc,0 4px 0 #b45f00}.pfm .g:active{transform:translateY(3px);box-shadow:0 1px 0 #b45f00}</style><section class="pfm"><h3>🎮 More free games</h3><div class="r"><a class="c" href="../memory-game-for-kids/"><span class="i"><img src="../memory-game-for-kids/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Critter Pairs</span></a><a class="c" href="../dot-to-dot-for-kids/"><span class="i"><img src="../dot-to-dot-for-kids/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Dotty Pals</span></a><a class="c" href="../whack-a-mole-for-kids/"><span class="i"><img src="../whack-a-mole-for-kids/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Hello Burrow</span></a><a class="c" href="../maze-game-for-kids/"><span class="i"><img src="../maze-game-for-kids/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Munch Maze</span></a><a class="c" href="../counting-game-for-kids/"><span class="i"><img src="../counting-game-for-kids/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Pop and Count</span></a><a class="c" href="../mahjong-solitaire-moontiles/"><span class="i"><img src="../mahjong-solitaire-moontiles/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Moontiles</span></a><a class="c" href="../shape-sorter-for-kids/"><span class="i"><img src="../shape-sorter-for-kids/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Peg Pals</span></a><a class="c" href="../daily-word-ladder/"><span class="i"><img src="../daily-word-ladder/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Rungle</span></a><a class="c" href="../solitaire-classic-foxdeck/"><span class="i"><img src="../solitaire-classic-foxdeck/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Foxdeck Solitaire</span></a><a class="c" href="../checkers-game-hopsquare/"><span class="i"><img src="../checkers-game-hopsquare/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Hopsquare Checkers</span></a></div><a class="g" href="../">▶ All 50 games</a></section><!--/PF-MORE-->
+<script>const SLUG='alphabet-tracing-for-kids';
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function ld(k,d){try{const v=localStorage.getItem('pf-'+SLUG+'-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem('pf-'+SLUG+'-'+k,JSON.stringify(v))}catch(e){}}
+let AC=null,muted=ld('mute',false);
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(f,d=.25,type='sine',vol=.15,delay=0){if(muted)return;const a=ac();if(!a)return;const t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
+function chime(){[523,659,784,1047].forEach((f,i)=>tone(f,.4,'sine',.11,i*.09))}
+function pop(){tone(660,.12,'sine',.11);tone(990,.16,'sine',.09,.06)}
+function boop(){tone(250,.2,'triangle',.09)}
+const muteBtn=$('#mute');function paintMute(){muteBtn.textContent=muted?'🔇':'🔊'}paintMute();
+muteBtn.onclick=()=>{muted=!muted;sv('mute',muted);paintMute();ac()};
+function spark(x,y,txt='⭐'){const e=document.createElement('div');e.className='spark';e.textContent=txt;e.style.left=x+'px';e.style.top=y+'px';$('#stage').appendChild(e);setTimeout(()=>e.remove(),1000)}
+function burst(x,y,n=8,set=['⭐','✨','💛','🎈']){for(let i=0;i<n;i++)setTimeout(()=>spark(x+(Math.random()-.5)*160,y+(Math.random()-.5)*100,set[i%set.length]),i*50)}
+document.addEventListener('contextmenu',e=>e.preventDefault());
+// frame-time meter (auto-play QA hook)
+const FT={n:0,sum:0,last:0,on:false};
+function ftick(t){if(FT.on&&FT.last){FT.sum+=t-FT.last;FT.n++}FT.last=t}
+
+const A=(cx,cy,rx,ry,a0,a1)=>{const n=Math.max(6,Math.ceil(Math.abs(a1-a0)/10)),p=[];for(let i=0;i<=n;i++){const a=(a0+(a1-a0)*i/n)*Math.PI/180;p.push([cx+rx*Math.cos(a),cy+ry*Math.sin(a)])}return p};
+const J=(...a)=>[].concat(...a);
+const GL={
+A:[[[15,100],[50,15],[85,100]],[[28,70],[72,70]]],
+B:[[[25,15],[25,100]],J([[25,15]],A(50,34,25,19,-90,90),[[25,53]]),J([[25,53]],A(54,76.5,28,23.5,-90,90),[[25,100]])],
+C:[A(55,57,35,42,-40,-320)],
+D:[[[25,15],[25,100]],J([[25,15]],A(45,57.5,40,42.5,-90,90),[[25,100]])],
+E:[[[75,15],[25,15],[25,100],[75,100]],[[25,57],[65,57]]],
+F:[[[75,15],[25,15],[25,100]],[[25,57],[65,57]]],
+G:[J(A(52,57,35,42,-40,-350),[[56,64]])],
+H:[[[25,15],[25,100]],[[75,15],[75,100]],[[25,57],[75,57]]],
+I:[[[50,15],[50,100]],[[34,15],[66,15]],[[34,100],[66,100]]],
+J:[J([[65,15],[65,75]],A(45,75,20,25,0,160))],
+K:[[[25,15],[25,100]],[[75,15],[25,62]],[[38,50],[78,100]]],
+L:[[[25,15],[25,100],[75,100]]],
+M:[[[15,100],[15,15],[50,70],[85,15],[85,100]]],
+N:[[[20,100],[20,15],[80,100],[80,15]]],
+O:[A(50,57,36,43,-90,270)],
+P:[[[25,15],[25,100]],J([[25,15]],A(50,38,25,23,-90,90),[[25,61]])],
+Q:[A(50,57,36,43,-90,270),[[58,75],[86,106]]],
+R:[[[25,15],[25,100]],J([[25,15]],A(50,38,25,23,-90,90),[[25,61]]),[[46,61],[78,100]]],
+S:[J(A(50,34,30,19,-30,-270),A(50,76,32,24,-90,150))],
+T:[[[15,15],[85,15]],[[50,15],[50,100]]],
+U:[J([[22,15],[22,65]],A(50,65,28,35,180,0),[[78,15]])],
+V:[[[15,15],[50,100],[85,15]]],
+W:[[[8,15],[28,100],[50,40],[72,100],[92,15]]],
+X:[[[18,15],[82,100]],[[82,15],[18,100]]],
+Y:[[[15,15],[50,58]],[[85,15],[50,58],[50,100]]],
+Z:[[[18,15],[82,15],[18,100],[82,100]]],
+a:[A(45,75,25,25,-40,-400),[[70,52],[70,100]]],
+b:[[[25,15],[25,100]],A(50,75,25,25,180,540)],
+c:[A(55,75,27,25,-40,-320)],
+d:[A(45,75,25,25,-40,-400),[[70,15],[70,100]]],
+e:[J([[25,75],[75,75]],A(50,75,25,25,0,-320))],
+f:[J(A(62,35,20,20,-30,-180),[[42,100]]),[[24,52],[66,52]]],
+g:[A(45,75,25,25,-40,-400),J([[70,52],[70,115]],A(45,115,25,20,0,150))],
+h:[[[25,15],[25,100]],J([[25,72]],A(50,72,25,22,180,360),[[75,100]])],
+i:[[[50,50],[50,100]],[[50,26],[50,31]]],
+j:[J([[56,50],[56,118]],A(36,118,20,16,0,150)),[[56,26],[56,31]]],
+k:[[[25,15],[25,100]],[[70,50],[25,80]],[[40,68],[72,100]]],
+l:[[[50,15],[50,100]]],
+m:[[[15,50],[15,100]],J([[15,70]],A(32,70,17,18,180,360),[[49,100]]),J([[49,70]],A(66,70,17,18,180,360),[[83,100]])],
+n:[[[25,50],[25,100]],J([[25,72]],A(50,72,25,22,180,360),[[75,100]])],
+o:[A(50,75,25,25,-90,270)],
+p:[[[25,50],[25,135]],A(50,75,25,25,180,540)],
+q:[A(45,75,25,25,-40,-400),[[70,50],[70,135]]],
+r:[[[30,50],[30,100]],A(52,72,22,22,180,300)],
+s:[J(A(50,62,22,13,-30,-270),A(50,87,24,14,-90,150))],
+t:[J([[45,22],[45,88]],A(60,88,15,12,180,60)),[[28,50],[68,50]]],
+u:[J([[25,50],[25,75]],A(50,75,25,25,180,0)),[[75,50],[75,100]]],
+v:[[[20,50],[50,100],[80,50]]],
+w:[[[10,50],[28,100],[50,60],[72,100],[90,50]]],
+x:[[[22,50],[78,100]],[[78,50],[22,100]]],
+y:[[[20,50],[50,100]],[[80,50],[50,110],[30,135]]],
+z:[[[22,50],[78,50],[22,100],[78,100]]]};
+const WORDS={A:['Apple','🍎'],B:['Bear','🐻'],C:['Cat','🐱'],D:['Dog','🐶'],E:['Elephant','🐘'],F:['Fish','🐟'],G:['Grapes','🍇'],H:['House','🏠'],I:['Ice cream','🍦'],J:['Juice','🧃'],K:['Kite','🪁'],L:['Lion','🦁'],M:['Monkey','🐵'],N:['Nuts','🥜'],O:['Octopus','🐙'],P:['Penguin','🐧'],Q:['Queen','👸'],R:['Rainbow','🌈'],S:['Sun','☀️'],T:['Turtle','🐢'],U:['Umbrella','☂️'],V:['Violin','🎻'],W:['Whale','🐳'],X:['Xylophone','xy'],Y:['Yo-yo','🪀'],Z:['Zebra','🦓']};
+const XY='<svg viewBox="0 0 48 48"><rect x="3" y="6" width="5" height="36" rx="2.5" fill="#fff" stroke="#8b6b3c" stroke-width="0"/><g stroke="#3a3366" stroke-width="1.5"><rect x="5" y="4" width="8" height="40" rx="3" fill="#ff4d6d"/><rect x="15" y="9" width="8" height="35" rx="3" fill="#ff9f1c"/><rect x="25" y="14" width="8" height="30" rx="3" fill="#2ec4b6"/><rect x="35" y="19" width="8" height="25" rx="3" fill="#7b5cff"/></g></svg>';
+const COLS=['#ff4d6d','#ff9f1c','#17b890','#7b5cff'];
+const LET={U:'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),L:'abcdefghijklmnopqrstuvwxyz'.split('')};
+const dense=s=>{const o=[];for(let i=0;i<s.length-1;i++){const[a,b]=[s[i],s[i+1]],L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(L/1.5));for(let k=0;k<n;k++)o.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])}o.push(s[s.length-1]);return o};
+// ---- tracing engine ----
+const TOL=13;
+const E={ch:'A',dn:[],si:0,p:0,done:false,last:null};
+function load(ch){E.ch=ch;E.dn=GL[ch].map(dense);E.si=0;E.p=0;E.done=false;E.last=null;E.notep=0}
+function feed(x,y){if(E.done)return false;const s=E.dn[E.si],n=s.length,tiny=n<8,lim=E.p===0?10:24;let best=-1,bd=TOL*TOL;
+ for(let j=Math.max(0,E.p-3);j<Math.min(n,E.p+lim);j++){const d=(s[j][0]-x)**2+(s[j][1]-y)**2;if(d<bd){bd=d;best=j}}
+ if(best<0)return false;
+ if(best>E.p){E.p=best;if(E.p-E.notep>=10){E.notep=E.p;tone(392*Math.pow(2,((E.si*3+(E.p/10|0))%5)*[0,2,4,7,9][1]/12),.18,'sine',.09)}}
+ if(E.p>=n-(n<30?5:8)||tiny){E.p=n-1;E.si++;E.p=0;E.notep=0;tone(659,.25,'triangle',.12);if(E.si>=E.dn.length){E.done=true;complete()}else pop()}
+ return true}
+function feedSeg(x0,y0,x1,y1){const d=Math.hypot(x1-x0,y1-y0),n=Math.max(1,Math.ceil(d/4));for(let i=1;i<=n;i++)feed(x0+(x1-x0)*i/n,y0+(y1-y0)*i/n)}
+let mode=ld('mode','U'),done=ld('done',{}),W=0,H=0,sc=1,ox=0,oy=0,dpr=1,trail=[],cel=0,tIdx=0;
+const cv=$('#c'),ctx=cv.getContext('2d');
+function stars(){return Object.keys(done).length}
+function complete(){cel=0;done[E.ch]=1;sv('done',done);$('#sc').textContent=stars();chime();$('#nx').classList.add('glow');$('#pic').classList.add('pop');
+ const r=cv.getBoundingClientRect(),s=$('#stage').getBoundingClientRect();burst(r.left-s.left+r.width/2,r.top-s.top+r.height/2,12)}
+function setPic(ch){const w=WORDS[ch.toUpperCase()];$('#pe').innerHTML=w[1]==='xy'?XY:w[1];$('#pw').textContent=ch.toUpperCase()+' is for '+w[0]}
+function openLetter(ch){ac();tIdx=LET[mode].indexOf(ch);load(ch);setPic(ch);$('#pick').classList.add('hide');$('#tr').classList.remove('hide');$('#nx').classList.remove('glow');$('#pic').classList.remove('pop');trail=[];size();pop()}
+function buildGrid(){const g=$('#grid');g.innerHTML='';LET[mode].forEach((ch,i)=>{const b=document.createElement('button');b.className='lt'+(done[ch]?' dn':'');b.style.setProperty('--c',COLS[i%4]);b.textContent=ch;b.setAttribute('aria-label','Letter '+ch);if(done[ch])b.insertAdjacentHTML('beforeend','<i>⭐</i>');b.onclick=()=>openLetter(ch);g.appendChild(b)});
+ $$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.m===mode))}
+$$('.tab').forEach(t=>t.onclick=()=>{mode=t.dataset.m;sv('mode',mode);buildGrid();pop()});
+$('#bk').onclick=()=>{$('#tr').classList.add('hide');$('#pick').classList.remove('hide');buildGrid()};
+const step=d=>{const L=LET[mode];openLetter(L[(tIdx+d+L.length)%L.length])};
+$('#pv').onclick=()=>step(-1);$('#nx').onclick=()=>step(1);
+function size(){if($('#tr').classList.contains('hide'))return;const r=$('#cv').getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;
+ sc=Math.min(W*.86/100,H*.9/140);ox=(W-100*sc)/2;oy=(H-140*sc)/2}
+addEventListener('resize',size);
+let pid=null;
+cv.addEventListener('pointerdown',e=>{if(pid!==null)return;ac();pid=e.pointerId;cv.setPointerCapture(pid);const p=pt(e);E.last=p;feed(p[0],p[1]);trail=[p]});
+cv.addEventListener('pointermove',e=>{if(e.pointerId!==pid)return;const p=pt(e);feedSeg(E.last[0],E.last[1],p[0],p[1]);E.last=p;trail.push(p);if(trail.length>24)trail.shift()});
+const up=e=>{if(e.pointerId===pid){pid=null;E.last=null}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+function pt(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left-ox)/sc,(e.clientY-r.top-oy)/sc]}
+function path(s,upto){ctx.beginPath();ctx.moveTo(s[0][0],s[0][1]);const n=upto===undefined?s.length:Math.min(s.length,upto+1);for(let i=1;i<n;i++)ctx.lineTo(s[i][0],s[i][1])}
+function draw(t){requestAnimationFrame(draw);ftick(t);if($('#tr').classList.contains('hide')||!W)return;
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);ctx.translate(ox,oy);ctx.scale(sc,sc);ctx.lineCap='round';ctx.lineJoin='round';
+ // guide
+ E.dn.forEach(s=>{path(s);ctx.strokeStyle='#e4defa';ctx.lineWidth=19;ctx.stroke();ctx.setLineDash([2,7]);ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();ctx.setLineDash([])});
+ // completed + progress
+ E.dn.forEach((s,i)=>{const c=COLS[i%4];if(i<E.si||E.done){path(s);ctx.strokeStyle=c;ctx.lineWidth=17;ctx.stroke();path(s);ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=5;ctx.stroke()}
+  else if(i===E.si&&E.p>0){path(s,E.p);ctx.strokeStyle=c;ctx.lineWidth=17;ctx.stroke()}});
+ // start markers
+ if(!E.done){E.dn.forEach((s,i)=>{if(i<E.si)return;const cur=i===E.si,a=cur?s[E.p]:s[0],b=cur?(1+Math.sin(t/180)*.12):1,r=(cur?11:8)*b;
+  ctx.beginPath();ctx.arc(a[0],a[1]-(cur?Math.abs(Math.sin(t/260))*6:0),r,0,7);ctx.fillStyle=cur?'#fff':'rgba(255,255,255,.8)';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=COLS[i%4];ctx.stroke();
+  if(E.dn.length>1){ctx.fillStyle=COLS[i%4];ctx.font='bold 13px Trebuchet MS';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(i+1,a[0],a[1]-(cur?Math.abs(Math.sin(t/260))*6:0)+1)}})}
+ // trail
+ trail.forEach((p,i)=>{ctx.globalAlpha=i/trail.length*.5;ctx.beginPath();ctx.arc(p[0],p[1],6*(i/trail.length)+1,0,7);ctx.fillStyle='#ffd23f';ctx.fill()});ctx.globalAlpha=1;
+ if(E.done){if(!cel)cel=t;const k=Math.min(1,(t-cel)/600);ctx.setTransform(dpr,0,0,dpr,0,0);for(let i=0;i<14;i++){const a=i*.45+t/900,rr=(40+i*7)*k,x=W/2+Math.cos(a)*rr*1.4,y=H/2+Math.sin(a)*rr;ctx.globalAlpha=1-k*.5;ctx.font='22px serif';ctx.fillText(i%2?'⭐':'✨',x,y)}ctx.globalAlpha=1}}
+$('#play').onclick=()=>{ac();$('#ovStart').classList.add('hide');pop()};
+addEventListener('keydown',e=>{if(!$('#ovStart').classList.contains('hide')||$('#tr').classList.contains('hide'))return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+$('#sc').textContent=stars();buildGrid();requestAnimationFrame(draw);
+
+</script></body></html>

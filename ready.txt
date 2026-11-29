@@ -36,3 +36,15 @@ sliding-puzzle-tilepic
 pipe-puzzle-flowfix
 water-sort-puzzle-splashtubes
 box-pusher-puzzle-crateyard
+jet-shooter-game-skyfox
+meteor-defense-game-domeguard
+shooting-gallery-game-boothblast
+asteroid-shooter-game-rockdrift
+alien-shooter-game-jellyfleet
+tower-defense-game-slimeguard
+shape-sorter-for-kids
+alphabet-tracing-for-kids
+piano-for-kids
+maze-game-for-kids
+dot-to-dot-for-kids
+whack-a-mole-for-kids

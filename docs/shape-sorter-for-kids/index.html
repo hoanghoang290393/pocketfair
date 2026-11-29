@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Peg Pals – Free Online Shape Sorter Game, No Download</title>
+<meta name="description" content="Free shape sorter game for toddlers. Drag cute shapes into the matching holes. No reading, no ads, no sign-up. Play on phone or tablet.">
+<link rel="canonical" href="https://hoanghoang290393.github.io/pocketfair/shape-sorter-for-kids/">
+<meta property="og:title" content="Peg Pals – Free Online Shape Sorter Game">
+<meta property="og:description" content="Free shape sorter game for toddlers. Drag cute shapes into the matching holes. No reading, no ads, no sign-up. Play on phone or tablet.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hoanghoang290393.github.io/pocketfair/shape-sorter-for-kids/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Peg Pals", "genre": "Shape Sorter", "gamePlatform": "Web browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/json" id="pf-meta">{"name": "Peg Pals", "slug": "shape-sorter-for-kids", "genre": "Kids", "ages": "3+", "blurb": "Drag the smiling shapes into their matching holes.", "emoji": "🔷", "color": "#ff8a3d"}</script>
+<style>:root{--bg:#bfe8ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:"Trebuchet MS","Avenir Next",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fff;color:#3a3366;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.top{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 10px;padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right));background:#fff}
+.top a{font-size:13px;color:inherit;opacity:.7;text-decoration:none;padding:14px 8px}
+.top b{font-size:18px;letter-spacing:.3px}
+#mute{width:56px;height:44px;border:0;background:#eef0ff;border-radius:14px;font-size:20px;cursor:pointer}
+#stage{position:relative;height:calc(100vh - 44px);height:calc(100dvh - 44px);min-height:430px;overflow:hidden;touch-action:none;background:var(--bg)}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(255,255,255,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:50;text-align:center;padding:20px;animation:fadein .3s}
+.ov.hide{display:none}
+@keyframes fadein{from{opacity:0}}
+.big{width:116px;height:116px;border-radius:50%;border:0;background:linear-gradient(#ff9a6b,#ff6a3d);color:#fff;font-size:54px;box-shadow:0 8px 0 #c94a22,0 14px 24px rgba(0,0,0,.2);cursor:pointer;padding:0 0 0 9px;animation:throb 1.4s ease-in-out infinite}
+.big:active{transform:translateY(6px);box-shadow:0 2px 0 #c94a22}
+@keyframes throb{50%{transform:scale(1.07)}}
+.ov p{margin:0;font-size:22px;font-weight:700;max-width:320px;text-shadow:0 2px 0 #fff}
+.hero{font-size:68px;letter-spacing:6px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.how{max-width:640px;margin:0 auto;padding:24px 18px 40px;line-height:1.55;font-size:16px;-webkit-user-select:text;user-select:text}
+.how h2{margin-top:0}
+.spark{position:absolute;font-size:30px;pointer-events:none;z-index:60;animation:fl 1s forwards;transform:translate(-50%,-50%)}
+@keyframes fl{to{transform:translate(-50%,-150%) scale(1.6) rotate(20deg);opacity:0}}
+.hud{position:absolute;top:8px;left:max(10px,env(safe-area-inset-left));z-index:5;font-size:24px;font-weight:800;background:rgba(255,255,255,.85);padding:4px 14px;border-radius:18px;box-shadow:0 3px 0 rgba(0,0,0,.12);color:#3a3366}
+.pill{border:0;border-radius:20px;min-width:64px;min-height:64px;font-size:30px;background:#fff;box-shadow:0 5px 0 rgba(0,0,0,.18);cursor:pointer;font-family:inherit;color:#3a3366}
+.pill:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.stars3{font-size:64px;letter-spacing:6px}
+.stars3 span{display:inline-block;animation:pp .6s backwards}
+.stars3 span:nth-child(2){animation-delay:.15s}.stars3 span:nth-child(3){animation-delay:.3s}
+@keyframes pp{from{transform:scale(0) rotate(-90deg)}}
+canvas{display:block}
+@media (prefers-reduced-motion:reduce){.big,.hero{animation:none}}
+
+#stage{background:linear-gradient(#8fd8ff,#d6f3ff 58%)}
+#grass{position:absolute;left:-5%;right:-5%;bottom:0;height:46%;background:linear-gradient(#8de06a,#5cc24b);border-radius:50% 50% 0 0/22px 22px 0 0;box-shadow:inset 0 8px 0 #a6ec82}
+#clouds{position:absolute;inset:0;pointer-events:none;background:
+ radial-gradient(ellipse 60px 22px at 20% 12%,#fff 60%,transparent 62%),radial-gradient(ellipse 80px 26px at 75% 22%,#fff 60%,transparent 62%);animation:drift 30s linear infinite alternate;opacity:.9}
+@keyframes drift{to{transform:translateX(40px)}}
+.hole,.piece,.bub{position:absolute;left:0;top:0}
+.hole svg,.piece svg{width:100%;height:100%;display:block;overflow:visible}
+.hole{pointer-events:none}
+.hole path{fill:rgba(40,60,90,.28);stroke:rgba(255,255,255,.8);stroke-width:3;stroke-dasharray:7 6;stroke-linejoin:round}
+.hole.tint path{fill:var(--c);fill-opacity:.28;stroke:var(--c)}
+.hole.full path{fill:var(--c);fill-opacity:1;stroke:#fff;stroke-dasharray:none;stroke-width:4}
+.hole.full .face{display:block}
+.hole .face{display:none}
+.hole.pulse{animation:wig .7s}
+@keyframes wig{20%{transform:var(--t) scale(1.18) rotate(-6deg)}50%{transform:var(--t) scale(1.18) rotate(6deg)}80%{transform:var(--t) scale(1.1)}}
+.piece{cursor:grab;touch-action:none;z-index:10;transition:transform .35s cubic-bezier(.3,1.5,.5,1);filter:drop-shadow(0 6px 0 rgba(0,0,0,.2))}
+.piece.drag{transition:none;z-index:30;filter:drop-shadow(0 14px 8px rgba(0,0,0,.28))}
+.piece.drag svg{transform:scale(1.12)}
+.piece.idle svg{animation:idle 2.4s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes idle{50%{transform:translateY(-5px) rotate(3deg)}}
+.piece.shake svg{animation:sh .45s}
+@keyframes sh{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+.piece.gone{opacity:0;pointer-events:none}
+.piece path{stroke:#fff;stroke-width:4;stroke-linejoin:round}
+.bub{z-index:40;background:#fff;border-radius:22px;padding:6px 14px;font-weight:800;font-size:18px;box-shadow:0 5px 0 rgba(0,0,0,.18);pointer-events:none;white-space:nowrap;animation:bubin 1.8s forwards;display:flex;align-items:center;gap:8px}
+.bub i{font-style:normal;font-size:34px}
+@keyframes bubin{0%{opacity:0;margin-top:20px}12%{opacity:1;margin-top:0}85%{opacity:1}100%{opacity:0;margin-top:-14px}}
+</style></head><body>
+<header class="top"><a href="../">← Pocketfair</a><b>Peg Pals</b><button id="mute" aria-label="Sound on or off">🔊</button></header>
+<main id="stage">
+<div class="hud">⭐ <span id="sc">0</span></div>
+<div id="clouds"></div><div id="grass"></div>
+<div id="holes"></div><div id="tray"></div>
+<div class="ov" id="ovStart"><div class="hero">🔷🔴⭐</div><button class="big" id="play" aria-label="Play">▶</button><p>Drag each shape into its hole!</p></div>
+<div class="ov hide" id="ovWin"><div class="stars3"><span>⭐</span><span>⭐</span><span>⭐</span></div><button class="big" id="next" aria-label="Next round">▶</button></div>
+
+</main>
+<section class="how"><h2>How to play</h2><p>Drag each smiling shape up to the hole with the same outline. When it fits, it snaps in with a happy sound and a little picture shows what the shape looks like in real life. Tap a shape without dragging and the right hole wiggles to help. Each round adds a few more shapes, and later rounds use shapes in different colours.</p>
+<p><b>For parents:</b> This free shape sorter game for toddlers and preschoolers practises shape recognition, colour names, hand-eye coordination and fine motor skills. There is no reading, no timer, no losing and no ads, and nothing is collected. Progress stays on your own device.</p></section>
+<!--PF-MORE--><style>.pfm{max-width:940px;margin:28px auto;padding:16px 0 12px;border-radius:24px;background:linear-gradient(160deg,#4a1fa8,#2a1272);border:3px solid #ffffff44;box-shadow:0 6px 0 #0004,0 12px 24px #0004;color:#fff;font:15px/1.4 system-ui,sans-serif;overflow:hidden}.pfm h3{margin:0 16px 4px;font:900 1.2rem/1.2 ui-rounded,'SF Pro Rounded','Arial Rounded MT Bold','Trebuchet MS',system-ui,sans-serif;text-shadow:0 2px 0 #1a0b4d}.pfm .r{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:12px 16px 14px;scroll-snap-type:x proximity}.pfm .r::-webkit-scrollbar{display:none}.pfm a.c{flex:0 0 132px;scroll-snap-align:start;text-decoration:none;color:#fff;transition:transform .18s}.pfm a.c:hover{transform:translateY(-4px)}.pfm a.c:active{transform:scale(.95)}.pfm .i{display:block;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:2.5px solid #ffffff55;box-shadow:0 4px 0 #0004}.pfm .i img{display:block;width:100%;height:100%;object-fit:cover}.pfm .i span{display:flex;align-items:center;justify-content:center;height:100%;font-size:2.4rem}.pfm .n{display:block;margin-top:5px;font:800 .8rem/1.15 ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pfm .g{display:inline-block;margin:0 16px;padding:11px 22px;border-radius:15px;text-decoration:none;font:900 .95rem ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif;color:#4a2300;background:linear-gradient(#fff08a,#ffc21a 55%,#ff9d00);box-shadow:inset 0 2px 0 #fffc,0 4px 0 #b45f00}.pfm .g:active{transform:translateY(3px);box-shadow:0 1px 0 #b45f00}</style><section class="pfm"><h3>🎮 More free games</h3><div class="r"><a class="c" href="../memory-game-for-kids/"><span class="i"><img src="../memory-game-for-kids/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Critter Pairs</span></a><a class="c" href="../dot-to-dot-for-kids/"><span class="i"><img src="../dot-to-dot-for-kids/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Dotty Pals</span></a><a class="c" href="../whack-a-mole-for-kids/"><span class="i"><img src="../whack-a-mole-for-kids/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Hello Burrow</span></a><a class="c" href="../alphabet-tracing-for-kids/"><span class="i"><img src="../alphabet-tracing-for-kids/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Letter Trails</span></a><a class="c" href="../asteroid-shooter-game-rockdrift/"><span class="i"><img src="../asteroid-shooter-game-rockdrift/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Rockdrift</span></a><a class="c" href="../basketball-game-swishline/"><span class="i"><img src="../basketball-game-swishline/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Swishline</span></a><a class="c" href="../space-shooter-comet-corps/"><span class="i"><img src="../space-shooter-comet-corps/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Comet Corps</span></a><a class="c" href="../water-sort-puzzle-splashtubes/"><span class="i"><img src="../water-sort-puzzle-splashtubes/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Splashtubes</span></a><a class="c" href="../tank-battle-tankaroo/"><span class="i"><img src="../tank-battle-tankaroo/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Tankaroo</span></a><a class="c" href="../stacking-game-sleighload/"><span class="i"><img src="../stacking-game-sleighload/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Sleighload</span></a></div><a class="g" href="../">▶ All 50 games</a></section><!--/PF-MORE-->
+<script>const SLUG='shape-sorter-for-kids';
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function ld(k,d){try{const v=localStorage.getItem('pf-'+SLUG+'-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem('pf-'+SLUG+'-'+k,JSON.stringify(v))}catch(e){}}
+let AC=null,muted=ld('mute',false);
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(f,d=.25,type='sine',vol=.15,delay=0){if(muted)return;const a=ac();if(!a)return;const t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
+function chime(){[523,659,784,1047].forEach((f,i)=>tone(f,.4,'sine',.11,i*.09))}
+function pop(){tone(660,.12,'sine',.11);tone(990,.16,'sine',.09,.06)}
+function boop(){tone(250,.2,'triangle',.09)}
+const muteBtn=$('#mute');function paintMute(){muteBtn.textContent=muted?'🔇':'🔊'}paintMute();
+muteBtn.onclick=()=>{muted=!muted;sv('mute',muted);paintMute();ac()};
+function spark(x,y,txt='⭐'){const e=document.createElement('div');e.className='spark';e.textContent=txt;e.style.left=x+'px';e.style.top=y+'px';$('#stage').appendChild(e);setTimeout(()=>e.remove(),1000)}
+function burst(x,y,n=8,set=['⭐','✨','💛','🎈']){for(let i=0;i<n;i++)setTimeout(()=>spark(x+(Math.random()-.5)*160,y+(Math.random()-.5)*100,set[i%set.length]),i*50)}
+document.addEventListener('contextmenu',e=>e.preventDefault());
+// frame-time meter (auto-play QA hook)
+const FT={n:0,sum:0,last:0,on:false};
+function ftick(t){if(FT.on&&FT.last){FT.sum+=t-FT.last;FT.n++}FT.last=t}
+
+function starP(){let p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?20:47;p.push((50+r*Math.cos(a)).toFixed(1)+' '+(54+r*Math.sin(a)).toFixed(1))}return'M'+p.join('L')+'z'}
+const SH={circle:{d:'M50 8a42 42 0 1 0 .01 0z',nm:'Circle',em:'🌞',ey:[38,50]},square:{d:'M14 14H86V86H14z',nm:'Square',em:'🎁',ey:[38,50]},
+triangle:{d:'M50 10L93 86H7z',nm:'Triangle',em:'⛺',ey:[44,62]},star:{d:starP(),nm:'Star',em:'🌟',ey:[40,54]},
+heart:{d:'M50 90C10 62 4 36 22 22C36 12 46 20 50 30C54 20 64 12 78 22C96 36 90 62 50 90z',nm:'Heart',em:'💖',ey:[40,48]},
+diamond:{d:'M50 5L92 50L50 95L8 50z',nm:'Diamond',em:'💎',ey:[38,50]},hexagon:{d:'M27 10H73L96 50L73 90H27L4 50z',nm:'Hexagon',em:'🍯',ey:[38,50]},
+oval:{d:'M50 16C78 16 95 31 95 50C95 69 78 84 50 84C22 84 5 69 5 50C5 31 22 16 50 16z',nm:'Oval',em:'🥚',ey:[38,50]},
+cross:{d:'M36 8H64V36H92V64H64V92H36V64H8V36H36z',nm:'Plus',em:'➕',ey:[38,50]}};
+const SK=Object.keys(SH);
+const COL=[['#ff4d5e','Red'],['#3d8bff','Blue'],['#2fc25b','Green'],['#ffc928','Yellow'],['#ff8a3d','Orange'],['#a55cff','Purple'],['#ff6fb5','Pink'],['#14b8a6','Teal']];
+const CN=['','','','⚪','🟠'];
+const stage=$('#stage'),holesEl=$('#holes'),trayEl=$('#tray');
+let round=ld('round',0),stars=ld('stars',0),items=[],S=80,W=0,H=0,placed=0,drag=null,started=false;
+function rnd(n){return Math.floor(Math.random()*n)}
+function shuf(a){for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function roundSize(r){return[3,3,4,4,5,5,6,6][Math.min(r,7)]}
+function makeRound(r){const n=roundSize(r),cols=shuf(COL.slice()).slice(0,n);let shp;
+ if(r<4)shp=shuf(SK.slice()).slice(0,n);else{shp=[];const pool=shuf(SK.slice());for(let i=0;i<n;i++)shp.push(i<5?pool[i]:pool[rnd(5)])}
+ return shp.map((s,i)=>({shape:s,color:cols[i][0],cname:cols[i][1],placed:false,tint:r>=2}))}
+function faceSvg(sh){const[y1,y2]=SH[sh].ey||[38,50];return`<g class="face"><circle cx="38" cy="${y1+2}" r="5" fill="#2b2350"/><circle cx="62" cy="${y1+2}" r="5" fill="#2b2350"/><circle cx="39.5" cy="${y1}" r="1.7" fill="#fff"/><circle cx="63.5" cy="${y1}" r="1.7" fill="#fff"/><path d="M40 ${y2+8}Q50 ${y2+19} 60 ${y2+8}" fill="none" stroke="#2b2350" stroke-width="3.5" stroke-linecap="round"/><circle cx="30" cy="${y2+6}" r="4" fill="#fff" opacity=".4"/><circle cx="70" cy="${y2+6}" r="4" fill="#fff" opacity=".4"/></g>`}
+function newRound(){items=makeRound(round);placed=0;holesEl.innerHTML='';trayEl.innerHTML='';
+ const order=shuf(items.map((_,i)=>i));
+ items.forEach((it,i)=>{const h=document.createElement('div');h.className='hole'+(it.tint?' tint':'');h.style.setProperty('--c',it.color);
+  h.innerHTML=`<svg viewBox="0 0 100 100"><path d="${SH[it.shape].d}"/>${faceSvg(it.shape)}</svg>`;holesEl.appendChild(h);it.hole=h;
+  const p=document.createElement('div');p.className='piece idle';p.style.setProperty('--d',(-Math.random()*2.4).toFixed(2)+'s');
+  p.innerHTML=`<svg viewBox="0 0 100 100"><path d="${SH[it.shape].d}" fill="${it.color}"/><path d="${SH[it.shape].d}" fill="url(#hl)" stroke="none" opacity=".35"/>${faceSvg(it.shape)}</svg>`;
+  p.firstChild.insertAdjacentHTML('afterbegin','<defs><linearGradient id="hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>');
+  p.querySelector('.face').style.display='block';
+  trayEl.appendChild(p);it.el=p;it.slot=order.indexOf(i);bind(it)});
+ layout()}
+function layout(){W=stage.clientWidth;H=stage.clientHeight;const n=items.length,cols=n<=3?n:(n===4?2:3),rows=Math.ceil(n/cols);
+ const cell=Math.min(W/(cols+.4),(H-24)/(2*rows+.35),200);S=Math.max(64,Math.min(cell*.84,168));const x0=(W-cols*cell)/2,gap=cell*.3,y0=Math.max(4,(H-2*rows*cell-gap)/2);
+ const hp=i=>({x:x0+(i%cols)*cell+(cell-S)/2,y:y0+Math.floor(i/cols)*cell+(cell-S)/2}),tp=i=>({x:x0+(i%cols)*cell+(cell-S)/2,y:y0+rows*cell+gap+Math.floor(i/cols)*cell+(cell-S)/2});
+ $('#grass').style.height=((y0+rows*cell+gap*.6)>H*.5?Math.max(30,(H-(y0+rows*cell+gap*.4))/H*100):50)+'%';
+ items.forEach((it,i)=>{const hpz=hp(i);it.hp=hpz;const h=it.hole;h.style.width=h.style.height=S+'px';const t=`translate(${hpz.x}px,${hpz.y}px)`;h.style.transform=t;h.style.setProperty('--t',t);
+  const tpz=tp(it.slot);it.home=it.placed?hpz:tpz;const e=it.el;e.style.width=e.style.height=S+'px';if(!(drag&&drag.it===it))e.style.transform=`translate(${it.home.x}px,${it.home.y}px)`})}
+function setPos(it,x,y){it.el.style.transform=`translate(${x}px,${y}px)`}
+function bubble(it){const b=document.createElement('div');b.className='bub';b.innerHTML=`<i>${SH[it.shape].em}</i><span style="color:${it.color};-webkit-text-stroke:.5px #0003">${it.cname}</span><span>${SH[it.shape].nm}</span>`;
+ b.style.transform=`translate(${Math.max(4,Math.min(W-170,it.hp.x+S/2-80))}px,${Math.max(4,it.hp.y-44)}px)`;stage.appendChild(b);setTimeout(()=>b.remove(),1800)}
+function tryDrop(it,hi){ // hi = index of hole under the piece (or -1)
+ if(it.placed)return false;
+ if(hi>=0&&items[hi]===it){it.placed=true;placed++;it.el.classList.remove('idle');it.el.classList.add('gone');it.hole.classList.add('full');it.hole.style.setProperty('--c',it.color);
+  setPos(it,it.hp.x,it.hp.y);pop();tone(520+placed*90,.3,'triangle',.1,.05);bubble(it);stars++;sv('stars',stars);$('#sc').textContent=stars;
+  const r=stage.getBoundingClientRect();burst(it.hp.x+S/2,it.hp.y+S/2,4);
+  if(placed===items.length)setTimeout(win,700);return true}
+ return false}
+function win(){chime();round++;sv('round',round);$('#ovWin').classList.remove('hide');burst(W/2,H/2,10)}
+function bind(it){const el=it.el;
+ el.addEventListener('pointerdown',e=>{if(it.placed||drag)return;ac();el.setPointerCapture(e.pointerId);const r=stage.getBoundingClientRect();
+  drag={it,ox:e.clientX-r.left-it.home.x,oy:e.clientY-r.top-it.home.y,x0:e.clientX,y0:e.clientY,moved:false};el.classList.add('drag');tone(400,.08,'sine',.08)});
+ el.addEventListener('pointermove',e=>{if(!drag||drag.it!==it)return;const r=stage.getBoundingClientRect();
+  if(Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)>8)drag.moved=true;
+  const x=Math.max(0,Math.min(W-S,e.clientX-r.left-drag.ox)),y=Math.max(0,Math.min(H-S,e.clientY-r.top-drag.oy));drag.x=x;drag.y=y;setPos(it,x,y)});
+ const end=e=>{if(!drag||drag.it!==it)return;const d=drag;drag=null;el.classList.remove('drag');
+  if(!d.moved){pulse(it);return setPos(it,it.home.x,it.home.y)}
+  const cx=d.x+S/2,cy=d.y+S/2;let best=-1,bd=1e9;items.forEach((o,i)=>{if(o.placed)return;const dd=Math.hypot(cx-(o.hp.x+S/2),cy-(o.hp.y+S/2));if(dd<bd){bd=dd;best=i}});
+  if(bd<S*.62){if(!tryDrop(it,best)){wrong(it)}}else setPos(it,it.home.x,it.home.y)};
+ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
+function wrong(it){boop();it.el.classList.add('shake');setTimeout(()=>it.el.classList.remove('shake'),460);setPos(it,it.home.x,it.home.y);pulse(it)}
+function pulse(it){it.hole.classList.remove('pulse');void it.hole.offsetWidth;it.hole.classList.add('pulse');tone(330+SK.indexOf(it.shape)*40,.15,'sine',.08)}
+$('#play').onclick=()=>{ac();$('#ovStart').classList.add('hide');started=true;pop()};
+$('#next').onclick=()=>{$('#ovWin').classList.add('hide');newRound();pop()};
+addEventListener('resize',()=>layout());
+$('#sc').textContent=stars;newRound();
+
+</script></body></html>
