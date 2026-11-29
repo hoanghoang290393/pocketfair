@@ -56,3 +56,10 @@ dominoes-game-clackyard
 spot-the-difference-for-kids
 jigsaw-puzzle-for-kids
 virtual-pet-for-kids
+platformer-game-wickhop
+wall-jump-game-gripgecko
+gravity-flip-runner-polarun
+grappling-hook-game-hookhollow
+bullet-hell-game-petalstorm
+rhythm-tap-game-pulsepop
+robot-fighting-game-sparkbots

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en" data-slug="wall-jump-game-gripgecko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Gripgecko – Free Online Wall Jump Game, No Download</title>
+<meta name="description" content="Gripgecko is a free wall jump climbing game. Tap to leap from wall to wall up an endless shaft, dodge spikes and saws, and outrun the rising goo.">
+<link rel="canonical" href="https://hoanghoang290393.github.io/pocketfair/wall-jump-game-gripgecko/">
+<meta property="og:title" content="Gripgecko – Free Online Wall Jump Game, No Download"><meta property="og:description" content="Gripgecko is a free wall jump climbing game. Tap to leap from wall to wall up an endless shaft, dodge spikes and saws, and outrun the rising goo."><meta property="og:type" content="website"><meta property="og:url" content="https://hoanghoang290393.github.io/pocketfair/wall-jump-game-gripgecko/"><meta property="og:image" content="https://hoanghoang290393.github.io/pocketfair/wall-jump-game-gripgecko/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1730">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Gripgecko","genre":"Action","gamePlatform":"Web browser","applicationCategory":"Game","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/json" id="pf-meta">{"name":"Gripgecko","slug":"wall-jump-game-gripgecko","genre":"Action","ages":"all ages","blurb":"Leap wall to wall up an endless shaft, dodge spikes and saws, outrun the goo.","emoji":"🦎","color":"#5ee27a"}</script>
+<style>:root{--bg:#0b1730;--ac:#7af09a;--maxw:1000px;--m:ui-monospace,"SF Mono",Menlo,"Courier New",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#0b1730;color:#e8f2ff;font:15px/1.5 var(--m);overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+body{padding-bottom:env(safe-area-inset-bottom)}
+#top{height:48px;display:flex;align-items:center;gap:6px;padding:0 10px;max-width:var(--maxw);margin:0 auto;padding-top:env(safe-area-inset-top)}
+#top a{color:#7af09a;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;min-height:44px;display:flex;align-items:center;text-transform:uppercase;letter-spacing:1px}
+#top h1{flex:1;font:900 16px var(--m);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:3px;text-transform:uppercase;color:#fff}
+#top button{width:44px;height:44px;border-radius:0;border:0;background:#162a52;color:#fff;font-size:15px;cursor:pointer;flex:none;box-shadow:inset -3px -3px 0 #0b1730,inset 3px 3px 0 #2c4a86}
+#top button:active{background:#2c4a86}
+#stage{position:relative;margin:0 auto;width:min(100%,var(--maxw));height:calc(100vh - 56px);height:calc(100dvh - 56px);max-height:800px;min-height:420px;overflow:hidden;background:#000;touch-action:none;user-select:none;-webkit-user-select:none;border:4px solid #162a52;image-rendering:pixelated}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px);box-shadow:inset 0 0 60px rgba(0,0,0,.45)}
+@media(max-width:520px){#stage{border-width:3px}}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;image-rendering:pixelated}
+#tc{position:absolute;left:0;right:0;bottom:0;pointer-events:none;padding:0 14px calc(14px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:flex-end}
+#tc .grp{display:flex;gap:12px;pointer-events:auto}
+.tb{width:76px;height:76px;border-radius:0;background:#162a52;border:0;color:#fff;font:900 24px var(--m);display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none}
+#ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,10,28,.78);text-align:center;padding:20px;z-index:5}
+#ov[hidden]{display:none}
+#ov .card{max-width:340px;width:100%;background:#0b1730;padding:22px 18px 18px;box-shadow:0 0 0 4px #7af09a,0 0 0 8px #0b1730,0 0 0 12px #162a52}
+#ovT{margin-bottom:14px;min-height:30px;display:flex;justify-content:center}
+#ovP{margin-bottom:16px;font-size:13px;white-space:pre-line;color:#cfe2ff;text-transform:uppercase;letter-spacing:1px}
+#ov button.big{display:block;width:100%;font:900 16px var(--m);text-transform:uppercase;letter-spacing:3px;min-height:52px;padding:12px;border-radius:0;border:0;background:#7af09a;color:#06301a;cursor:pointer;margin:8px 0;box-shadow:inset -4px -4px 0 #2a9a4d,inset 4px 4px 0 #c8ffd8}
+#ov button.alt{background:#162a52;color:#fff;font-size:14px;box-shadow:inset -4px -4px 0 #0b1730,inset 4px 4px 0 #2c4a86}
+#ov button:active{transform:translateY(4px)}
+#ovS{margin-top:12px;font-size:12px;color:#ffe9a8;text-transform:uppercase;letter-spacing:2px}
+#how{max-width:640px;margin:22px auto 10px;padding:0 16px}
+#how h2{font:900 18px var(--m);text-transform:uppercase;letter-spacing:2px;color:#7af09a;margin-bottom:8px}#how p{margin-bottom:10px;opacity:.9}
+footer{max-width:640px;margin:0 auto;padding:6px 16px 28px;font-size:12px;opacity:.55}
+</style></head><body>
+<div id="top"><a href="../">← Pocketfair</a><h1>Gripgecko</h1><button id="bp" aria-label="Pause">⏸</button><button id="br" aria-label="Restart">↻</button><button id="bm" aria-label="Mute sound">🔊</button></div>
+<div id="stage"><canvas id="cv"></canvas><div id="tc"></div><div id="ov"><div class="card"><h2 id="ovT"></h2><p id="ovP"></p><div id="ovX"></div><div id="ovB"></div><p id="ovS"></p></div></div></div>
+<section id="how"><h2>How to play Gripgecko</h2><p>Gripgecko is an endless wall-jump climber. You are a little gecko clinging to the wall of a tall temple shaft, and a pool of glowing goo is rising behind you, so the only way is up.</p><p>Tap the screen, click, or press Space to leap to the opposite wall. Every leap carries you higher, and you slowly slide down while you cling, so choose your moment: wait a beat to land in the gap between the spikes. Tap just before you land and the gecko jumps again on the spot for a perfect rhythm.</p><p>Collect gems and chain perfect jumps to raise your combo, and watch out for spinning saws in the middle of the shaft. The shaft changes colour as you climb. Your best height is saved in this browser.</p></section>
+<!--PF-MORE--><style>.pfm{max-width:940px;margin:28px auto;padding:16px 0 12px;border-radius:24px;background:linear-gradient(160deg,#4a1fa8,#2a1272);border:3px solid #ffffff44;box-shadow:0 6px 0 #0004,0 12px 24px #0004;color:#fff;font:15px/1.4 system-ui,sans-serif;overflow:hidden}.pfm h3{margin:0 16px 4px;font:900 1.2rem/1.2 ui-rounded,'SF Pro Rounded','Arial Rounded MT Bold','Trebuchet MS',system-ui,sans-serif;text-shadow:0 2px 0 #1a0b4d}.pfm .r{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:12px 16px 14px;scroll-snap-type:x proximity}.pfm .r::-webkit-scrollbar{display:none}.pfm a.c{flex:0 0 132px;scroll-snap-align:start;text-decoration:none;color:#fff;transition:transform .18s}.pfm a.c:hover{transform:translateY(-4px)}.pfm a.c:active{transform:scale(.95)}.pfm .i{display:block;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:2.5px solid #ffffff55;box-shadow:0 4px 0 #0004}.pfm .i img{display:block;width:100%;height:100%;object-fit:cover}.pfm .i span{display:flex;align-items:center;justify-content:center;height:100%;font-size:2.4rem}.pfm .n{display:block;margin-top:5px;font:800 .8rem/1.15 ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pfm .g{display:inline-block;margin:0 16px;padding:11px 22px;border-radius:15px;text-decoration:none;font:900 .95rem ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif;color:#4a2300;background:linear-gradient(#fff08a,#ffc21a 55%,#ff9d00);box-shadow:inset 0 2px 0 #fffc,0 4px 0 #b45f00}.pfm .g:active{transform:translateY(3px);box-shadow:0 1px 0 #b45f00}</style><section class="pfm"><h3>🎮 More free games</h3><div class="r"><a class="c" href="../endless-runner-game-dashling/"><span class="i"><img src="../endless-runner-game-dashling/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Dashling</span></a><a class="c" href="../grappling-hook-game-hookhollow/"><span class="i"><img src="../grappling-hook-game-hookhollow/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Hookhollow</span></a><a class="c" href="../gravity-flip-runner-polarun/"><span class="i"><img src="../gravity-flip-runner-polarun/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Polarun</span></a><a class="c" href="../robot-fighting-game-sparkbots/"><span class="i"><img src="../robot-fighting-game-sparkbots/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Sparkbots</span></a><a class="c" href="../freecell-solitaire-tidecell/"><span class="i"><img src="../freecell-solitaire-tidecell/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Tidecell FreeCell</span></a><a class="c" href="../charades-generator/"><span class="i"><img src="../charades-generator/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Tiltaroo Charades</span></a><a class="c" href="../tower-defense-game-slimeguard/"><span class="i"><img src="../tower-defense-game-slimeguard/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Slimeguard</span></a><a class="c" href="../checkers-game-hopsquare/"><span class="i"><img src="../checkers-game-hopsquare/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Hopsquare Checkers</span></a><a class="c" href="../coloring-game-for-kids/"><span class="i"><img src="../coloring-game-for-kids/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Tappy Crayons</span></a><a class="c" href="../alphabet-tracing-for-kids/"><span class="i"><img src="../alphabet-tracing-for-kids/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Letter Trails</span></a></div><a class="g" href="../">▶ All 65 games</a></section><!--/PF-MORE-->
+<footer>Pocketfair – free mini games, no sign-up. Progress is saved in this browser only.</footer>
+<script>
+"use strict";
+const PF={paused:false,playing:false,W:0,H:0,dpr:1,keys:{},t:0};
+const SLUG=document.documentElement.dataset.slug;
+PF.get=(k,d)=>{try{const v=localStorage.getItem('pf-'+SLUG+'-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}};
+PF.set=(k,v)=>{try{localStorage.setItem('pf-'+SLUG+'-'+k,JSON.stringify(v))}catch(e){}};
+const $=id=>document.getElementById(id);
+const cv=$('cv'),mctx=cv.getContext('2d',{alpha:false});let ctx=mctx;
+const FONT='"Arial Rounded MT Bold","Trebuchet MS",ui-rounded,system-ui,sans-serif';
+const TAU=Math.PI*2,clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t;
+let _seed=1;PF.seed=s=>{_seed=s>>>0||1};PF.rnd=()=>{_seed=(_seed+0x6D2B79F5)>>>0;let t=_seed;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};
+function resize(){const r=$('stage').getBoundingClientRect();PF.dpr=Math.min(2,window.devicePixelRatio||1);PF.W=r.width;PF.H=r.height;cv.width=Math.round(r.width*PF.dpr);cv.height=Math.round(r.height*PF.dpr);PF.onresize&&PF.onresize()}
+addEventListener('resize',resize);
+/* ---------- audio ---------- */
+let ac=null,master=null,mgain=null,muted=PF.get('mute',false);
+function setMuteUI(){$('bm').textContent=muted?'🔇':'🔊';if(master)master.gain.value=muted?0:.55}
+PF.initAudio=()=>{try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.connect(ac.destination);mgain=ac.createGain();mgain.gain.value=.5;mgain.connect(master);setMuteUI()}else if(ac.state==='suspended')ac.resume()}catch(e){ac=null}};
+$('bm').onclick=()=>{muted=!muted;PF.set('mute',muted);setMuteUI();PF.initAudio()};setMuteUI();
+PF.tone=(f,d,type,vol,slide,delay)=>{if(!ac||muted)return;const t=ac.currentTime+(delay||0),o=ac.createOscillator(),g=ac.createGain();o.type=type||'square';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(20,f*slide),t+d);g.gain.setValueAtTime(vol||.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.02)};
+let nbuf=null;
+PF.noise=(d,vol,fq)=>{if(!ac||muted)return;if(!nbuf){nbuf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const a=nbuf.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}const s=ac.createBufferSource();s.buffer=nbuf;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=fq||2000;const g=ac.createGain();const t=ac.currentTime;g.gain.setValueAtTime(vol||.15,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);g.connect(master);s.start(t);s.stop(t+d+.02)};
+const mtof=m=>440*Math.pow(2,(m-69)/12);
+/* music: cfg {bpm,steps,lead:[midi|0],bass:[midi|0],lw,bw,lv,bv,hat} */
+let mus=null,mNext=0,mStep=0;
+PF.music=c=>{mus=c;mStep=0;mNext=0};
+PF.musicTick=()=>{if(!ac||!mus||muted||ac.state!=='running')return;const sd=60/mus.bpm/4;if(mNext<ac.currentTime-.3)mNext=ac.currentTime+.05;
+ while(mNext<ac.currentTime+.14){const i=mStep%mus.steps,t=mNext-ac.currentTime;const l=mus.lead[i%mus.lead.length],b=mus.bass[i%mus.bass.length];
+  if(l)mTone(mtof(l),sd*1.7,mus.lw||'triangle',mus.lv||.07,t);if(b)mTone(mtof(b),sd*1.9,mus.bw||'sine',mus.bv||.12,t);
+  if(mus.hat&&i%2===1)mHat(t,mus.hat);if(mus.kick&&i%4===0)mTone(110,.12,'sine',.16,t,.4);
+  mNext+=sd;mStep++}};
+function mTone(f,d,type,v,delay,sl){const t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(sl)o.frequency.exponentialRampToValueAtTime(f*sl,t+d);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(mgain);o.start(t);o.stop(t+d+.02)}
+function mHat(delay,v){const s=ac.createBufferSource();if(!nbuf){PF.noise(.01,0);}if(!nbuf)return;s.buffer=nbuf;const f=ac.createBiquadFilter();f.type='highpass';f.frequency.value=7000;const g=ac.createGain(),t=ac.currentTime+delay;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.04);s.connect(f);f.connect(g);g.connect(mgain);s.start(t);s.stop(t+.05)}
+/* ---------- particles ---------- */
+const PN=500,P=[];for(let i=0;i<PN;i++)P.push({a:0,x:0,y:0,vx:0,vy:0,l:0,m:1,s:2,c:'#fff',g:0});let pi=0;
+PF.burst=(x,y,n,c,sp,life,size,g)=>{for(let i=0;i<n;i++){const p=P[pi=(pi+1)%PN],a=Math.random()*TAU,v=sp*(.3+Math.random()*.7);p.a=1;p.x=x;p.y=y;p.vx=Math.cos(a)*v;p.vy=Math.sin(a)*v;p.l=p.m=life*(.6+Math.random()*.6);p.s=size*(.6+Math.random()*.8);p.c=c;p.g=g||0}};
+PF.partUpdate=dt=>{for(let i=0;i<PN;i++){const p=P[i];if(!p.a)continue;p.l-=dt;if(p.l<=0){p.a=0;continue}p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}};
+PF.partDraw0=(cx,cy)=>{for(let i=0;i<PN;i++){const p=P[i];if(!p.a)continue;const k=p.l/p.m;ctx.globalAlpha=k;ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x-(cx||0),p.y-(cy||0),p.s*(.4+.6*k),0,TAU);ctx.fill()}ctx.globalAlpha=1};
+PF.partClear=()=>{for(let i=0;i<PN;i++)P[i].a=0};
+/* ---------- text ---------- */
+PF.text=(s,x,y,size,fill,align,stroke)=>{ctx.font='800 '+size+'px '+FONT;ctx.textAlign=align||'center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=Math.max(3,size/5);ctx.strokeStyle=stroke||'rgba(20,10,40,.85)';ctx.strokeText(s,x,y);ctx.fillStyle=fill||'#fff';ctx.fillText(s,x,y)};
+PF.rr=(x,y,w,h,r)=>{ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()};
+/* ---------- overlay ---------- */
+PF.showOv=o=>{{const T=$('ovT');T.textContent='';if(o.title)T.appendChild(ptitle(o.title.toUpperCase(),o.title.length>9?3:4,'#7af09a','#06301a'));T.setAttribute('aria-label',o.title||'')}$('ovP').textContent=o.text||'';$('ovS').textContent=o.sub||'';$('ovX').innerHTML='';if(o.extra)o.extra($('ovX'));const b=$('ovB');b.innerHTML='';(o.btns||[]).forEach(d=>{const e=document.createElement('button');e.className='big'+(d.alt?' alt':'');e.textContent=d.t;e.onclick=ev=>{ev.stopPropagation();PF.initAudio();d.fn()};b.appendChild(e)});$('ov').hidden=false;PF.ovOpen=true};
+PF.hideOv=()=>{$('ov').hidden=true;PF.ovOpen=false};
+PF.ovOpen=false;
+/* ---------- pause ---------- */
+PF.pause=on=>{if(on===PF.paused)return;if(on&&!PF.playing)return;PF.paused=on;if(on){PF.showOv({title:'Paused',text:'Take a breather.',btns:[{t:'Resume',fn:()=>PF.pause(false)}]});if(ac&&ac.state==='running')ac.suspend().catch(()=>{})}else{PF.hideOv();if(ac)ac.resume().catch(()=>{})}};
+$('bp').onclick=()=>PF.pause(!PF.paused);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)PF.pause(true)});
+addEventListener('blur',()=>{if(PF.playing&&!PF.noBlurPause)PF.pause(true)});
+$('br').onclick=()=>{PF.initAudio();PF.restart&&PF.restart()};
+/* ---------- input ---------- */
+const GK={ArrowLeft:1,ArrowRight:1,ArrowUp:1,ArrowDown:1,Space:1};
+addEventListener('keydown',e=>{if(GK[e.code])e.preventDefault();if(e.repeat)return;PF.keys[e.code]=true;PF.initAudio();if(e.code==='KeyP'||e.code==='Escape')PF.pause(!PF.paused);else if(e.code==='KeyM')$('bm').onclick();PF.onKey&&PF.onKey(e.code,true)});
+addEventListener('keyup',e=>{PF.keys[e.code]=false;PF.onKey&&PF.onKey(e.code,false)});
+PF.hold=(id,dn,up)=>{const el=$(id);if(!el)return;const d=e=>{e.preventDefault();e.stopPropagation();PF.initAudio();el.classList.add('on');try{el.setPointerCapture(e.pointerId)}catch(_){}dn()};const u=e=>{e.preventDefault();el.classList.remove('on');up()};el.addEventListener('pointerdown',d);el.addEventListener('pointerup',u);el.addEventListener('pointercancel',u);el.addEventListener('lostpointercapture',u);el.addEventListener('contextmenu',e=>e.preventDefault())};
+document.addEventListener('contextmenu',e=>e.preventDefault());
+/* ---------- loop + perf ---------- */
+const PERF=new Float32Array(600);let perfN=0;
+window.__pf={stats(){const n=Math.min(perfN,600);if(!n)return null;const a=Array.from(PERF.slice(0,n)).sort((x,y)=>x-y);let s=0;for(const v of a)s+=v;return{n:perfN,avg:s/n,p95:a[Math.floor(n*.95)],max:a[n-1]}},reset(){perfN=0}};
+PF.run=(update,draw)=>{let last=performance.now(),acc=0;const STEP=1/60;
+ function f(t){requestAnimationFrame(f);let dt=(t-last)/1000;last=t;if(dt>.1)dt=.1;const t0=performance.now();
+  if(!PF.paused){acc+=dt;let n=0;while(acc>=STEP&&n<4){update(STEP);PF.t+=STEP;acc-=STEP;n++}if(n===4)acc=0;PF.musicTick()}
+  draw(acc/STEP);
+  PERF[perfN%600]=performance.now()-t0;perfN++}
+ requestAnimationFrame(f)};
+window.addEventListener('error',e=>{window.__err=(window.__err||'')+e.message+'\n'});
+
+/* Gripgecko - wall-jump climber */
+const HW=130,HR=14,CLX=HW-HR,JT=.38,GR=1500,V0=(127+.5*GR*JT*JT)/JT,VX=(2*CLX)/JT,BLK=254;
+const TH=[['#0e3b4a','#17756e','#8ff0b0'],['#10285a','#2a5fb0','#9fe0ff'],['#4a1450','#b0306a','#ffb36a'],['#1a1a4a','#4a2fb0','#ffe27a']];
+let sc=1,best=PF.get('best',0),bestGems=PF.get('gems',0);
+const S={x:-CLX,y:0,vx:0,vy:0,side:-1,air:false,cam:0,state:'menu',lava:420,spikes:[],saws:[],gems:[],genY:-200,gemsGot:0,combo:0,comboT:0,perfect:0,buf:0,slideT:0,sq:0,dead:false,deadT:0,ts:1,shake:0,pops:[],att:99,top:0,blink:0,rot:0,nb:false,gemT:0,bgOff:0};
+function layout(){sc=Math.min(PF.W/(HW*2+120),PF.H/640)}PF.onresize=layout;
+function viewH(){return PF.H/sc}
+function hgt(){return Math.max(0,Math.floor(-S.top/20))}
+function okSpike(side,y,h){for(let i=Math.max(0,S.spikes.length-10);i<S.spikes.length;i++){const k=S.spikes[i];if(k.side!==side&&Math.abs(k.y-y)-k.h/2-h/2<190)return false;if(k.side===side&&Math.abs(k.y-y)-k.h/2-h/2<90)return false}return true}
+function gen(upto){while(S.genY>upto){const y1=S.genY,y0=y1-BLK,h=-y1,d=Math.min(1,h/9000);S.genY=y0;
+  if(h>260){const nsp=d>.25&&Math.random()<.5?2:1;for(let n=0;n<nsp;n++)for(let tr=0;tr<4;tr++){const side=Math.random()<.5?-1:1,len=50+d*55+Math.random()*20,sy=y0+30+len/2+Math.random()*(BLK-60-len);if(okSpike(side,sy,len)){S.spikes.push({side:side,y:sy,h:len});break}}
+   if(d>.12&&Math.random()<.4)S.saws.push({y:y0+BLK*(.3+Math.random()*.4),ph:Math.random()*6,sp:1.5+d*1.1,amp:70})}
+  if(Math.random()<.75){const n=1+(Math.random()*3|0),gx=(Math.random()-.5)*110,gy=y0+30+Math.random()*(BLK-60);for(let i=0;i<n;i++)S.gems.push({x:gx+(i-(n-1)/2)*14,y:gy-i*26,got:false})}}}
+function worldReset(){S.spikes.length=0;S.saws.length=0;S.gems.length=0;S.genY=-130;gen(-900)}
+function pop(t,x,y,c){S.pops.push({t:t,x:x,y:y,c:c,l:1})}
+function reset(){S.x=-CLX;S.y=0;S.vx=S.vy=0;S.side=-1;S.air=false;S.cam=-viewH()*.55;S.lava=380;S.gemsGot=0;S.combo=0;S.comboT=0;S.dead=false;S.ts=1;S.shake=0;S.pops.length=0;S.top=0;S.slideT=0;S.buf=0;S.att=99;S.rot=0;PF.partClear();worldReset()}
+function start(){PF.initAudio();reset();S.state='play';PF.hideOv();PF.paused=false;PF.playing=true}
+PF.restart=()=>{if(S.state!=='menu')start()};
+function jump(){if(S.state!=='play'||S.dead||PF.paused)return;PF.initAudio();
+ if(S.air){S.buf=.13;return}
+ const dir=-S.side;S.side=dir;S.air=true;S.vx=VX*dir;S.vy=-V0;S.sq=.3;S.slideT=0;const perf=S.att<.13;
+ if(perf){S.perfect++;S.combo++;S.comboT=2.2;if(S.combo>1)pop('Perfect x'+S.combo,S.x,S.y-40,'#ffe27a')}
+ else if(S.att>.7){S.combo=0}
+ PF.tone(320+Math.min(S.combo,10)*30,.14,'square',.07,2.2);PF.burst(S.x-dir*-HR,S.y,7,'#c8ffd8',130,.3,2.4,200)}
+function die(why){if(S.dead)return;S.why=why;(window.__why=window.__why||[]).push(why+' '+Math.floor(-S.y/20)+'m x'+Math.round(S.x)+' air'+S.air);S.dead=true;S.deadT=0;S.ts=.3;S.shake=12;PF.playing=false;PF.noise(.5,.3,1200);PF.tone(300,.5,'sawtooth',.14,.15);PF.burst(S.x,S.y,36,why==='lava'?'#ff9a3a':'#ff5a7a',380,.8,4,500);PF.burst(S.x,S.y,20,'#7dffa8',280,.7,3,500);
+ const sc2=score();if(sc2>best){best=sc2;S.nb=true;PF.set('best',best)}else S.nb=false;}
+function score(){return hgt()+S.gemsGot*3}
+function endScreen(){PF.showOv({title:S.nb?'New best!':'Splat!',text:hgt()+' m climbed  ·  '+S.gemsGot+' gems\nScore '+score(),sub:'Best '+best,btns:[{t:'Climb again',fn:start}]})}
+function spikeHit(x,y,r){for(let i=0;i<S.spikes.length;i++){const k=S.spikes[i];if(Math.abs(k.y-y)>k.h/2+r+2)continue;const inner=k.side*(HW-26);if(k.side>0?x+r>inner:x-r<inner)return true}return false}
+PF.spikeAt=spikeHit;
+function sawX(w){return Math.sin(PF.t*w.sp+w.ph)*w.amp}
+function update(dt0){const dt=dt0*S.ts;
+ PF.partUpdate(dt);for(let i=0;i<S.pops.length;i++){S.pops[i].l-=dt*1.3;S.pops[i].y-=dt*38}while(S.pops.length&&S.pops[0].l<=0)S.pops.shift();S.shake*=Math.pow(.01,dt);S.blink-=dt;if(S.blink<-3)S.blink=.12;
+ if(S.state==='menu'){S.lava=380;return}
+ if(S.dead){S.deadT+=dt0;S.ts=Math.min(1,S.ts+dt0*.6);S.vy+=GR*dt;S.y+=S.vy*dt;S.x+=S.vx*dt;S.rot+=dt*8;if(S.deadT>.9&&!PF.ovOpen)endScreen();return}
+ S.att+=dt;S.buf=Math.max(0,S.buf-dt);S.sq*=Math.pow(.001,dt);
+ if(S.air){S.vy+=GR*dt;S.x+=S.vx*dt;S.y+=S.vy*dt;const tgt=S.side*CLX;if((S.side>0&&S.x>=tgt)||(S.side<0&&S.x<=tgt)){S.x=tgt;S.vx=0;S.vy=0;S.air=false;S.att=0;S.sq=-.25;S.slideT=0;PF.tone(180,.06,'sine',.1,.6);PF.burst(S.x+S.side*HR,S.y,6,'#bbb',90,.3,2,0);if(S.buf>0){S.buf=0;jump()}}}
+ else{S.slideT+=dt;S.vy=Math.min(170,S.vy+260*dt);S.y+=S.vy*dt}
+ S.rot+=((S.air?Math.atan2(S.vy,S.vx)+Math.PI/2:0)-S.rot)*Math.min(1,dt*14);
+ if(S.air&&Math.random()<.6)PF.burst(S.x,S.y,1,'#9fffc0',30,.4,2,0);
+ if(S.y<S.top)S.top=S.y;
+ // hazards
+ const hx=S.x,hy=S.y;if(spikeHit(hx,hy,HR-3)){die('spike');return}
+ for(let i=0;i<S.saws.length;i++){const w=S.saws[i];if(Math.abs(w.y-hy)>40)continue;const dx=sawX(w)-hx,dy=w.y-hy;if(dx*dx+dy*dy<(16+HR-5)*(16+HR-5)){die('saw');return}}
+ for(let i=0;i<S.gems.length;i++){const g=S.gems[i];if(g.got||Math.abs(g.y-hy)>30)continue;const dx=g.x-hx,dy=g.y-hy;if(dx*dx+dy*dy<26*26){g.got=true;S.gemsGot++;S.combo++;S.comboT=2.2;const m=Math.min(5,1+(S.combo>>2));PF.tone(800+Math.min(S.combo,14)*60,.1,'triangle',.1);PF.tone(1200+Math.min(S.combo,14)*60,.12,'triangle',.07,1,.05);PF.burst(g.x,g.y,10,'#8ff6ff',160,.45,2.5,0);pop('+3'+(S.combo>3?'  x'+S.combo:''),g.x,g.y-20,'#8ff6ff')}}
+ if(S.comboT>0){S.comboT-=dt;if(S.comboT<=0)S.combo=0}
+ // lava
+ const hm=hgt(),lv=34+Math.min(70,hm*.3);S.lava-=lv*dt;if(S.lava>S.top+560)S.lava=S.top+560;if(S.lava>hy+520)S.lava-=(S.lava-(hy+520))*dt*2;
+ if(S.lava<hy+HR-4){die('lava');return}
+ // camera
+ const tgt=S.y-viewH()*.58;S.cam+=(tgt-S.cam)*Math.min(1,dt*4);
+ gen(S.cam-700);while(S.spikes.length>40&&S.spikes[0].y>S.cam+viewH()+400)S.spikes.shift();while(S.saws.length>14&&S.saws[0].y>S.cam+viewH()+400)S.saws.shift();while(S.gems.length>40&&S.gems[0].y>S.cam+viewH()+400)S.gems.shift();
+ if(Math.random()<.4)PF.burst((Math.random()-.5)*HW*2,S.lava,1,'#ffb347',40,.8,3,-60)}
+/* ---- pixel kit ---- */
+const FNT={A:'010101111101101',B:'110101110101110',C:'011100100100011',D:'110101101101110',E:'111100110100111',F:'111100110100100',G:'011100101101011',H:'101101111101101',I:'111010010010111',J:'001001001101010',K:'101101110101101',L:'100100100100111',M:'101111111101101',N:'111101101101101',O:'010101101101010',P:'110101110100100',Q:'010101101111011',R:'110101110101101',S:'011100010001110',T:'111010010010010',U:'101101101101111',V:'101101101101010',W:'101101111111101',X:'101101010101101',Y:'101101010010010',Z:'111001010100111','0':'111101101101111','1':'010110010010111','2':'110001010100111','3':'110001010001110','4':'101101111001001','5':'111100110001110','6':'011100111101111','7':'111001010010010','8':'111101111101111','9':'111101111001110','+':'000010111010000','-':'000000111000000','.':'000000000000010','!':'010010010000010',':':'000010000010000',' ':'000000000000000','#':'101111101111101','/':'001001010100100','<':'001010100010001','>':'100010001010100','?':'110001010000010','%':'101001010100101','=':'000111000111000'};
+function ptextW(s,sc){return s.length*4*sc-sc}
+function ptext(c,s,x,y,sc,col,align,shadow){s=String(s).toUpperCase();const w=ptextW(s,sc);let px=align==='center'?Math.round(x-w/2):align==='right'?Math.round(x-w):Math.round(x);y=Math.round(y);
+ for(let pass=shadow?0:1;pass<2;pass++){c.fillStyle=pass?col:shadow;const ox=pass?0:sc,oy=pass?0:sc;
+  for(let i=0;i<s.length;i++){const g=FNT[s[i]]||FNT['?'];for(let k=0;k<15;k++)if(g.charCodeAt(k)===49)c.fillRect(px+i*4*sc+(k%3)*sc+ox,y+((k/3)|0)*sc+oy,sc,sc)}}}
+function ptitle(s,sc,col,shadow){const w=ptextW(s,sc)+sc*2,h=5*sc+sc*2,cv=document.createElement('canvas');cv.width=w;cv.height=h;ptext(cv.getContext('2d'),s,0,0,sc,col,'left',shadow);cv.style.imageRendering='pixelated';cv.style.maxWidth='100%';cv.style.height='auto';return cv}
+
+const lo=document.createElement('canvas'),lctx=lo.getContext('2d',{alpha:false});let PXs=2;
+function hex(h){return[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]}
+function mixc(a,b,t){const A=hex(a),B=hex(b);return 'rgb('+Math.round(A[0]+(B[0]-A[0])*t)+','+Math.round(A[1]+(B[1]-A[1])*t)+','+Math.round(A[2]+(B[2]-A[2])*t)+')'}
+const BANDS=TH.map(t=>{const r=[];for(let i=0;i<8;i++)r.push(mixc(t[0],t[1],i/7));return r});
+function hash(n){const x=Math.sin(n*127.1)*43758.5;return x-Math.floor(x)}
+function R(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+function pgecko(x,y,air,t,s,sq,rot,dead){ctx.save();ctx.translate(x,y);if(dead)ctx.rotate(Math.round(rot/(Math.PI/2))*Math.PI/2);else if(air)ctx.scale(1,1);
+ const O='#0b2f1d',G1='#4fd674',G2='#2a9a4d',Y='#ffe27a',wag=Math.round(Math.sin(t*9)*(air?1:2));
+ const part=(px,py,w,h,col,ol)=>{if(ol){R(s*px-(s>0?0:w)-1*0+ (s>0?-1:1)*0,py,0,0,col)}};
+ const rc=(px,py,w,h,col)=>{const X=s>0?px:-px-w;R(X,py,w,h,col)};
+ // outline pass (expanded)
+ const sh=[[-4,-8,8,16],[-5,-14,10,7],[-6,-17,4,4],[2,-17,4,4],[wag-1,8,3,5],[wag*2-1,12,3,5]];
+ for(const q of sh)rc(q[0]-1,q[1]-1,q[2]+2,q[3]+2,O);
+ const lg=air?[[-9,-8,6,2],[3,-8,6,2],[-9,6,6,2],[3,6,6,2]]:[[-8,-7,4,2],[4,-7,4,2],[-8,6,4,2],[4,6,4,2]];
+ for(const q of lg)rc(q[0]-1,q[1]-1,q[2]+2,q[3]+2,O);
+ // fill
+ rc(wag-1,8,3,5,G2);rc(wag*2-1,12,3,5,G2);
+ for(const q of lg){rc(q[0],q[1],q[2],q[3],G2);rc(q[0]<0?q[0]-1:q[0]+q[2]-2,q[1]-1,3,4,Y)}
+ rc(-4,-8,8,16,G1);rc(-4,-8,2,16,G2);rc(-1,-4,4,10,Y);rc(1,-5,1,1,G2);rc(-3,2,1,1,G2);
+ rc(-5,-14,10,7,G1);rc(-5,-14,10,2,'#8ff0b0');
+ rc(-6,-17,4,4,'#fff');rc(2,-17,4,4,'#fff');
+ if(S.blink>0){rc(-6,-15,4,1,'#111');rc(2,-15,4,1,'#111')}else{rc(-5,-16,2,2,'#111');rc(3,-16,2,2,'#111')}
+ ctx.restore()}
+function pgem(x,y,fr){const o='#0a3c4a';R(x-1,y-5,3,11,o);R(x-3,y-3,7,7,o);R(x,y-4,1,9,'#6ff0ff');R(x-2,y-2,5,5,'#6ff0ff');R(x-1,y-3,3,7,'#6ff0ff');if(fr%2)R(x-1,y-2,2,2,'#fff');else R(x,y-3,1,1,'#fff')}
+function psaw(x,y,r,t){ctx.fillStyle='#e8eef8';for(let j=-r;j<=r;j++){const w=Math.floor(Math.sqrt(r*r-j*j));ctx.fillRect(x-w,y+j,w*2+1,1)}
+ ctx.fillStyle='#8aa';const n=8;for(let i=0;i<n;i++){const a=i/n*6.2832+t*9;ctx.fillRect(Math.round(x+Math.cos(a)*(r+1))-1,Math.round(y+Math.sin(a)*(r+1))-1,3,3)}
+ R(x-2,y-2,5,5,'#8a5a3a');R(x-1,y-1,2,2,'#fff')}
+PF.partDraw=(cx,cy)=>{};
+function draw(){const W=PF.W,H=PF.H,t=PF.t,cam=S.cam;const ti=Math.floor(hgt()/300)%TH.length,th=TH[ti];
+ PXs=Math.max(2,Math.min(4,Math.round(sc*2)));const lw=Math.ceil(W/PXs),lh=Math.ceil(H/PXs);if(lo.width!==lw||lo.height!==lh){lo.width=lw;lo.height=lh}
+ ctx=lctx;const k=sc/PXs,sh=S.shake>.5?Math.round((Math.random()-.5)*S.shake*k):0,shy=S.shake>.5?Math.round((Math.random()-.5)*S.shake*k):0;
+ const cx=Math.round(lw/2)+sh,wx=x=>Math.round(cx+x*k),wy=y=>Math.round((y-cam)*k)+shy;
+ // sky bands w/ dither boundaries
+ const bn=BANDS[ti],bh=Math.ceil(lh/8);for(let i=0;i<8;i++)R(0,i*bh,lw,bh+1,bn[i]);
+ for(let i=1;i<8;i++){ctx.fillStyle=bn[i];for(let x=0;x<lw;x+=2)ctx.fillRect(x+(i&1),i*bh-1,1,1)}
+ // columns
+ ctx.fillStyle='rgba(255,255,255,.06)';for(let i=0;i<7;i++){const x=wx((i-3)*130),pw=Math.round(34*k);ctx.fillRect(x-(pw>>1),0,pw,lh)}
+ ctx.fillStyle='rgba(0,0,0,.14)';for(let i=0;i<5;i++){const yy=(((i*210-cam*.25)*k)%(lh+60)+lh+60)%(lh+60)-30;ctx.fillRect(0,Math.round(yy),lw,Math.round(26*k))}
+ // motes (square pixels)
+ ctx.fillStyle=th[2];for(let i=0;i<14;i++){const x=cx+Math.round((hash(i)-.5)*HW*2*k),y=Math.round((((hash(i+9)*lh-t*(5+hash(i+3)*7)+cam*.2*k)%lh)+lh)%lh);ctx.globalAlpha=Math.sin(t*2+i)>0?.8:.35;ctx.fillRect(x,y,1,1)}ctx.globalAlpha=1;
+ // walls
+ const wl=wx(-HW),wr=wx(HW),brick=44;
+ const brk='#5a5278',brk2='#463f60',joint='#2a2440',hi='#7d7498';
+ R(0,0,wl,lh,brk);R(wr,0,lw-wr,lh,brk);
+ {const r0=Math.floor(cam/brick)-1,r1=Math.ceil((cam+viewH())/brick),bw=Math.max(8,Math.round(60*k));
+  for(let r=r0;r<=r1;r++){const y=wy(r*brick),y2=wy((r+1)*brick),off=((r&1)?bw>>1:0);
+   R(0,y,wl,1,joint);R(wr,y,lw-wr,1,joint);R(0,y+1,wl,1,hi);R(wr,y+1,lw-wr,1,hi);R(0,y2-2,wl,1,brk2);R(wr,y2-2,lw-wr,1,brk2);
+   for(let n=-1;n<lw/bw+1;n++){const xl=wl-1-off-n*bw,xr=wr+off+n*bw;if(xl>=0&&xl<wl)R(xl,y+1,1,y2-y-1,joint);if(xr>=wr&&xr<lw)R(xr,y+1,1,y2-y-1,joint)}
+   for(let sd=0;sd<2;sd++){if(hash(r*2+sd)<.45){const yy=y+Math.round(hash(r+sd*7)*(y2-y)),dr=sd?1:-1,ex=sd?wr:wl-1;R(sd?ex:ex-3,yy,4,1,th[2]);R(sd?ex:ex-2,yy+1,3,1,th[2]);R(sd?ex:ex-1,yy+2,2,1,th[2])}}}
+  R(wl-2,0,2,lh,'#c9c3e0');R(wr,0,2,lh,'#c9c3e0')}
+ // gems
+ const fr=Math.floor(t*4);for(const gm of S.gems){if(gm.got)continue;const sy=wy(gm.y);if(sy<-8||sy>lh+8)continue;pgem(wx(gm.x),sy,fr+((gm.y|0)&1))}
+ // spikes
+ for(const kk of S.spikes){const y0=wy(kk.y-kk.h/2),y1=wy(kk.y+kk.h/2);if(y1<-4||y0>lh+4)continue;const bx=kk.side>0?wr:wl,dir=kk.side>0?-1:1,n=Math.max(2,Math.round(kk.h/26)),th2=(y1-y0)/n,len=Math.max(5,Math.round(26*k));
+  for(let i=0;i<n;i++){const ya=Math.round(y0+i*th2),yb=Math.round(y0+(i+1)*th2),hh=yb-ya,mid=hh/2;for(let j=0;j<hh;j++){const w=Math.max(1,Math.round(len*(1-Math.abs(j+.5-mid)/mid)));const x=dir>0?bx:bx-w;R(x,ya+j,w,1,'#c01c4c');R(dir>0?bx+w-1:bx-w,ya+j,1,1,'#ffd0dc')}}}
+ // saws
+ for(const w of S.saws){const sy=wy(w.y);if(sy<-14||sy>lh+14)continue;ctx.fillStyle='rgba(255,255,255,.14)';for(let x=wx(-w.amp);x<wx(w.amp);x+=3)ctx.fillRect(x,sy,1,1);psaw(wx(sawX(w)),sy,Math.max(5,Math.round(15*k)),t)}
+ // lava
+ {const ly=wy(S.lava);if(ly<lh+4){const c2=['#ffd24a','#ff8a3a','#c8307a'];for(let x=0;x<lw;x++){const top=ly+Math.round(Math.sin(x*.3+t*3)*1.6+Math.sin(x*.7-t*2)*.8);R(x,top,1,2,c2[0]);R(x,top+2,1,4,c2[1]);R(x,top+6,1,lh,c2[2])}
+  ctx.fillStyle='#ffe58c';for(let i=0;i<6;i++){const bx=Math.floor((i*37+t*8*(1+i%3))%lw),by=ly+5+Math.floor((t*10+i*14)%16);ctx.fillRect(bx,by,2,2)}
+  const ex=Math.round(lw/2+Math.sin(t*.6)*22),ey=ly+14;R(ex-6,ey,4,5,'#fff');R(ex+3,ey,4,5,'#fff');const pd=Math.round(Math.sin(t));R(ex-5+pd,ey+2,2,2,'#401020');R(ex+4+pd,ey+2,2,2,'#401020')}}
+ // particles
+ for(let i=0;i<PN;i++){const p=P[i];if(!p.a)continue;ctx.globalAlpha=Math.min(1,p.l/p.m*1.5);ctx.fillStyle=p.c;const sz=Math.max(1,Math.round(p.s*k*.8));ctx.fillRect(wx(p.x),wy(p.y),sz,sz)}ctx.globalAlpha=1;
+ // hero
+ {const hx=wx(S.x),hy=wy(S.y);pgecko(hx,hy,S.air,t,S.side,S.sq,S.rot,S.dead)}
+ // HUD
+ const big=lw>150?3:2,sm=lw>150?2:1;
+ ptext(ctx,hgt()+' M',lw/2,5,big,'#fff','center','#101030');
+ pgem(7,big*5+14,0);ptext(ctx,String(S.gemsGot),14,big*5+11,sm,'#8ff6ff','left','#101030');
+ ptext(ctx,'BEST '+best,lw-4,5,sm,'#ffe9a8','right','#101030');
+ if(S.combo>1&&S.state==='play')ptext(ctx,'COMBO X'+S.combo,lw/2,5+big*5+6,sm,'#ffe27a','center','#101030');
+ for(const p of S.pops){ctx.globalAlpha=Math.min(1,p.l*1.4);ptext(ctx,p.t.replace('  ',' '),wx(p.x),wy(p.y),1,p.c,'center','#101030')}ctx.globalAlpha=1;
+ {const dist=(S.lava-S.y)/(PF.H/sc);if(S.state==='play'&&dist<.45){ctx.fillStyle='rgba(255,90,40,'+(.45-dist)*.9+')';ctx.fillRect(0,lh-4,lw,4)}}
+ if(S.state==='play'&&S.top>-140&&!S.dead&&Math.floor(t*3)%2===0)ptext(ctx,'TAP TO LEAP',lw/2,Math.round(lh*.8),sm,'#fff','center','#101030');
+ // scanlines + blit
+ mctx.setTransform(1,0,0,1,0,0);mctx.imageSmoothingEnabled=false;mctx.drawImage(lo,0,0,lw,lh,0,0,lw*PXs*PF.dpr,lh*PXs*PF.dpr);ctx=mctx;
+}
+cv.addEventListener('pointerdown',e=>{e.preventDefault();if(PF.ovOpen)return;jump()});
+PF.onKey=(c,d)=>{if(!d)return;if(c==='Space'||c==='ArrowUp'||c==='KeyW'||c==='Enter'){if(PF.ovOpen&&!PF.paused&&!PF.playing){start();return}jump()}else if(c==='ArrowLeft'&&S.side>0)jump();else if(c==='ArrowRight'&&S.side<0)jump()};
+PF.music({bpm:132,steps:32,kick:1,hat:.035,lw:'square',lv:.03,bw:'triangle',bv:.13,
+ bass:[40,0,40,0,47,0,40,0,43,0,43,0,50,0,43,0,38,0,38,0,45,0,38,0,41,0,41,0,48,0,41,0],
+ lead:[64,0,67,0,71,0,67,0,64,0,69,0,72,0,69,0,62,0,65,0,69,0,65,0,64,0,67,0,71,76,71,0]});
+window.__S=S;window.__G={HW,HR,CLX,V0,VX,JT,jump,spikeHit,gen,BLK};window.__start=start;
+resize();layout();reset();PF.run(update,draw);
+PF.showOv({title:'Gripgecko',text:'Tap to leap from wall to wall and climb.\nStay ahead of the rising goo!',sub:best?'Best '+best:'',btns:[{t:'Climb',fn:start}]});
+
+</script></body></html>
