@@ -30,3 +30,19 @@ Hub page docs/index.html is built by build_hub.py from each game's meta block. O
     then delete _art.html (keep the code inside a <!-- art: ... --> comment? no — just delete it). Body margin 0, canvas exactly 640×480.
   * Then make og.png (1200×630) from the same art (scale/pad), replacing any older plain og.png.
   * LOOK at your thumb.png with the Read tool and iterate until it would make a 10-year-old want to click it.
+
+## v3 QUALITY BAR (owner, 29/11): "many games, but beautiful + fun + smooth — many does NOT mean ugly or sloppy"
+A game that fails any of these is NOT published. Fewer features done well > many features done badly.
+FUN
+- Clear goal within 5 seconds; first success within 15 seconds; difficulty curve (easy start, ramps); a reason to retry (best score, stars, unlocks, streak).
+- Every action has feedback: sound + visual (squash/stretch, particles, flash, score pop, combo text). Win/lose moments are celebrated (confetti, slow-mo, shake).
+- No dead time: restart in ≤1 tap, no long menus, no unskippable animations >1.5s.
+BEAUTIFUL
+- One deliberate palette (4–6 colours) per game, soft shadows/highlights, rounded shapes; no default-looking browser buttons, no raw Times/Arial text in game UI (use a styled system font stack, bold, with outline/shadow for HUD).
+- Animated backgrounds or parallax where it fits; idle animations (bobbing, blinking) for characters/pieces.
+- Typography hierarchy: big readable HUD numbers, never overlapping game objects; safe-area insets on phones (env(safe-area-inset-*)).
+SMOOTH
+- 60 fps target: requestAnimationFrame + fixed-timestep update, no layout thrash, no per-frame allocations in hot loops, canvas sized to devicePixelRatio (cap at 2), off-screen caching of static layers.
+- Input latency: pointerdown (not click) for game actions, touch-action:none on the play area, no 300ms delays, no accidental page scroll/zoom while playing, no text selection on long-press.
+- Measure: in headless Chrome run 10s of auto-play and log average frame time via performance.now(); must be ≤ 20 ms on the dev Mac at 1280×800 and at 390 px. Report the number.
+POLISH CHECKLIST (all required): pause/resume on visibilitychange · mute persists · best score persists · works in portrait phone + desktop · no console errors · no horizontal scroll · touch targets ≥ 44px (≥64px for kids) · how-to section ≥ 3 sentences · thumb.png key art eye-catching.

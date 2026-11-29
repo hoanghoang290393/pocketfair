@@ -4,3 +4,11 @@
 - Không quảng cáo / không thu dữ liệu (có game trẻ em → tránh COPPA). Tiền: link gói đồ in $9 (Cozy Critters). Hướng tiếp: gói Plus $2,99 (kho đề cũ, gói câu hỏi thêm) qua Polar + Worker kiểm mã trên play.macappkit.com (cần phiếu + anh bấm Nộp).
 - Quảng bá: IndexNow 202 (12 URL); PR proyecto26/awesome-jsgames#81; link từ trang Cozy Critters; PH "Pocketfair" hẹn Fri 4/12 15:01 VN (posts/pocketfair/edit). michelpereira/awesome-open-source-games cần repo ≥30 ngày + ≥40 sao → nộp lại sau 29/12 nếu đủ sao (fork thừa hoanghoang290393/awesome-open-source-games chưa xoá được vì gh thiếu quyền delete_repo).
 - Ảnh PH: ph/. Việc tiếp: Search Console thêm sitemap; thêm game theo SPEC (giao tác tử song song).
+
+## Trạng thái 29/11 ~12:00 (mục tiêu anh: 93 game đẹp + hay + mượt, đủ thể loại)
+- Kế hoạch: GAMES-PLAN.md (95 dòng). Chuẩn: SPEC.md (v2 ảnh bìa, v3 chất lượng). Chỉ slug trong ready.txt mới lên trang chủ/web (build_hub.py lọc theo ready.txt); khi đăng chỉ `git add` thư mục trong ready.txt.
+- Đã đăng: 11 game cũ + trang chủ kiểu cổng game + ảnh bìa mới.
+- Đợt 1b (15 game: bắn súng, hành động/thể thao/đua xe, trí tuệ/bài) xong → AI kiểm định độc lập đang chạy (sửa + chấm PASS/FAIL). PASS → thêm vào ready.txt → build_hub → push → IndexNow.
+- Đợt 2 (30 game: W2-A thể thao, W2-B cờ đấu máy, W2-C đố logic, W2-D bắn súng 2, W2-E trẻ em 2) đang chạy; xong → kiểm định như trên.
+- Đợt 3 (39 game, tối đa 5/tác tử) phát khi đợt 2 xong.
+- 93 mẫu in 3D: đã giao phiên app-84 (SINHTON/in3d/ gợi ý), phiên này không làm.

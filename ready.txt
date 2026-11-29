@@ -9,3 +9,15 @@ stacking-game-sleighload
 family-trivia-quiz
 charades-generator
 honeycomb-drop
+space-shooter-comet-corps
+twin-stick-shooter-slimebot-smash
+tank-battle-tankaroo
+archery-game-bowberry-range
+bubble-shooter-ricobubble
+drift-racing-game-skidloop
+basketball-game-swishline
+penalty-shootout-game-bendkick
+endless-runner-game-dashling
+mini-golf-game-bumpy-links
+sudoku-daily-gridleaf
+block-puzzle-9x9-cratefit

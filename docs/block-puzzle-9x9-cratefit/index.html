@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cratefit – Free Online Block Puzzle Game, No Download</title>
+<meta name="description" content="Cratefit: a free 9x9 block puzzle. Drag crates onto the grid, fill rows, columns and 3x3 boxes to clear them. Chain combos. No sign-up.">
+<link rel="canonical" href="https://hoanghoang290393.github.io/pocketfair/block-puzzle-9x9-cratefit/">
+<meta property="og:title" content="Cratefit – Free Online Block Puzzle Game">
+<meta property="og:description" content="Cratefit: a free 9x9 block puzzle. Drag crates onto the grid, fill rows, columns and 3x3 boxes to clear them. Chain combos. No sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hoanghoang290393.github.io/pocketfair/block-puzzle-9x9-cratefit/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Cratefit", "genre": "Block Puzzle", "gamePlatform": "Web browser", "applicationCategory": "Game", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/json" id="pf-meta">{"genre": "Puzzle", "ages": "all ages", "blurb": "Drag crates into a 9x9 grid, clear rows, columns and boxes", "emoji": "📦", "color": "#7a5cff", "name": "Cratefit", "slug": "block-puzzle-9x9-cratefit"}</script>
+<style>
+:root{--bg:#17122f;--fg:#f4f0ff;--card:#231c47;--acc:#ff7a45;--acc2:#ffe066;--mut:#a79fd6;--line:#3d3376}
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+.top{padding-top:max(8px,env(safe-area-inset-top))!important;padding-left:max(14px,env(safe-area-inset-left))!important;padding-right:max(14px,env(safe-area-inset-right))!important;display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+.top a{color:var(--mut);text-decoration:none;font-size:14px;white-space:nowrap}
+.top h1{flex:1;margin:0;font-size:19px;text-align:center}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;padding:8px 14px;min-height:42px}
+button:hover{border-color:var(--acc)}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+#mute{padding:6px 10px;min-height:40px}
+.how{max-width:560px;margin:18px auto 0;padding:0 16px;color:var(--mut)}
+.how h2{font-size:17px;color:var(--fg);margin:0 0 6px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
+.ov.hide{display:none}
+.dlg{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px;max-width:360px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.dlg h2{margin:0 0 6px;font-size:26px}.dlg p{margin:6px 0 14px;color:var(--mut)}
+.dlg button{margin:4px}
+body{padding-bottom:env(safe-area-inset-bottom)}
+button{transition:transform .08s,background .15s}button:active{transform:scale(.95)}
+
+#app{max-width:480px;margin:0 auto;padding:8px 10px 0}
+.hud{display:flex;gap:8px;margin-bottom:8px}
+.hud .st{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 10px;color:var(--mut);font-size:11px;letter-spacing:.08em;text-align:center}
+.hud .st b{display:block;font-size:26px;color:var(--fg);letter-spacing:0;text-shadow:0 2px 0 rgba(0,0,0,.4)}
+#cv{display:block;width:100%;touch-action:none;border-radius:18px}
+.tools{display:flex;gap:8px;margin-top:8px}.tools button{flex:1}
+
+</style></head><body>
+<header class="top"><a href="../">← Pocketfair</a><h1>Cratefit</h1><button id="mute" aria-label="Toggle sound">🔊</button></header>
+<div id="app"><div class="hud"><div class="st">SCORE<b id="sc">0</b></div><div class="st">BEST<b id="bs">0</b></div><div class="st">COMBO<b id="cb">x0</b></div></div>
+<canvas id="cv" aria-label="Crate board"></canvas>
+<div class="tools"><button id="new">↺ New game</button></div></div>
+<div class="ov" id="startov"><div class="dlg"><h2>📦 Cratefit</h2><p>Drag the 3 crates onto the grid. Fill a row, column or 3×3 box to clear it. Don't run out of room!</p><button class="pri" id="play" style="font-size:18px;padding:12px 28px">▶ Play</button></div></div>
+<div class="ov hide" id="endov"><div class="dlg"><h2>No more room!</h2><p id="et"></p><button class="pri" id="again">Play again</button></div></div>
+<section class="how"><h2>How to play Cratefit</h2><p>Cratefit is a block-fitting puzzle on a 9×9 grid. Drag one of the three crates from the tray onto the board; there is no gravity and no rotation, so think ahead. Whenever a whole row, a whole column or a whole 3×3 box is filled, it clears and scores points. Clear several lines with one crate, or clear on back-to-back turns, for big combo bonuses. When a fresh set of three crates arrives, check that you still have room for all of them. The game ends when none of the crates can fit anywhere. Beat your best score!</p></section>
+<!--PF-MORE--><section style="max-width:900px;margin:24px auto;padding:0 16px;font:15px/1.6 system-ui,sans-serif"><b>More free games:</b><div style="display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 6px"><a href="../sudoku-daily-gridleaf/" style="display:inline-flex;flex-direction:column;gap:4px;width:80px;text-decoration:none;color:inherit;font:600 12px/1.2 system-ui,sans-serif;text-align:center"><img src="../sudoku-daily-gridleaf/thumb.png" width="80" height="60" alt="" loading="lazy" style="display:block;width:80px;height:60px;object-fit:cover;border-radius:12px;box-shadow:0 2px 6px #0004"><span>Gridleaf Sudoku</span></a><a href="../daily-word-ladder/" style="display:inline-flex;flex-direction:column;gap:4px;width:80px;text-decoration:none;color:inherit;font:600 12px/1.2 system-ui,sans-serif;text-align:center"><img src="../daily-word-ladder/thumb.png" width="80" height="60" alt="" loading="lazy" style="display:block;width:80px;height:60px;object-fit:cover;border-radius:12px;box-shadow:0 2px 6px #0004"><span>Rungle</span></a><a href="../daily-sum-path/" style="display:inline-flex;flex-direction:column;gap:4px;width:80px;text-decoration:none;color:inherit;font:600 12px/1.2 system-ui,sans-serif;text-align:center"><img src="../daily-sum-path/thumb.png" width="80" height="60" alt="" loading="lazy" style="display:block;width:80px;height:60px;object-fit:cover;border-radius:12px;box-shadow:0 2px 6px #0004"><span>Sumtrail</span></a><a href="../memory-game-for-kids/" style="display:inline-flex;flex-direction:column;gap:4px;width:80px;text-decoration:none;color:inherit;font:600 12px/1.2 system-ui,sans-serif;text-align:center"><img src="../memory-game-for-kids/thumb.png" width="80" height="60" alt="" loading="lazy" style="display:block;width:80px;height:60px;object-fit:cover;border-radius:12px;box-shadow:0 2px 6px #0004"><span>Critter Pairs</span></a><a href="../counting-game-for-kids/" style="display:inline-flex;flex-direction:column;gap:4px;width:80px;text-decoration:none;color:inherit;font:600 12px/1.2 system-ui,sans-serif;text-align:center"><img src="../counting-game-for-kids/thumb.png" width="80" height="60" alt="" loading="lazy" style="display:block;width:80px;height:60px;object-fit:cover;border-radius:12px;box-shadow:0 2px 6px #0004"><span>Pop and Count</span></a><a href="../coloring-game-for-kids/" style="display:inline-flex;flex-direction:column;gap:4px;width:80px;text-decoration:none;color:inherit;font:600 12px/1.2 system-ui,sans-serif;text-align:center"><img src="../coloring-game-for-kids/thumb.png" width="80" height="60" alt="" loading="lazy" style="display:block;width:80px;height:60px;object-fit:cover;border-radius:12px;box-shadow:0 2px 6px #0004"><span>Tappy Crayons</span></a><a href="../archery-game-bowberry-range/" style="display:inline-flex;flex-direction:column;gap:4px;width:80px;text-decoration:none;color:inherit;font:600 12px/1.2 system-ui,sans-serif;text-align:center"><img src="../archery-game-bowberry-range/thumb.png" width="80" height="60" alt="" loading="lazy" style="display:block;width:80px;height:60px;object-fit:cover;border-radius:12px;box-shadow:0 2px 6px #0004"><span>Bowberry Range</span></a><a href="../space-shooter-comet-corps/" style="display:inline-flex;flex-direction:column;gap:4px;width:80px;text-decoration:none;color:inherit;font:600 12px/1.2 system-ui,sans-serif;text-align:center"><img src="../space-shooter-comet-corps/thumb.png" width="80" height="60" alt="" loading="lazy" style="display:block;width:80px;height:60px;object-fit:cover;border-radius:12px;box-shadow:0 2px 6px #0004"><span>Comet Corps</span></a></div><a href="../">All games &rarr;</a></section><!--/PF-MORE-->
+<script>
+const SLUG="block-puzzle-9x9-cratefit";
+
+const PF={k:'pf-'+SLUG+'-',get(k,d){try{const v=localStorage.getItem(PF.k+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(PF.k+k,JSON.stringify(v))}catch(e){}},
+ muted:false,ac:null,
+ tone(f,d,type,vol,delay){if(PF.muted)return;try{if(!PF.ac)PF.ac=new (window.AudioContext||window.webkitAudioContext)();const c=PF.ac;if(c.state==='suspended')c.resume();const o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.value=f;const t=c.currentTime+(delay||0);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.12,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+0.02)}catch(e){}}};
+PF.muted=PF.get('muted',false);
+(function(){const b=document.getElementById('mute');const u=()=>{b.textContent=PF.muted?'\u{1F507}':'\u{1F50A}'};u();b.onclick=()=>{PF.muted=!PF.muted;PF.set('muted',PF.muted);u();if(!PF.muted)PF.tone(660,.1)}})();
+
+
+//#LOGIC
+const SH=[[[1]],[[1,1]],[[1],[1]],[[1,1,1]],[[1],[1],[1]],[[1,1,1,1]],[[1],[1],[1],[1]],[[1,1,1,1,1]],[[1],[1],[1],[1],[1]],
+ [[1,1],[1,1]],[[1,1,1],[1,1,1]],[[1,1],[1,1],[1,1]],[[1,1,1],[1,1,1],[1,1,1]],
+ [[1,0],[1,1]],[[0,1],[1,1]],[[1,1],[1,0]],[[1,1],[0,1]],
+ [[1,0,0],[1,0,0],[1,1,1]],[[0,0,1],[0,0,1],[1,1,1]],[[1,1,1],[1,0,0],[1,0,0]],[[1,1,1],[0,0,1],[0,0,1]],
+ [[1,1,1],[0,1,0]],[[0,1,0],[1,1,1]],[[1,0],[1,1],[1,0]],[[0,1],[1,1],[0,1]],
+ [[0,1,1],[1,1,0]],[[1,1,0],[0,1,1]],[[1,0],[1,1],[0,1]],[[0,1],[1,1],[1,0]]];
+const WT=[2,4,4,5,5,3,3,1.5,1.5,5,3,3,1,3,3,3,3,2,2,2,2,2.5,2.5,2.5,2.5,2,2,2,2];
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function canPlace(g,sh,r,c){for(let i=0;i<sh.length;i++)for(let j=0;j<sh[0].length;j++)if(sh[i][j]){const y=r+i,x=c+j;if(y<0||x<0||y>=9||x>=9||g[y*9+x])return false}return true}
+function anyFit(g,sh){for(let r=0;r<=9-sh.length;r++)for(let c=0;c<=9-sh[0].length;c++)if(canPlace(g,sh,r,c))return true;return false}
+function place(g,sh,r,c,col){let n=0;for(let i=0;i<sh.length;i++)for(let j=0;j<sh[0].length;j++)if(sh[i][j]){g[(r+i)*9+c+j]=col;n++}return n}
+function fullLines(g){const rows=[],cols=[],boxes=[];for(let i=0;i<9;i++){let a=true,b=true,d=true;for(let k=0;k<9;k++){if(!g[i*9+k])a=false;if(!g[k*9+i])b=false;if(!g[((Math.floor(i/3)*3+Math.floor(k/3))*9)+(i%3)*3+k%3])d=false}if(a)rows.push(i);if(b)cols.push(i);if(d)boxes.push(i)}return{rows,cols,boxes}}
+function clearLines(g,f){const cells=new Set();f.rows.forEach(r=>{for(let k=0;k<9;k++)cells.add(r*9+k)});f.cols.forEach(c=>{for(let k=0;k<9;k++)cells.add(k*9+c)});f.boxes.forEach(b=>{for(let k=0;k<9;k++)cells.add((Math.floor(b/3)*3+Math.floor(k/3))*9+(b%3)*3+k%3)});const out=[...cells];out.forEach(i=>g[i]=0);return out}
+function pickShape(rnd){let t=WT.reduce((a,b)=>a+b,0)*rnd(),i=0;for(;i<SH.length-1;i++){t-=WT[i];if(t<=0)break}return i}
+function newSet(g,rnd,score){for(let tries=0;tries<50;tries++){const s=[0,1,2].map(()=>({id:pickShape(rnd),col:1+Math.floor(rnd()*6)}));if(s.some(p=>anyFit(g,SH[p.id])))return s}return [0,1,2].map(()=>({id:0,col:1}))}
+function isOver(g,pieces){return pieces.every(p=>!p||!anyFit(g,SH[p.id]))}
+//#/LOGIC
+const $=id=>document.getElementById(id);const cv=$('cv'),ctx=cv.getContext('2d');
+const COL=[null,'#ff6b6b','#ffb938','#2ec4b6','#9b6bff','#8bd450','#4aa8ff'];
+let G=new Array(81).fill(0),P=[null,null,null],score=0,best=PF.get('best',0),combo=0,over=false,W=0,Hh=0,cs=0,m=0,bx=0,by=0,dpr=1,drag=null,fx=[],pops=[],pl=[],shake=0,t0=0,started=false,coolDown=0;
+function layout(){W=Math.min($('app').clientWidth-20,480);dpr=Math.min(2,window.devicePixelRatio||1);m=W*.02;cs=(W-m*2)/9;bx=m;by=m;Hh=Math.round(m*2+cs*9+cs*3.6);cv.style.height=Hh+'px';cv.width=Math.round(W*dpr);cv.height=Math.round(Hh*dpr)}
+function trayPos(i){const sh=SH[P[i].id],h=sh.length,w=sh[0].length;const sc=Math.min(.62,(W/3*.86)/(w*cs),(cs*3.0)/(h*cs));const z=cs*sc;const cx=W/3*(i+.5),cy=by+cs*9+m+cs*1.8;return{z,x:cx-w*z/2,y:cy-h*z/2}}
+function gem(x,y,z,col,a){const r=z*.2;ctx.globalAlpha=a===undefined?1:a;ctx.fillStyle=col;ctx.beginPath();ctx.roundRect(x+1,y+1,z-2,z-2,r);ctx.fill();const g=ctx.createLinearGradient(x,y,x,y+z);g.addColorStop(0,'rgba(255,255,255,.45)');g.addColorStop(.5,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(0,0,0,.25)');ctx.fillStyle=g;ctx.beginPath();ctx.roundRect(x+1,y+1,z-2,z-2,r);ctx.fill();ctx.fillStyle='rgba(255,255,255,.5)';ctx.beginPath();ctx.roundRect(x+z*.18,y+z*.14,z*.36,z*.12,z*.06);ctx.fill();ctx.globalAlpha=1}
+function shapeDraw(sh,x,y,z,col,a){for(let i=0;i<sh.length;i++)for(let j=0;j<sh[0].length;j++)if(sh[i][j])gem(x+j*z,y+i*z,z,COL[col],a)}
+function targetCell(){if(!drag)return null;const sh=SH[P[drag.i].id];const c=Math.round((drag.x-bx)/cs),r=Math.round((drag.y-by)/cs);return {r,c,ok:canPlace(G,sh,r,c)}}
+function render(ts){requestAnimationFrame(render);t0=ts;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,Hh);
+ ctx.save();if(shake>0){ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.88;if(shake<.3)shake=0}
+ const bg=ctx.createLinearGradient(0,0,0,Hh);bg.addColorStop(0,'#2a2250');bg.addColorStop(1,'#1a1535');ctx.fillStyle=bg;ctx.beginPath();ctx.roundRect(0,0,W,Hh,18);ctx.fill();
+ ctx.fillStyle='rgba(0,0,0,.28)';ctx.beginPath();ctx.roundRect(bx-4,by-4,cs*9+8,cs*9+8,12);ctx.fill();
+ for(let r=0;r<9;r++)for(let c=0;c<9;c++){const alt=((Math.floor(r/3)+Math.floor(c/3))%2);ctx.fillStyle=alt?'rgba(255,255,255,.10)':'rgba(255,255,255,.04)';ctx.beginPath();ctx.roundRect(bx+c*cs+1.5,by+r*cs+1.5,cs-3,cs-3,cs*.14);ctx.fill()}
+ const tc=targetCell();let hl=new Set();
+ if(tc&&tc.ok){const sh=SH[P[drag.i].id];const g2=G.slice();place(g2,sh,tc.r,tc.c,P[drag.i].col);const f=fullLines(g2);clearLines(g2,f).forEach(i=>hl.add(i));
+  for(let i=0;i<sh.length;i++)for(let j=0;j<sh[0].length;j++)if(sh[i][j])gem(bx+(tc.c+j)*cs,by+(tc.r+i)*cs,cs,COL[P[drag.i].col],.38)}
+ for(let i=0;i<81;i++){if(!G[i])continue;const r=Math.floor(i/9),c=i%9;let a=1,z=cs,ox=0;const pp=pl[i];if(pp){const k=Math.min(1,(ts-pp)/180);z=cs*(0.7+0.3*(1-Math.pow(1-k,3))+(k<1?Math.sin(k*3.14)*.1:0));ox=(cs-z)/2;if(k>=1)pl[i]=0}
+  gem(bx+c*cs+ox,by+r*cs+ox,z,COL[G[i]]);if(hl.has(i)){ctx.fillStyle='rgba(255,255,255,'+(.25+.2*Math.sin(ts*.02))+')';ctx.beginPath();ctx.roundRect(bx+c*cs+1,by+r*cs+1,cs-2,cs-2,cs*.18);ctx.fill()}}
+ // tray
+ ctx.fillStyle='rgba(0,0,0,.22)';ctx.beginPath();ctx.roundRect(m,by+cs*9+m*.5,W-m*2,cs*3.4,14);ctx.fill();
+ for(let i=0;i<3;i++){if(!P[i]||(drag&&drag.i===i))continue;const t=trayPos(i);const bob=Math.sin(ts*.003+i*2)*1.5;const ok=anyFit(G,SH[P[i].id]);shapeDraw(SH[P[i].id],t.x,t.y+bob,t.z,P[i].col,ok?1:.35)}
+ if(drag){const sh=SH[P[drag.i].id];shapeDraw(sh,drag.x,drag.y,cs,P[drag.i].col,.96)}
+ for(let k=fx.length-1;k>=0;k--){const q=fx[k];q.x+=q.vx;q.y+=q.vy;q.vy+=.3;q.l--;if(q.l<=0){fx.splice(k,1);continue}ctx.globalAlpha=q.l/q.m;ctx.fillStyle=q.c;ctx.fillRect(q.x,q.y,q.z,q.z);ctx.globalAlpha=1}
+ for(let k=pops.length-1;k>=0;k--){const q=pops[k];q.y-=.9;q.l--;if(q.l<=0){pops.splice(k,1);continue}ctx.globalAlpha=Math.min(1,q.l/20);ctx.font='900 '+q.s+'px system-ui,sans-serif';ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='#2a1450';ctx.strokeText(q.t,q.x,q.y);ctx.fillStyle=q.c;ctx.fillText(q.t,q.x,q.y);ctx.globalAlpha=1}
+ ctx.restore()}
+function pop(t,x,y,s,c){pops.push({t,x,y,s,c:c||'#ffe066',l:50})}
+function burst(i){const r=Math.floor(i/9),c=i%9;const col=COL[Math.max(1,G[i]||1)];for(let k=0;k<5;k++){const a=Math.random()*7,v=1.5+Math.random()*3;fx.push({x:bx+(c+.5)*cs,y:by+(r+.5)*cs,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,l:30,m:30,c:Math.random()<.3?'#fff':col,z:2+Math.random()*cs*.12})}}
+function ui(){$('sc').textContent=score;$('bs').textContent=best;$('cb').textContent='x'+combo}
+function deal(){P=newSet(G,Math.random,score)}
+function start(){G=new Array(81).fill(0);pl=[];score=0;combo=0;over=false;fx=[];pops=[];deal();ui();['startov','endov'].forEach(i=>$(i).classList.add('hide'));PF.tone(520,.08,'triangle')}
+function finishPlace(i,r,c){const p=P[i],sh=SH[p.id];const n=place(G,sh,r,c,p.col);const now=performance.now();for(let a=0;a<sh.length;a++)for(let b=0;b<sh[0].length;b++)if(sh[a][b])pl[(r+a)*9+c+b]=now;
+ P[i]=null;score+=n;const f=fullLines(G);const cnt=f.rows.length+f.cols.length+f.boxes.length;PF.tone(300+n*30,.08,'triangle',.1);
+ if(cnt){combo++;const cells=clearLines2(f);const gain=cnt*cnt*10+(combo-1)*10;score+=gain;shake=Math.min(14,4+cnt*3);
+  pop('+'+gain,W/2,by+cs*4.5,Math.min(48,26+cnt*6));if(combo>1)pop('Combo x'+combo+'!',W/2,by+cs*3.4,28,'#7df9c6');if(cnt>=3)pop(cnt>=4?'INCREDIBLE!':'Wow!',W/2,by+cs*2.4,34,'#ff9ecf');
+  for(let k=0;k<Math.min(cnt+1,5);k++)PF.tone(500+k*120+combo*30,.18,'sine',.1,k*.06)}
+ else combo=0;
+ if(P.every(x=>!x))deal();
+ if(score>best){best=score;PF.set('best',best)}ui();
+ if(isOver(G,P)){over=true;setTimeout(()=>{$('et').textContent='Score '+score+(score>=best&&score>0?' – new best!':'  ·  Best '+best);PF.tone(200,.5,'sawtooth',.06);$('endov').classList.remove('hide')},600)}}
+function clearLines2(f){const cells=clearLines2raw(f);return cells}
+function clearLines2raw(f){const set=new Set();f.rows.forEach(r=>{for(let k=0;k<9;k++)set.add(r*9+k)});f.cols.forEach(c=>{for(let k=0;k<9;k++)set.add(k*9+c)});f.boxes.forEach(b=>{for(let k=0;k<9;k++)set.add((Math.floor(b/3)*3+Math.floor(k/3))*9+(b%3)*3+k%3)});set.forEach(i=>{burst(i);G[i]=0});return[...set]}
+function pt(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*(W/r.width),y:(e.clientY-r.top)*(W/r.width)}}
+cv.addEventListener('pointerdown',e=>{if(over||!started)return;e.preventDefault();const p=pt(e);
+ for(let i=0;i<3;i++){if(!P[i])continue;const t=trayPos(i),sh=SH[P[i].id];const slotX=W/3*i;if(p.x>=slotX&&p.x<slotX+W/3&&p.y>by+cs*9){const lift=e.pointerType==='mouse'?cs*.6:cs*1.8;drag={i,w:sh[0].length,h:sh.length,lift,x:p.x-sh[0].length*cs/2,y:p.y-sh.length*cs/2-lift};try{cv.setPointerCapture(e.pointerId)}catch(_){}PF.tone(620,.04,'sine',.06);break}}});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const p=pt(e);drag.x=p.x-drag.w*cs/2;drag.y=p.y-drag.h*cs/2-drag.lift});
+function drop(){if(!drag)return;const tc=targetCell();const i=drag.i;drag=null;if(tc&&tc.ok)finishPlace(i,tc.r,tc.c);else PF.tone(180,.08,'sawtooth',.05)}
+cv.addEventListener('pointerup',drop);cv.addEventListener('pointercancel',()=>{drag=null});
+$('play').onclick=()=>{started=true;start()};$('again').onclick=start;$('new').onclick=()=>{started=true;start()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)drag=null});
+window.addEventListener('resize',layout);layout();deal();ui();requestAnimationFrame(render);
+
+</script>
+</body></html>
