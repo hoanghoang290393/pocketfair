@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" data-slug="word-search-puzzle-seekmint"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Seekmint – Free Online Word Search Puzzle, Printable, No Download</title>
+<meta name="description" content="Seekmint is a free word search puzzle with themed packs. Drag to find words in 8 directions, or print a clean sheet with an answer key. No sign-up.">
+<link rel="canonical" href="https://hoanghoang290393.github.io/pocketfair/word-search-puzzle-seekmint/">
+<meta property="og:title" content="Seekmint – Free Online Word Search Puzzle, Printable, No Download"><meta property="og:description" content="Themed word search packs you can play on screen or print with an answer key. Free, no sign-up."><meta property="og:type" content="website"><meta property="og:url" content="https://hoanghoang290393.github.io/pocketfair/word-search-puzzle-seekmint/"><meta property="og:image" content="https://hoanghoang290393.github.io/pocketfair/word-search-puzzle-seekmint/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#b98d5b">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Seekmint","genre":"Word","gamePlatform":"Web browser","applicationCategory":"Game","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/json" id="pf-meta">{"name":"Seekmint","slug":"word-search-puzzle-seekmint","genre":"Word","ages":"all ages","blurb":"Themed word search to play on screen or print with an answer key.","emoji":"🔍","color":"#2ec4a0"}</script>
+<style>
+:root{--bg:#0f3d34;--ink:#eafff6;--dim:#a6dccb;--ac:#2ec4a0;--acd:#14806a;--hot:#ffd23f;--card1:#1b6b58;--card2:#12503f;--maxw:900px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font:16px/1.55 "Avenir Next Rounded","SF Pro Rounded","Trebuchet MS",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+body{padding-bottom:env(safe-area-inset-bottom)}
+#top{height:52px;display:flex;align-items:center;gap:6px;padding:env(safe-area-inset-top) 10px 0;max-width:var(--maxw);margin:0 auto}
+#top a{color:var(--dim);font-size:13px;text-decoration:none;white-space:nowrap;min-height:44px;display:flex;align-items:center;font-weight:700}
+#top h1{flex:1;font:800 19px "Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.5px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.ib{min-width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:18px;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center}
+.ib:active{background:rgba(255,255,255,.3)}
+.ib:focus-visible,.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.btn{font:800 20px "Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;color:var(--btnink,#fff);background:var(--ac);border:0;border-radius:999px;padding:12px 34px;min-height:54px;cursor:pointer;box-shadow:0 6px 0 var(--acd),0 12px 22px rgba(0,0,0,.3);transition:transform .08s,box-shadow .08s;letter-spacing:.5px;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--acd),0 4px 10px rgba(0,0,0,.3)}
+.btn.sec{background:rgba(255,255,255,.16);box-shadow:0 5px 0 rgba(0,0,0,.25);font-size:16px;padding:8px 22px;min-height:46px}
+.btn.sec:active{box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.stage{position:relative;margin:0 auto;width:min(100%,var(--maxw));overflow:hidden;border-radius:18px;user-select:none;-webkit-user-select:none;touch-action:none}
+.ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(8,6,30,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:5;padding:14px;text-align:center}
+.ov.hide{display:none}
+.card{background:linear-gradient(180deg,var(--card1),var(--card2));border:2px solid rgba(255,255,255,.18);border-radius:26px;padding:22px 22px 24px;max-width:430px;width:100%;box-shadow:0 18px 50px rgba(0,0,0,.45);animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+.card h2{font:900 34px/1.1 "Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35);margin-bottom:6px}
+.card p{color:var(--dim);margin:6px 0 14px;font-size:15px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 16px}
+.stats div{background:rgba(0,0,0,.25);border-radius:14px;padding:8px 6px}
+.stats b{display:block;font:900 24px "Arial Rounded MT Bold","Trebuchet MS",sans-serif;color:#fff}
+.stats span{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;font-weight:700}
+#how{max-width:760px;margin:26px auto 0;padding:0 18px 40px;color:var(--dim)}
+#how h2{color:#fff;font-size:22px;margin-bottom:8px}
+#how p{margin-bottom:10px}
+.badge{display:inline-block;background:var(--hot);color:#2a1200;font-weight:900;border-radius:999px;padding:3px 12px;font-size:13px;margin:2px 0 6px;letter-spacing:1px}
+@media (prefers-reduced-motion:reduce){.card{animation:none}}
+
+body{background:radial-gradient(800px 500px at 20% -100px,#1d7a64 0,transparent 70%),var(--bg);min-height:100vh}
+#app{max-width:var(--maxw);margin:0 auto;padding:0 12px}
+#packs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x}
+#packs::-webkit-scrollbar{display:none}
+#packs button{flex:none;min-height:44px;border-radius:999px;border:2px solid rgba(255,255,255,.2);background:rgba(0,0,0,.2);color:var(--ink);font:800 14px "Arial Rounded MT Bold","Trebuchet MS",sans-serif;padding:0 14px;cursor:pointer;white-space:nowrap}
+#packs button.on{background:var(--ac);border-color:#fff;color:#04281f;box-shadow:0 3px 0 var(--acd)}
+#ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+#diff{display:flex;background:rgba(0,0,0,.28);border-radius:999px;padding:3px}
+#diff button{min-height:44px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--dim);font:800 14px "Arial Rounded MT Bold","Trebuchet MS",sans-serif;cursor:pointer}
+#diff button.on{background:var(--hot);color:#3a2a00}
+#ctl .sp{flex:1}
+#ctl .btn{font-size:15px;padding:6px 16px;min-height:44px}
+#main{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
+@media(min-width:820px){#main{grid-template-columns:minmax(0,560px) 1fr}}
+#board{position:relative}
+#bw{position:relative;width:min(100%,560px);aspect-ratio:1;margin:0 auto;border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.4);touch-action:none;user-select:none;-webkit-user-select:none}
+#cv{width:100%;height:100%;display:block;border-radius:18px;cursor:crosshair}
+#side{display:flex;flex-direction:column;gap:10px}
+#st{display:flex;gap:8px;font:800 15px "Arial Rounded MT Bold","Trebuchet MS",sans-serif}
+#st span{flex:1;background:rgba(0,0,0,.25);border-radius:14px;padding:8px 10px;text-align:center;color:#fff}
+#st small{display:block;font:700 11px "Trebuchet MS",sans-serif;color:var(--dim);letter-spacing:1px;text-transform:uppercase}
+#wl{display:flex;flex-wrap:wrap;gap:7px}
+#wl span{background:#f4fff9;color:#0f3d34;border-radius:10px;padding:5px 12px;font:800 15px "Trebuchet MS",sans-serif;text-transform:uppercase;letter-spacing:.5px;box-shadow:0 3px 0 #9fd6c3;transition:all .25s}
+#wl span.f{background:rgba(255,255,255,.12);color:rgba(234,255,246,.5);text-decoration:line-through;box-shadow:none;transform:scale(.94)}
+#toastw{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(80px);background:#fff;color:#0f3d34;font-weight:800;border-radius:999px;padding:10px 20px;transition:transform .25s;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+#toastw.on{transform:translateX(-50%)}
+#win{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:rgba(5,30,24,.6);backdrop-filter:blur(3px);padding:14px}
+.hide{display:none!important}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
+/* print sheet */
+#sheet{position:fixed;inset:0;z-index:100;overflow:auto;background:#cfe3db;color:#111;font-family:"Trebuchet MS","Avenir Next",system-ui,sans-serif}
+#sheet .bar{position:sticky;top:0;z-index:2;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;padding:10px;background:#0f3d34;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#sheet .bar .btn{font-size:14px;padding:6px 16px;min-height:44px}
+.paper{background:#fff;width:min(100% - 24px,780px);margin:16px auto;padding:clamp(14px,4vw,40px);border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.paper h1{font:900 clamp(22px,5vw,34px) "Arial Rounded MT Bold","Trebuchet MS",sans-serif;color:#0f3d34;text-align:center;margin:0 0 4px}
+.paper .sub{text-align:center;color:#444;font-size:14px;margin-bottom:12px}
+.paper .nm{display:flex;justify-content:space-between;font-size:14px;color:#333;margin-bottom:10px;gap:12px}
+.paper .nm span{display:flex;flex:1;gap:6px;align-items:flex-end}.paper .nm i{flex:1;border-bottom:1.5px solid #333;max-width:260px;display:inline-block;height:1em}
+table.g{border-collapse:collapse;margin:0 auto;--cs:calc((min(100vw,780px) - 64px)/var(--n))}
+table.g td{width:var(--cs);height:var(--cs);text-align:center;vertical-align:middle;font:700 calc(var(--cs)*.6) "Trebuchet MS","Arial Rounded MT Bold",sans-serif;color:#111;border:1px solid #cfd8d4;padding:0;text-transform:uppercase}
+table.g td.sol{background:#ffd54a;border-radius:50%;font-weight:900;border-color:#ffd54a}
+.paper .pwl{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 12px;margin-top:14px;font-size:clamp(13px,2.6vw,16px);text-transform:uppercase;letter-spacing:.5px}
+.paper .pwl span:before{content:"";display:inline-block;width:.8em;height:.8em;border:1.5px solid #111;margin-right:7px;border-radius:2px;vertical-align:-1px}
+.paper .ft{text-align:center;color:#777;font-size:11px;margin-top:14px}
+@page{margin:12mm}
+@media print{
+ html,body{background:#fff!important}
+ body>*:not(#sheet){display:none!important}
+ #sheet{position:static!important;overflow:visible!important;background:#fff!important}
+ #sheet .bar{display:none!important}
+ .paper{width:auto!important;margin:0!important;padding:0!important;box-shadow:none!important;border-radius:0!important;page-break-after:always;break-after:page}
+ .paper.last{page-break-after:auto;break-after:auto}
+ #sheet[data-print=puz] .paper.key{display:none!important}
+ table.g{--cs:calc(168mm/var(--n))}
+ table.g td{border-color:#999}
+ table.g td.sol{background:#ddd!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .paper h1{font-size:26pt}
+}
+section a,footer a{display:inline-block;padding:13px 6px}
+/*p6 skin: pencil on mint graph paper (screen only; print sheet untouched)*/
+:root{--bg:#b98d5b;--ink:#2f3b38;--dim:#5a6a64;--ac:#ffd36e;--acd:#c28f10;--btnink:#2f3b38;--hot:#ffd36e;--card1:#fff3a6;--card2:#fff3a6;--hf:"Noteworthy","Bradley Hand","Marker Felt","Chalkboard SE","Comic Sans MS",cursive;--wob:255px 15px 225px 15px/15px 225px 15px 255px}
+html,body{background-color:#b98d5b;color:#2f3b38;font-family:var(--hf);font-weight:700}
+body{background-image:repeating-linear-gradient(97deg,rgba(90,60,25,.07) 0 2px,transparent 2px 7px),radial-gradient(900px 600px at 30% -100px,rgba(255,236,190,.35),transparent 70%),linear-gradient(#c4a077,#a98250)}
+#top a{color:#4a3418;font-family:var(--hf);font-size:16px}
+#top h1{font:700 30px var(--hf);color:#2f3b38;text-shadow:none;text-decoration:underline wavy #e0475a;text-underline-offset:5px;text-decoration-thickness:2px;transform:rotate(-1.5deg)}
+.ib{border-radius:var(--wob);border:2.5px solid #2f3b38;background:#f6fbf4;color:#2f3b38}
+.ib:active{background:#ffd36e}
+#packs button{background:#fff3a6;color:#2f3b38;border:0;border-radius:3px 3px 10px 10px;box-shadow:2px 3px 0 rgba(60,35,10,.35);font:700 19px var(--hf);transform:rotate(-1deg)}
+#packs button:nth-child(even){background:#c7f0dc;transform:rotate(1deg)}
+#packs button.on{background:#ffd36e;box-shadow:2px 3px 0 rgba(60,35,10,.5),inset 0 -4px 0 #e0475a;border:0}
+#diff{background:#f6fbf4;border:2.5px solid #2f3b38;border-radius:var(--wob)}
+#diff button{font:700 19px var(--hf);color:#5a6a64;border-radius:var(--wob)}
+#diff button.on{background:#ffd36e;color:#2f3b38}
+.btn{font:700 24px var(--hf);color:#2f3b38;background:#ffd36e;border:3px solid #2f3b38;border-radius:var(--wob);box-shadow:3px 4px 0 rgba(60,35,10,.55);text-shadow:none;letter-spacing:0}
+.btn:active{transform:translate(3px,4px);box-shadow:0 0 0 rgba(60,35,10,.55)}
+.btn.sec{background:#f6fbf4;font-size:20px}
+#ctl .btn{font-size:20px}
+#bw{border-radius:3px;box-shadow:4px 8px 0 rgba(60,35,10,.35);transform:rotate(-.5deg);background:#f6fbf4}
+#bw:before{content:"";position:absolute;left:50%;top:-24px;width:100px;height:24px;margin-left:-50px;background:rgba(255,226,120,.8);transform:rotate(-2deg);z-index:2;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+#cv{border-radius:3px}
+#st{font:700 20px var(--hf)}
+#st span{background:#fff3a6;border-radius:2px;box-shadow:2px 3px 0 rgba(60,35,10,.35);color:#2f3b38;transform:rotate(-1deg)}
+#st span+span{background:#c7f0dc;transform:rotate(1.2deg)}
+#st small{font:700 14px var(--hf);letter-spacing:0;text-transform:none;color:#5a6a64}
+#wl span{background:transparent;color:#2f3b38;border-radius:0;box-shadow:none;font:700 22px var(--hf);text-transform:lowercase;padding:2px 8px 2px 4px;letter-spacing:0}
+#wl span:before{content:"";display:inline-block;width:.75em;height:.75em;border:2.2px solid #2f3b38;margin-right:7px;border-radius:2px;vertical-align:-1px}
+#wl span.f{background:transparent;color:rgba(47,59,56,.5);text-decoration:line-through;text-decoration-color:#e0475a;text-decoration-thickness:3px;transform:none}
+#wl span.f:before{background:linear-gradient(135deg,transparent 40%,#e0475a 40% 55%,transparent 55%)}
+#toastw{background:#fff3a6;color:#2f3b38;font-family:var(--hf);font-size:18px;border-radius:3px;box-shadow:3px 4px 0 rgba(60,35,10,.4)}
+#win{background:rgba(90,60,25,.55);backdrop-filter:blur(2px)}
+#win .card{background:repeating-linear-gradient(#fff3a6 0 29px,#e8d680 29px 31px);border:0;border-radius:2px;box-shadow:6px 9px 0 rgba(60,35,10,.4);transform:rotate(-1deg);animation:none;color:#2f3b38}
+#win .card h2{font:700 44px/1.05 var(--hf);color:#2f3b38;text-shadow:none;background:linear-gradient(transparent 62%,#ffa8b4 62%);display:inline-block}
+.stats div{background:#f6fbf4;border:2px solid #2f3b38;border-radius:var(--wob)}
+.stats b{font:700 30px var(--hf);color:#2f3b38}
+.stats span{font:700 16px var(--hf);text-transform:none;letter-spacing:0;color:#5a6a64}
+.badge{background:#e0475a;color:#fff;border-radius:3px;font:700 18px var(--hf);transform:rotate(-3deg);letter-spacing:0}
+#how{background:rgba(246,251,244,.9);border:2px solid #2f3b38;border-radius:var(--wob);color:#2f3b38;padding:14px 20px 8px;font-family:var(--hf);font-size:18px;margin-top:30px;margin-bottom:30px}
+#how h2{font:700 30px var(--hf);color:#2f3b38;background:linear-gradient(transparent 62%,#ffd36e 62%);display:inline-block}
+</style></head><body>
+<div id="top"><a href="../">← Pocketfair</a><h1>Seekmint</h1><button class="ib" id="mute"></button></div>
+<div id="app">
+ <div id="packs" role="tablist" aria-label="Word packs"></div>
+ <div id="ctl"><div id="diff"><button data-d="0">Easy</button><button data-d="1">Medium</button><button data-d="2">Hard</button></div><span class="sp"></span><button class="btn sec" id="bHint" aria-label="Show a hint">💡 Hint</button><button class="btn sec" id="bPrint" aria-label="Print this puzzle">🖨 Print</button><button class="btn" id="bNew">New puzzle</button></div>
+ <div id="main">
+  <div id="board"><div id="bw"><canvas id="cv"></canvas></div></div>
+  <div id="side"><div id="st"><span><small>Time</small><b id="tm">0:00</b></span><span><small>Found</small><b id="fc">0/0</b></span></div><div id="wl"></div></div>
+ </div>
+</div>
+<section id="how"><h2>How to play Seekmint</h2>
+<p>Pick a themed pack such as Animals, Space or Food, choose Easy, Medium or Hard, and find every word on the list. Press on the first letter and drag in a straight line, sideways, up, down or diagonally, forwards or backwards on Hard. Let go and the word lights up if it is on the list.</p>
+<p>Stuck? The Hint button circles the first letter of a hidden word. Easy puzzles only run right and down, Medium adds diagonals, and Hard hides words in all 8 directions on a bigger grid. Each new puzzle is freshly generated, so you can keep going forever.</p>
+<p>Want paper? Press Print to get a clean one-page sheet with a word list and checkboxes, plus an answer key page, ready for the classroom, a long car ride or a rainy afternoon.</p></section>
+<!--PF-MORE--><style>.pfm{max-width:940px;margin:28px auto;padding:16px 0 12px;border-radius:24px;background:linear-gradient(160deg,#4a1fa8,#2a1272);border:3px solid #ffffff44;box-shadow:0 6px 0 #0004,0 12px 24px #0004;color:#fff;font:15px/1.4 system-ui,sans-serif;overflow:hidden}.pfm h3{margin:0 16px 4px;font:900 1.2rem/1.2 ui-rounded,'SF Pro Rounded','Arial Rounded MT Bold','Trebuchet MS',system-ui,sans-serif;text-shadow:0 2px 0 #1a0b4d}.pfm .r{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:12px 16px 14px;scroll-snap-type:x proximity}.pfm .r::-webkit-scrollbar{display:none}.pfm a.c{flex:0 0 132px;scroll-snap-align:start;text-decoration:none;color:#fff;transition:transform .18s}.pfm a.c:hover{transform:translateY(-4px)}.pfm a.c:active{transform:scale(.95)}.pfm .i{display:block;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:2.5px solid #ffffff55;box-shadow:0 4px 0 #0004}.pfm .i img{display:block;width:100%;height:100%;object-fit:cover}.pfm .i span{display:flex;align-items:center;justify-content:center;height:100%;font-size:2.4rem}.pfm .n{display:block;margin-top:5px;font:800 .8rem/1.15 ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pfm .g{display:inline-block;margin:0 16px;padding:11px 22px;border-radius:15px;text-decoration:none;font:900 .95rem ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif;color:#4a2300;background:linear-gradient(#fff08a,#ffc21a 55%,#ff9d00);box-shadow:inset 0 2px 0 #fffc,0 4px 0 #b45f00}.pfm .g:active{transform:translateY(3px);box-shadow:0 1px 0 #b45f00}</style><section class="pfm"><h3>🎮 More free games</h3><div class="r"><a class="c" href="../word-scramble-jumblejar/"><span class="i"><img src="../word-scramble-jumblejar/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Jumblejar</span></a><a class="c" href="../typing-game-keyrain/"><span class="i"><img src="../typing-game-keyrain/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Keyrain</span></a><a class="c" href="../word-finder-game-tilehunt/"><span class="i"><img src="../word-finder-game-tilehunt/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Tilehunt</span></a><a class="c" href="../drift-racing-game-skidloop/"><span class="i"><img src="../drift-racing-game-skidloop/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Skidloop</span></a><a class="c" href="../boat-racing-game-wakedash/"><span class="i"><img src="../boat-racing-game-wakedash/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Wakedash</span></a><a class="c" href="../jet-shooter-game-skyfox/"><span class="i"><img src="../jet-shooter-game-skyfox/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Skyfox Strike</span></a><a class="c" href="../grappling-hook-game-hookhollow/"><span class="i"><img src="../grappling-hook-game-hookhollow/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Hookhollow</span></a><a class="c" href="../hearts-card-game-velvethearts/"><span class="i"><img src="../hearts-card-game-velvethearts/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Velvet Hearts</span></a><a class="c" href="../honeycomb-drop/"><span class="i"><img src="../honeycomb-drop/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Honeycomb Drop</span></a><a class="c" href="../sea-battle-game-reefstrike/"><span class="i"><img src="../sea-battle-game-reefstrike/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Reefstrike</span></a></div><a class="g" href="../">▶ All 93 games</a></section><!--/PF-MORE-->
+<div id="win" class="hide"></div>
+<div id="sheet" class="hide" data-print="both">
+ <div class="bar"><button class="btn" id="shPrint">🖨 Print puzzle + key</button><button class="btn sec" id="shPrint1">Puzzle only</button><button class="btn sec" id="shNew">New layout</button><button class="btn sec" id="shClose">Close</button></div>
+ <div class="paper"><h1 id="pt"></h1><div class="sub" id="psub"></div><div class="nm"><span>Name: <i></i></span><span>Date: <i></i></span></div><table class="g" id="pg"></table><div class="pwl" id="pwl"></div><div class="ft">Free puzzles at hoanghoang290393.github.io/pocketfair</div></div>
+ <div class="paper key last"><h1>Answer key</h1><div class="sub" id="ksub"></div><table class="g" id="pk"></table><div class="ft">Free puzzles at hoanghoang290393.github.io/pocketfair</div></div>
+</div>
+<canvas id="fx"></canvas><div id="toastw" role="status"></div>
+<script>
+const $=s=>document.querySelector(s);
+const PFK='pf-word-search-puzzle-seekmint-';
+function lsGet(k,d){try{const v=localStorage.getItem(PFK+k);return v===null?d:v}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(PFK+k,String(v))}catch(e){}}
+const SFX=(()=>{
+ let ac=null,master=null,nb=null,muted=lsGet('mute','0')==='1';
+ function init(){if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.55;master.connect(ac.destination);
+  nb=ac.createBuffer(1,ac.sampleRate*.6,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}catch(e){ac=null}}
+  if(ac&&ac.state==='suspended'&&ac.resume)ac.resume();return ac}
+ function tone(f,d,o){if(muted||!init())return;o=o||{};const t=ac.currentTime+(o.at||0),os=ac.createOscillator(),g=ac.createGain();
+  os.type=o.type||'sine';os.frequency.setValueAtTime(f,t);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t+d);
+  const v=o.vol||.2;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  os.connect(g);g.connect(master);os.start(t);os.stop(t+d+.03)}
+ function noise(d,o){if(muted||!init())return;o=o||{};const t=ac.currentTime+(o.at||0),s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
+  s.buffer=nb;f.type=o.ft||'lowpass';f.frequency.setValueAtTime(o.f||1200,t);if(o.to)f.frequency.exponentialRampToValueAtTime(o.to,t+d);
+  g.gain.setValueAtTime(o.vol||.2,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);g.connect(master);s.start(t);s.stop(t+d+.02)}
+ return{tone,noise,init,get muted(){return muted},setMuted(m){muted=m;lsSet('mute',m?'1':'0')}}
+})();
+function setupMute(){const b=$('#mute');const sync=()=>{b.textContent=SFX.muted?'\u{1F507}':'\u{1F50A}';b.setAttribute('aria-label',SFX.muted?'Unmute sound':'Mute sound')};
+ sync();b.addEventListener('click',()=>{SFX.setMuted(!SFX.muted);sync();if(!SFX.muted)SFX.tone(660,.1,{type:'triangle'})});
+ addEventListener('pointerdown',()=>SFX.init(),{once:true});addEventListener('keydown',()=>SFX.init(),{once:true})}
+function fit(cv,cb){const ctx=cv.getContext('2d');function rs(){const r=cv.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2),w=Math.max(10,r.width),h=Math.max(10,r.height);
+  cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);cb(w,h,dpr)}
+ if(window.ResizeObserver)new ResizeObserver(rs).observe(cv);else addEventListener('resize',rs);rs();return ctx}
+function rr(c,x,y,w,h,r){r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(a,rnd){for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a}
+/* particle pool */
+const PN=260,P=[];for(let i=0;i<PN;i++)P.push({on:0,x:0,y:0,vx:0,vy:0,l:0,m:1,s:4,c:'#fff',g:0,k:0,r:0,vr:0});
+let pI=0;
+function emit(x,y,n,o){o=o||{};for(let i=0;i<n;i++){const p=P[pI=(pI+1)%PN],a=Math.random()*6.283,sp=(o.sp||160)*(.35+Math.random()*.65);p.on=1;p.x=x;p.y=y;p.vx=Math.cos(a)*sp+(o.vx||0);p.vy=Math.sin(a)*sp+(o.vy||0)-(o.up||0);p.l=p.m=(o.life||.7)*(.6+Math.random()*.6);
+  p.s=(o.size||5)*(.6+Math.random()*.8);p.c=o.cols?o.cols[(Math.random()*o.cols.length)|0]:(o.col||'#fff');p.g=o.g===undefined?380:o.g;p.k=o.kind||0;p.r=Math.random()*6.28;p.vr=(Math.random()-.5)*14}}
+function updP(dt){for(let i=0;i<PN;i++){const p=P[i];if(!p.on)continue;p.l-=dt;if(p.l<=0){p.on=0;continue}p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt}}
+function drawP(c,m){for(let i=0;i<PN;i++){const p=P[i];if(!p.on)continue;if(m===1&&p.k!==1)continue;if(m===2&&p.k===1)continue;const a=Math.min(1,p.l/p.m*1.6);c.globalAlpha=a;c.fillStyle=p.c;
+  if(p.k===1){c.save();c.translate(p.x,p.y);c.rotate(p.r);c.fillRect(-p.s,-p.s*.5,p.s*2,p.s);c.restore()}
+  else if(p.k===2){c.beginPath();c.arc(p.x,p.y,p.s*(.4+a*.6),0,6.283);c.fill()}
+  else{c.beginPath();c.arc(p.x,p.y,p.s*a+.5,0,6.283);c.fill()}}c.globalAlpha=1}
+function confetti(w,h,n){const cols=['#ff5e7e','#ffd84d','#4de1ff','#8dff7a','#c18bff','#ff9a3c'];for(let i=0;i<n;i++)emit(Math.random()*w,-10-Math.random()*60,1,{cols,kind:1,sp:60,vy:120+Math.random()*120,g:140,life:2.6,size:5})}
+/* floating text */
+const FT=[];function floatText(x,y,s,col,size){FT.push({x,y,s,col:col||'#fff',size:size||22,l:1,m:1})}
+function updFT(dt){for(let i=FT.length-1;i>=0;i--){const f=FT[i];f.l-=dt*1.1;f.y-=40*dt;if(f.l<=0)FT.splice(i,1)}}
+function drawFT(c){c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';for(const f of FT){const a=Math.min(1,f.l*2),sc=1+Math.max(0,f.l-.8)*2;c.globalAlpha=a;c.font='900 '+(f.size*sc|0)+'px "Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif';c.lineWidth=5;c.strokeStyle='rgba(20,10,50,.85)';c.strokeText(f.s,f.x,f.y);c.fillStyle=f.col;c.fillText(f.s,f.x,f.y)}c.globalAlpha=1}
+/* fixed-step loop with frame-cost hook */
+function startLoop(update,render,isRun){const STEP=1/60;let last=0,acc=0;function f(t){requestAnimationFrame(f);const t0=performance.now();let dt=(t-last)/1000;last=t;if(dt>.1)dt=.1;if(dt<0)dt=0;acc+=dt;let n=0;while(acc>=STEP&&n<5){if(isRun())update(STEP);updP(STEP);updFT(STEP);acc-=STEP;n++}if(n===5)acc=0;render();if(window.__pfm)window.__pfm.push(performance.now()-t0)}requestAnimationFrame(t=>{last=t;f(t)})}
+
+const THEMES={"Animals":["🦁",["lion","tiger","zebra","giraffe","elephant","monkey","panda","koala","kangaroo","dolphin","penguin","rabbit","turtle","parrot","otter","hippo","rhino","camel","wolf","fox","bear","horse","sheep","goat","mouse","squirrel","owl","eagle","snake","lizard","beaver","moose","bison"]],"Ocean":["🐠",["whale","shark","coral","crab","octopus","starfish","seahorse","jellyfish","turtle","dolphin","seaweed","reef","wave","tide","anchor","shell","pearl","lobster","squid","seal","walrus","island","beach","sand","boat","harbor","lagoon"]],"Space":["🚀",["planet","rocket","comet","star","moon","sun","galaxy","orbit","alien","meteor","asteroid","telescope","satellite","mars","venus","saturn","jupiter","neptune","earth","eclipse","cosmos","astronaut","gravity","launch","crater","nebula"]],"Food":["🍕",["pizza","pasta","bread","cheese","apple","banana","grapes","carrot","potato","tomato","cookie","muffin","waffle","pancake","honey","soup","salad","noodle","taco","sandwich","cereal","yogurt","popcorn","pretzel","peanut","lemon","butter"]],"Sports":["⚽",["soccer","tennis","hockey","baseball","basketball","swimming","skiing","cycling","running","archery","bowling","golf","rugby","karate","surfing","skating","diving","volleyball","badminton","cricket","gymnastics","climbing","rowing","sailing","judo","fencing"]],"Weather":["🌦️",["sunny","cloudy","rainy","windy","snowy","storm","thunder","lightning","rainbow","foggy","breeze","hail","frost","tornado","hurricane","drizzle","puddle","umbrella","climate","season","winter","summer","autumn","spring","monsoon"]],"School":["🎒",["pencil","eraser","ruler","notebook","backpack","teacher","lesson","homework","library","science","math","history","art","music","recess","lunch","classroom","desk","book","marker","crayon","scissors","glue","student","principal","paper"]],"Music":["🎵",["piano","guitar","violin","drums","flute","trumpet","harp","banjo","cello","tune","rhythm","melody","chorus","band","song","note","concert","singer","orchestra","clarinet","xylophone","tambourine","harmony","beat","whistle"]],"Garden":["🌷",["tulip","daisy","rose","lily","seed","soil","watering","sprout","blossom","butterfly","bee","ladybug","worm","fence","shovel","rake","hose","lawn","hedge","pond","petal","stem","leaf","pumpkin","flower","bucket"]],"Transport":["🚂",["train","plane","boat","truck","bicycle","scooter","helicopter","submarine","rocket","taxi","tram","ferry","jeep","wagon","motorbike","bus","sailboat","airport","station","harbor","tunnel","bridge","road","balloon"]],"Farm":["🚜",["tractor","barn","cow","pig","chicken","sheep","horse","duck","goat","farmer","harvest","wheat","corn","hay","scarecrow","fence","orchard","meadow","eggs","milk","turkey","pony","lamb","silo","bucket"]],"Party":["🎈",["balloon","cake","candle","present","gift","party","confetti","music","dance","games","pizza","candy","surprise","streamer","banner","clown","wish","smile","friends","song","pinata","juice","cheer","fun"]],"Colors":["🌈",["red","orange","yellow","green","blue","purple","pink","brown","black","white","gray","gold","silver","teal","navy","coral","violet","indigo","magenta","crimson","turquoise","lime","peach","mint","rose"]]};
+const DIRS8=[[1,0],[0,1],[1,1],[1,-1],[-1,0],[0,-1],[-1,-1],[-1,1]];
+const DIFF=[{n:10,cnt:8,dirs:[0,1],minL:3,maxL:7,name:'Easy'},{n:12,cnt:10,dirs:[0,1,2,3],minL:4,maxL:9,name:'Medium'},{n:14,cnt:12,dirs:[0,1,2,3,4,5,6,7],minL:4,maxL:10,name:'Hard'}];
+const COLS=['#ff8a80','#ffd54f','#80d8ff','#b39ddb','#a5d66f','#ffab40','#f48fb1','#4dd0e1'];
+const FREQ='eeeeeeeeeeeeaaaaaaaaaiiiiiiiiioooooooonnnnnnrrrrrrttttttllllssssuuuuddddgggbbccmmppffhhvvwwyykjxz';
+const names=Object.keys(THEMES);
+let pack=lsGet('pack',names[0]);if(!THEMES[pack])pack=names[0];let dif=+lsGet('dif',0);if(!(dif>=0&&dif<=2))dif=0;
+let puz=null,found=[],selA=null,selB=null,flash=null,hintCell=null,hintT=0,elapsed=0,done=false,hints=0,T=0,W=300,H=300,C=30,N=10,dragging=false,ctx,pausedFlag=false;
+const cv=$('#cv'),wl=$('#wl');
+ctx=fit(cv,(w,h)=>{W=w;H=h;C=w/N});
+function genPuzzle(pk,d,seedVal){const cfg=DIFF[d],rnd=mulberry(seedVal),n=cfg.n;
+ const pool=THEMES[pk][1].filter(w=>w.length>=cfg.minL&&w.length<=Math.min(cfg.maxL,n)&&/^[a-z]+$/.test(w));
+ for(let attempt=0;attempt<80;attempt++){const list=shuf(pool.slice(),rnd).slice(0,cfg.cnt).sort((a,b)=>b.length-a.length);if(list.length<Math.min(cfg.cnt,pool.length))continue;
+  const g=new Array(n*n).fill(''),placed=[];let ok=true;
+  for(const w of list){let done=false;for(let t=0;t<500&&!done;t++){const di=cfg.dirs[(rnd()*cfg.dirs.length)|0],[dx,dy]=DIRS8[di],x0=(rnd()*n)|0,y0=(rnd()*n)|0,x1=x0+dx*(w.length-1),y1=y0+dy*(w.length-1);if(x1<0||y1<0||x1>=n||y1>=n)continue;
+    let fine=true;for(let k=0;k<w.length;k++){const c=g[(y0+dy*k)*n+x0+dx*k];if(c&&c!==w[k]){fine=false;break}}if(!fine)continue;
+    for(let k=0;k<w.length;k++)g[(y0+dy*k)*n+x0+dx*k]=w[k];placed.push({w,x:x0,y:y0,dx,dy});done=true}
+   if(!done){ok=false;break}}
+  if(!ok)continue;const sol=new Array(n*n).fill(0);for(const p of placed)for(let k=0;k<p.w.length;k++)sol[(p.y+p.dy*k)*n+p.x+p.dx*k]=1;
+  for(let i=0;i<n*n;i++)if(!g[i])g[i]=FREQ[(rnd()*FREQ.length)|0];
+  return{n,g,words:placed,pack:pk,diff:d,sol}}
+ return null}
+function newPuzzle(){const seedVal=(Math.random()*4294967295)>>>0;puz=genPuzzle(pack,dif,seedVal);N=puz.n;C=W/N;found=[];selA=selB=null;flash=null;hintCell=null;elapsed=0;done=false;hints=0;dragging=false;
+ renderList();upd();$('#win').classList.add('hide')}
+function renderList(){wl.innerHTML='';puz.words.slice().sort((a,b)=>a.w.localeCompare(b.w)).forEach(p=>{const s=document.createElement('span');s.textContent=p.w;s.id='w-'+p.w;wl.appendChild(s)});}
+function upd(){$('#fc').textContent=found.length+'/'+puz.words.length;$('#tm').textContent=fmt(elapsed)}
+function fmt(s){s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+/* selection geometry */
+function cellPos(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*(W/r.width)/C,y:(e.clientY-r.top)*(H/r.height)/C}}
+function lineEnd(a,p){const dx=p.x-(a.x+.5),dy=p.y-(a.y+.5);if(Math.hypot(dx,dy)<.45)return{x:a.x,y:a.y};
+ const k=((Math.round(Math.atan2(dy,dx)/(Math.PI/4))%8)+8)%8,ang=k*Math.PI/4,sx=Math.round(Math.cos(ang)),sy=Math.round(Math.sin(ang)),step=Math.hypot(sx,sy);
+ let n=Math.round((dx*Math.cos(ang)+dy*Math.sin(ang))/step);if(n<0)n=0;while(n>0&&(a.x+sx*n<0||a.x+sx*n>=N||a.y+sy*n<0||a.y+sy*n>=N))n--;return{x:a.x+sx*n,y:a.y+sy*n,sx,sy,n}}
+cv.addEventListener('pointerdown',e=>{if(done||sheetOpen())return;e.preventDefault();SFX.init();try{cv.setPointerCapture(e.pointerId)}catch(_){}const p=cellPos(e),x=Math.floor(p.x),y=Math.floor(p.y);if(x<0||y<0||x>=N||y>=N)return;dragging=true;selA={x,y};selB={x,y};hintCell=null;SFX.tone(500,.05,{type:'triangle',vol:.15})});
+cv.addEventListener('pointermove',e=>{if(!dragging)return;const b=lineEnd(selA,cellPos(e));if(b.x!==selB.x||b.y!==selB.y){selB=b;SFX.tone(420+((Math.abs(b.x-selA.x)+Math.abs(b.y-selA.y))*30),.04,{type:'triangle',vol:.1})}});
+const up=e=>{if(!dragging)return;dragging=false;submit();};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',()=>{dragging=false;selA=selB=null});
+function lineCells(a,b){const out=[],dx=Math.sign(b.x-a.x),dy=Math.sign(b.y-a.y),n=Math.max(Math.abs(b.x-a.x),Math.abs(b.y-a.y));for(let k=0;k<=n;k++)out.push({x:a.x+dx*k,y:a.y+dy*k});return out}
+function submit(){const a=selA,b=selB;selA=selB=null;if(!a||!b||(a.x===b.x&&a.y===b.y))return;const cells=lineCells(a,b);
+ const s=cells.map(c=>puz.g[c.y*N+c.x]).join(''),r=s.split('').reverse().join('');let hit=null;
+ for(const p of puz.words){if(found.includes(p.w))continue;if(p.w===s||p.w===r){/* must be same line */hit=p;break}}
+ if(hit){const col=COLS[found.length%COLS.length];found.push(hit.w);const x0=hit.x,y0=hit.y,x1=hit.x+hit.dx*(hit.w.length-1),y1=hit.y+hit.dy*(hit.w.length-1);
+  puz.fc=puz.fc||[];puz.fc.push({x0,y0,x1,y1,col});flash={t:.6,x0,y0,x1,y1};$('#w-'+hit.w).classList.add('f');upd();
+  const mx=(x0+x1)/2+.5,my=(y0+y1)/2+.5;emit(mx*C,my*C,22,{cols:[col,'#fff','#ffd23f'],sp:230,life:.8,size:5,kind:2});floatText(mx*C,my*C-C,hit.w.toUpperCase(),'#fff',20);
+  [0,1,2].forEach(j=>SFX.tone([523,659,784][j]*(1+found.length*.03),.14,{type:'triangle',vol:.22,at:j*.06}));
+  if(found.length===puz.words.length)setTimeout(win,500)}
+ else{flash={t:.35,bad:true,x0:a.x,y0:a.y,x1:b.x,y1:b.y};SFX.tone(180,.16,{type:'sawtooth',vol:.1,to:120})}}
+function win(){done=true;const key='best'+dif,b=+lsGet(key,0),nb=!b||elapsed<b;if(nb)lsSet(key,Math.round(elapsed));lsSet('solved',+lsGet('solved',0)+1);
+ confetti(innerWidth,innerHeight,120);fxKick();[0,1,2,3,4,5].forEach(k=>SFX.tone([523,659,784,659,784,1046][k],.18,{type:'triangle',vol:.2,at:k*.11}));
+ const w=$('#win');w.classList.remove('hide');w.innerHTML='<div class="card"><h2>Puzzle solved!</h2>'+(nb?'<div class="badge">NEW BEST TIME</div>':'')+'<div class="stats"><div><b>'+fmt(elapsed)+'</b><span>Time</span></div><div><b>'+hints+'</b><span>Hints</span></div></div><div style="display:flex;flex-direction:column;gap:10px;align-items:center"><button class="btn" id="wn">Next puzzle</button><button class="btn sec" id="wp">🖨 Print a fresh sheet</button></div></div>';
+ $('#wn').onclick=newPuzzle;$('#wp').onclick=()=>{newPuzzle();openSheet()}}
+function hint(){if(done)return;const left=puz.words.filter(p=>!found.includes(p.w));if(!left.length)return;const p=left[(Math.random()*left.length)|0];hintCell={x:p.x,y:p.y};hintT=3;hints++;SFX.tone(1000,.1,{type:'sine',vol:.2});SFX.tone(1500,.15,{type:'sine',vol:.15,at:.08})}
+/* render */
+function render(){const c=ctx;c.clearRect(0,0,W,H);c.fillStyle='#f6fbf4';c.fillRect(0,0,W,H);
+ c.strokeStyle='rgba(80,140,120,.28)';c.lineWidth=1;c.beginPath();for(let i=1;i<N;i++){c.moveTo(i*C,6);c.lineTo(i*C,H-6);c.moveTo(6,i*C);c.lineTo(W-6,i*C)}c.stroke();
+ const cap=(x0,y0,x1,y1,col,al,wid)=>{const ax=(x0+.5)*C,ay=(y0+.5)*C,bx=(x1+.5)*C,by=(y1+.5)*C,len=Math.hypot(bx-ax,by-ay),ang=Math.atan2(by-ay,bx-ax),r=C*.44;c.lineJoin='round';for(let p=0;p<2;p++){c.save();c.translate((ax+bx)/2+(p?1.2:0),(ay+by)/2+(p?-1:0));c.rotate(ang+(p?.012:0));c.beginPath();c.moveTo(-len/2,-r);c.lineTo(len/2,-r);c.arc(len/2,0,r,-Math.PI/2,Math.PI/2);c.lineTo(-len/2,r);c.arc(-len/2,0,r,Math.PI/2,Math.PI*1.5);c.closePath();c.strokeStyle=col;c.fillStyle=col;if(!p){c.globalAlpha=al*.3;c.fill()}c.globalAlpha=Math.min(1,al+.3)*(p?.7:1);c.lineWidth=Math.max(2,C*.075);c.stroke();c.restore()}c.globalAlpha=1};
+ if(puz.fc)for(const f of puz.fc)cap(f.x0,f.y0,f.x1,f.y1,f.col,.62,.78);
+ if(flash){flash.t-=1/60;if(flash.t<=0)flash=null;else{const f=flash;cap(f.x0,f.y0,f.x1,f.y1,f.bad?'#ff5a5a':'#fff',Math.min(1,f.t*3)*(f.bad?.6:.8),.84)}}
+ if(selA&&selB)cap(selA.x,selA.y,selB.x,selB.y,'#2ec4a0',.55,.8);
+ if(hintCell&&hintT>0){hintT-=1/60;const k=1+Math.sin(T*10)*.12;c.strokeStyle='#ff5a8a';c.lineWidth=3.5;c.beginPath();c.arc((hintCell.x+.5)*C,(hintCell.y+.5)*C,C*.46*k,0,6.283);c.stroke()}
+ c.fillStyle='#2f3b38';c.font='700 '+Math.round(C*.64)+'px "Noteworthy","Bradley Hand","Marker Felt","Chalkboard SE","Comic Sans MS",cursive';c.textAlign='center';c.textBaseline='middle';
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){const j=Math.sin((y*N+x)*12.9898)*43758.5453,jr=(j-Math.floor(j)-.5);c.save();c.translate((x+.5)*C,(y+.55)*C);c.rotate(jr*.2);c.fillText(puz.g[y*N+x].toUpperCase(),0,0);c.restore()}
+ drawP(c,2);drawFT(c)}
+function update(dt){T+=dt;if(!done&&!document.hidden&&!sheetOpen()){elapsed+=dt;if(((elapsed*2)|0)!==(((elapsed-dt)*2)|0))$('#tm').textContent=fmt(elapsed)}}
+/* UI wiring */
+function buildPacks(){const p=$('#packs');p.innerHTML='';for(const k of names){const b=document.createElement('button');b.textContent=THEMES[k][0]+' '+k;b.setAttribute('role','tab');b.className=k===pack?'on':'';b.onclick=()=>{pack=k;lsSet('pack',k);[...p.children].forEach(x=>x.className='');b.className='on';newPuzzle()};p.appendChild(b)}}
+function buildDiff(){document.querySelectorAll('#diff button').forEach(b=>{b.className=(+b.dataset.d===dif)?'on':'';b.onclick=()=>{dif=+b.dataset.d;lsSet('dif',dif);buildDiff();newPuzzle()}})}
+$('#bNew').onclick=()=>{SFX.init();newPuzzle();SFX.tone(600,.08,{type:'triangle',vol:.15})};$('#bHint').onclick=()=>{SFX.init();hint()};
+/* print sheet */
+function sheetOpen(){return !$('#sheet').classList.contains('hide')}
+function tableHtml(sol){let h='';for(let y=0;y<N;y++){h+='<tr>';for(let x=0;x<N;x++)h+='<td'+(sol&&puz.sol[y*N+x]?' class="sol"':'')+'>'+puz.g[y*N+x]+'</td>';h+='</tr>'}return h}
+function fillSheet(){const dn=DIFF[puz.diff];$('#pt').textContent='Word Search: '+puz.pack;$('#psub').textContent='Find all '+puz.words.length+' words. They run '+(puz.diff===0?'across and down.':puz.diff===1?'across, down and diagonally.':'in every direction, even backwards.');
+ $('#ksub').textContent=puz.pack+' · '+dn.name+' · '+puz.n+' x '+puz.n;for(const id of ['pg','pk']){const t=$('#'+id);t.style.setProperty('--n',puz.n);t.innerHTML=tableHtml(id==='pk')}
+ $('#pwl').innerHTML=puz.words.slice().sort((a,b)=>a.w.localeCompare(b.w)).map(p=>'<span>'+p.w+'</span>').join('')}
+function openSheet(){fillSheet();$('#sheet').classList.remove('hide');$('#sheet').scrollTop=0;document.body.style.overflow='hidden'}
+function closeSheet(){$('#sheet').classList.add('hide');document.body.style.overflow=''}
+$('#bPrint').onclick=openSheet;$('#shClose').onclick=closeSheet;
+$('#shNew').onclick=()=>{newPuzzle();fillSheet();$('#sheet').scrollTop=0};
+$('#shPrint').onclick=()=>{$('#sheet').dataset.print='both';setTimeout(()=>print(),50)};$('#shPrint1').onclick=()=>{$('#sheet').dataset.print='puz';setTimeout(()=>print(),50)};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&sheetOpen())closeSheet()});
+/* confetti overlay */
+const fxc=$('#fx'),fxx=fxc.getContext('2d');let fxOn=false;
+function fxSize(){const d=Math.min(devicePixelRatio||1,2);fxc.width=innerWidth*d;fxc.height=innerHeight*d;fxx.setTransform(d,0,0,d,0,0)}fxSize();addEventListener('resize',fxSize);
+function fxKick(){if(fxOn)return;fxOn=true;let l=performance.now();(function f(t){const dt=Math.min(.05,(t-l)/1000);l=t;fxx.clearRect(0,0,innerWidth,innerHeight);if(P.some(p=>p.on&&p.k===1)){drawP(fxx,1);requestAnimationFrame(f)}else fxOn=false})(l)}
+function toast(t){const e=$('#toastw');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2000)}
+buildPacks();buildDiff();setupMute();newPuzzle();
+startLoop(update,render,()=>true);
+</script></body></html>

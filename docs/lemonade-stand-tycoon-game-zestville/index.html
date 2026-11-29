@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en" data-slug="lemonade-stand-tycoon-game-zestville"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Zestville – Free Online Lemonade Stand Tycoon Game, No Download</title>
+<meta name="description" content="Zestville is a free lemonade stand tycoon game. Read the weather, buy stock, set prices and upgrade your stand over 14 days. Can you earn the most cash?">
+<link rel="canonical" href="https://hoanghoang290393.github.io/pocketfair/lemonade-stand-tycoon-game-zestville/">
+<meta property="og:title" content="Zestville – Free Online Lemonade Stand Tycoon Game, No Download"><meta property="og:description" content="Zestville is a free lemonade stand tycoon game. Read the weather, buy stock, set prices and upgrade your stand over 14 days. Can you earn the most cash?"><meta property="og:type" content="website"><meta property="og:url" content="https://hoanghoang290393.github.io/pocketfair/lemonade-stand-tycoon-game-zestville/"><meta property="og:image" content="https://hoanghoang290393.github.io/pocketfair/lemonade-stand-tycoon-game-zestville/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#fff3c4">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Zestville", "genre": "Strategy", "gamePlatform": "Web browser", "applicationCategory": "Game", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/json" id="pf-meta">{"name": "Zestville", "slug": "lemonade-stand-tycoon-game-zestville", "genre": "Strategy", "ages": "all ages", "blurb": "Run a lemonade and smoothie stand for 14 days. Weather, prices, upgrades.", "emoji": "\ud83c\udf4b", "color": "#ffb703"}</script>
+<style>
+:root{--bg:#fff3c4;--ac:#ff7a1a;--maxw:620px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:#f3efe6;font:16px/1.55 "Trebuchet MS",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+#top{height:48px;display:flex;align-items:center;gap:6px;padding:0 10px;max-width:var(--maxw);margin:0 auto}
+#top a{color:#e4e4ff;font-size:13px;text-decoration:none;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+#top h1{flex:1;font-size:18px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.4px;font-weight:800}
+#top button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:17px;cursor:pointer;flex:none}
+#stage{position:relative;margin:0 auto;width:min(100%,var(--maxw));height:calc(100vh - 56px);height:calc(100dvh - 56px);max-height:780px;min-height:420px;overflow:hidden;border-radius:14px;background:#000;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline:0}
+@media(max-width:520px){#stage{border-radius:0}}
+canvas{display:block;touch-action:none}
+#ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(8,8,20,.66);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);text-align:center;padding:20px;z-index:20;overflow:auto}
+#ov.hide{display:none}
+#ov .card{max-width:360px;width:100%}
+#ovT{font-size:32px;line-height:1.1;margin-bottom:8px;font-weight:900;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+#ovP{opacity:.95;margin-bottom:16px;font-size:15px;line-height:1.45}
+#ov button{display:block;margin:9px auto;font:800 20px "Trebuchet MS",system-ui;padding:14px 40px;min-height:52px;border-radius:40px;border:0;background:var(--ac);color:#1a1208;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.28),0 8px 22px rgba(0,0,0,.35);transition:transform .08s}
+#ov button.alt{background:rgba(255,255,255,.2);color:#fff;font-size:16px;padding:11px 26px;min-height:46px;box-shadow:none}
+#ov button:active{transform:translateY(3px) scale(.98)}
+#ovS{margin-top:12px;font-size:13px;opacity:.8}
+#how{max-width:640px;margin:22px auto 10px;padding:0 16px}
+#how h2{font-size:20px;margin-bottom:8px}#how p{margin-bottom:10px;opacity:.88}
+footer{max-width:640px;margin:0 auto;padding:6px 16px 28px;font-size:12px;opacity:.55}
+button:focus-visible{outline:3px solid #fff}
+
+:root{--ink:#4a2d00}
+html,body{background:#fff3c4;color:#3b2a10}
+#top{color:#3b2a10}#top a{color:#7a4a00}#top button{background:rgba(122,74,0,.14);color:#3b2a10}
+#stage{display:flex;flex-direction:column;background:#fff8dc;border-radius:14px;color:#3b2a10;touch-action:pan-y;max-height:none;height:calc(100dvh - 56px);min-height:520px}
+@media(min-width:621px){#stage{box-shadow:0 8px 30px rgba(122,74,0,.25)}}
+#head{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;background:#ffb703;color:#3b2a10;font:900 15px "Trebuchet MS",system-ui;gap:6px;flex:none}
+#head #hCash{background:#3b2a10;color:#ffe27a;border-radius:20px;padding:2px 12px;font-size:17px}
+#cv{flex:none;width:100%;aspect-ratio:360/200;display:block;touch-action:pan-y}
+#panel{flex:1;min-height:0;overflow-y:auto;padding:10px 12px 18px;-webkit-overflow-scrolling:touch}
+.card2{background:#fff;border-radius:16px;padding:10px 12px;margin-bottom:10px;box-shadow:0 2px 0 rgba(122,74,0,.18)}
+.fc{display:flex;align-items:center;gap:10px}.fc .ic{font-size:40px}.fc b{font-size:18px}.fc small{display:block;opacity:.75}
+.row{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid #f3e3a8}.row:first-child{border-top:0}
+.row .nm{flex:1;line-height:1.2;font-weight:800}.row .nm small{display:block;font-weight:600;opacity:.7;font-size:12px}
+.step{display:flex;align-items:center;gap:6px}.step button{width:44px;height:44px;border-radius:50%;border:0;background:#ffb703;color:#3b2a10;font:900 22px "Trebuchet MS";cursor:pointer;box-shadow:0 3px 0 #c98700}.step button:active{transform:translateY(2px);box-shadow:none}.step button[disabled]{opacity:.35}
+.step span{min-width:40px;text-align:center;font-weight:900;font-size:17px}
+.big{display:block;width:100%;border:0;border-radius:30px;padding:14px;font:900 20px "Trebuchet MS",system-ui;background:#ff7a1a;color:#fff;cursor:pointer;box-shadow:0 5px 0 #c24f00;margin-top:6px;min-height:52px}
+.stk{position:sticky;bottom:-1px;padding:14px 0 6px;margin-top:4px;background:linear-gradient(rgba(255,248,220,0),#fff8dc 24%)}.stk .big{margin-top:6px}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #c24f00}.big.alt{background:#fff;color:#7a4a00;box-shadow:0 4px 0 #e6c870;font-size:16px;padding:10px}.big[disabled]{opacity:.5}
+.seg{display:flex;gap:6px}.seg button{flex:1;min-height:44px;border-radius:12px;border:2px solid #ffb703;background:#fff;font:800 15px "Trebuchet MS";color:#3b2a10;cursor:pointer}.seg button.on{background:#ffb703}
+.note{font-size:13px;opacity:.8;margin:2px 0 4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}.grid2 b{float:right}
+.up{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #f3e3a8}.up:first-child{border-top:0}.up .nm{flex:1;font-weight:800;line-height:1.2}.up .nm small{display:block;font-weight:600;opacity:.75;font-size:12px}
+.up button{min-width:84px;min-height:44px;border-radius:22px;border:0;background:#2fb344;color:#fff;font:900 15px "Trebuchet MS";cursor:pointer;box-shadow:0 3px 0 #1d7a2e}.up button[disabled]{background:#cdbf8a;box-shadow:none;color:#7a6a30}
+.bar{height:12px;background:#f3e3a8;border-radius:6px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:#ff7a1a;border-radius:6px}
+.sp{display:flex;gap:6px;margin-top:6px}.sp button{flex:1;min-height:44px;border-radius:12px;border:0;background:#ffb703;font:900 16px "Trebuchet MS";cursor:pointer;color:#3b2a10}.sp button.on{background:#ff7a1a;color:#fff}
+#ov{color:#fff}
+#ov .card{background:rgba(59,42,16,.0)}
+
+/* P8 isometric low-poly UI */
+:root{--bg:#d9f7ec;--ac:#ffcf1f;--tl:#0f9d8f;--tld:#0a5f58;--tll:#7fe0d0}
+html,body{background:#d9f7ec;color:#0a4a46;font-family:"Futura","Avenir Next","Trebuchet MS",system-ui,sans-serif}
+#top a{color:#0a5f58;font-weight:700}#top button{border-radius:0;background:#0f9d8f;color:#fff;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+#top h1{color:#0a5f58;text-transform:uppercase;letter-spacing:3px;font-weight:900}
+#stage{border-radius:0;background:#effcf6;color:#0a4a46;box-shadow:8px 8px 0 #7fe0d0,16px 16px 0 #0f9d8f}
+@media(max-width:520px){#stage{box-shadow:none}}
+#head{background:#0f9d8f;color:#fff;font-family:"Futura","Avenir Next",sans-serif;text-transform:uppercase;letter-spacing:1px;border-bottom:4px solid #0a5f58}
+#head #hCash{background:#ffcf1f;color:#0a4a46;border-radius:0;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.card2{background:#fff;border-radius:0;box-shadow:5px 5px 0 #7fe0d0,5px 5px 0 1px #7fe0d0;clip-path:none;border:2px solid #0f9d8f}
+.row,.up{border-top-color:#bdeee4}
+.step button{border-radius:0;background:#ffcf1f;color:#0a4a46;box-shadow:0 4px 0 #c99a00;clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)}
+.big{border-radius:0;background:#0f9d8f;color:#fff;box-shadow:0 6px 0 #0a5f58;text-transform:uppercase;letter-spacing:2px;font-family:"Futura","Avenir Next",sans-serif}
+.big:active{box-shadow:0 2px 0 #0a5f58}
+.big.alt{background:#fff;color:#0a5f58;box-shadow:0 4px 0 #7fe0d0;border:2px solid #0f9d8f}
+.stk{background:linear-gradient(rgba(239,252,246,0),#effcf6 24%)}
+.seg button{border-radius:0;border:2px solid #0f9d8f;font-family:"Futura","Avenir Next",sans-serif}.seg button.on{background:#0f9d8f;color:#fff}
+.up button{border-radius:0;background:#0f9d8f;box-shadow:0 3px 0 #0a5f58;font-family:"Futura",sans-serif}
+.up button[disabled]{background:#bfe0da;color:#6a9a94;box-shadow:none}
+.bar{background:#bdeee4;border-radius:0}.bar i{background:#ffcf1f;border-radius:0}
+.sp button{border-radius:0;background:#bdeee4;font-family:"Futura",sans-serif}.sp button.on{background:#0f9d8f;color:#fff}
+#ov{background:rgba(10,95,88,.88);backdrop-filter:none}
+#ov .card{background:#effcf6;color:#0a4a46;border:3px solid #ffcf1f;box-shadow:8px 8px 0 #0a5f58;padding:20px 18px;max-width:380px}
+#ovT{text-transform:uppercase;letter-spacing:3px;color:#0f9d8f;text-shadow:3px 3px 0 #ffcf1f;font-family:"Futura","Avenir Next",sans-serif}
+#ov button{border-radius:0;background:#ffcf1f;color:#0a4a46;box-shadow:0 5px 0 #c99a00;text-transform:uppercase;letter-spacing:2px;font-family:"Futura","Avenir Next",sans-serif;width:100%}
+#ov button.alt{background:#0f9d8f;color:#fff;box-shadow:0 4px 0 #0a5f58}
+#how h2{text-transform:uppercase;letter-spacing:2px;color:#0a5f58}
+
+</style></head><body>
+<div id="top"><a href="../">← Pocketfair</a><h1>Zestville</h1><button id="bp" aria-label="Pause">⏸</button><button id="bm" aria-label="Mute sound">🔊</button></div>
+<div id="stage" tabindex="-1"><div id="head"><span id="hDay">Day 1/14</span><span id="hClock">9:00</span><span id="hRep">⭐ 1.0</span><span id="hCash">$20.00</span></div><canvas id="cv"></canvas><div id="panel"></div><div id="ov"><div class="card"><h2 id="ovT"></h2><p id="ovP"></p><div id="ovB"></div><p id="ovS"></p></div></div></div>
+
+<section id="how"><h2>How to play Zestville</h2><p>Zestville is a free lemonade and smoothie stand tycoon game that lasts 14 days. Every morning you check the weather forecast, buy lemons, ice and cups, and choose your price. Then you open the stand and watch your customers walk up, read their thought bubbles and pay.</p><p>Hot days bring thirsty crowds who will pay more, but only if you have ice. Rain keeps people at home, so buy less. Set the price too high and customers will think it is too pricey, too low and you lose profit. Lemons and berries spoil overnight, so avoid buying too much.</p><p>In the evening you see your profit and a chart of your cash, then spend your earnings on upgrades: a bigger sign, a cooler box, a shady umbrella, a helper, a blender for berry smoothies and a prime corner. After day 14 your total cash decides your star rating.</p>
+</section>
+<!--PF-MORE--><style>.pfm{max-width:940px;margin:28px auto;padding:16px 0 12px;border-radius:24px;background:linear-gradient(160deg,#4a1fa8,#2a1272);border:3px solid #ffffff44;box-shadow:0 6px 0 #0004,0 12px 24px #0004;color:#fff;font:15px/1.4 system-ui,sans-serif;overflow:hidden}.pfm h3{margin:0 16px 4px;font:900 1.2rem/1.2 ui-rounded,'SF Pro Rounded','Arial Rounded MT Bold','Trebuchet MS',system-ui,sans-serif;text-shadow:0 2px 0 #1a0b4d}.pfm .r{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:12px 16px 14px;scroll-snap-type:x proximity}.pfm .r::-webkit-scrollbar{display:none}.pfm a.c{flex:0 0 132px;scroll-snap-align:start;text-decoration:none;color:#fff;transition:transform .18s}.pfm a.c:hover{transform:translateY(-4px)}.pfm a.c:active{transform:scale(.95)}.pfm .i{display:block;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:2.5px solid #ffffff55;box-shadow:0 4px 0 #0004}.pfm .i img{display:block;width:100%;height:100%;object-fit:cover}.pfm .i span{display:flex;align-items:center;justify-content:center;height:100%;font-size:2.4rem}.pfm .n{display:block;margin-top:5px;font:800 .8rem/1.15 ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pfm .g{display:inline-block;margin:0 16px;padding:11px 22px;border-radius:15px;text-decoration:none;font:900 .95rem ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif;color:#4a2300;background:linear-gradient(#fff08a,#ffc21a 55%,#ff9d00);box-shadow:inset 0 2px 0 #fffc,0 4px 0 #b45f00}.pfm .g:active{transform:translateY(3px);box-shadow:0 1px 0 #b45f00}</style><section class="pfm"><h3>🎮 More free games</h3><div class="r"><a class="c" href="../idle-clicker-game-crumbtown-bakery/"><span class="i"><img src="../idle-clicker-game-crumbtown-bakery/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Crumbtown Bakery</span></a><a class="c" href="../roguelike-dungeon-game-delvekin/"><span class="i"><img src="../roguelike-dungeon-game-delvekin/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Delvekin</span></a><a class="c" href="../honeycomb-drop/"><span class="i"><img src="../honeycomb-drop/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Honeycomb Drop</span></a><a class="c" href="../tower-defense-game-slimeguard/"><span class="i"><img src="../tower-defense-game-slimeguard/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Slimeguard</span></a><a class="c" href="../archery-game-bowberry-range/"><span class="i"><img src="../archery-game-bowberry-range/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Bowberry Range</span></a><a class="c" href="../daily-word-ladder/"><span class="i"><img src="../daily-word-ladder/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Rungle</span></a><a class="c" href="../drift-racing-game-skidloop/"><span class="i"><img src="../drift-racing-game-skidloop/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Skidloop</span></a><a class="c" href="../air-hockey-game-puckrush/"><span class="i"><img src="../air-hockey-game-puckrush/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Puckrush</span></a><a class="c" href="../territory-io-game-turfblitz/"><span class="i"><img src="../territory-io-game-turfblitz/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Turfblitz</span></a><a class="c" href="../whack-a-mole-for-kids/"><span class="i"><img src="../whack-a-mole-for-kids/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Hello Burrow</span></a></div><a class="g" href="../">▶ All 93 games</a></section><!--/PF-MORE-->
+<footer>Free to play, no sign-up, no ads. Progress is saved in this browser only.</footer>
+<script>
+'use strict';
+const SLUG='lemonade-stand-tycoon-game-zestville';
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem('pf-'+SLUG+'-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('pf-'+SLUG+'-'+k,JSON.stringify(v))}catch(e){}}};
+const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t;
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let muted=store.get('mute',false),actx=null,master=null,nbuf=null;
+function audioInit(){try{if(!actx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;actx=new AC();master=actx.createGain();master.gain.value=muted?0:.55;master.connect(actx.destination)}if(actx.state==='suspended')actx.resume()}catch(e){}}
+function tone(f,d,type,v,slide,delay){if(!actx||muted)return;const t=actx.currentTime+(delay||0),o=actx.createOscillator(),g=actx.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(20,f*slide),t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||.2,t+.006);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.03)}
+function noise(d,v,hp,delay){if(!actx||muted)return;if(!nbuf){nbuf=actx.createBuffer(1,actx.sampleRate,actx.sampleRate);const a=nbuf.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}const t=actx.currentTime+(delay||0),s=actx.createBufferSource();s.buffer=nbuf;s.loop=true;const f=actx.createBiquadFilter();f.type='highpass';f.frequency.value=hp||800;const g=actx.createGain();g.gain.setValueAtTime(v||.2,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f);f.connect(g);g.connect(master);s.start(t);s.stop(t+d+.03)}
+function setMute(m){muted=m;store.set('mute',m);if(master)master.gain.value=m?0:.55;$('bm').textContent=m?'🔇':'🔊'}
+const LOOP={paused:false},PERF={list:[]};
+function runLoop(update,render,step){step=step||1/60;let last=performance.now(),acc=0;
+ function frame(now){requestAnimationFrame(frame);let dt=(now-last)/1000;last=now;if(dt>.25)dt=.25;if(LOOP.paused)return;const t0=performance.now();acc+=dt;let n=0;while(acc>=step&&n<5){update(step);acc-=step;n++}if(n===5)acc=0;render(acc/step);PERF.list.push(performance.now()-t0);if(PERF.list.length>4000)PERF.list.shift()}
+ requestAnimationFrame(frame)}
+function perfStats(){const a=PERF.list.slice().sort((x,y)=>x-y);if(!a.length)return null;return{n:a.length,avg:a.reduce((s,v)=>s+v,0)/a.length,p95:a[Math.floor(a.length*.95)],max:a[a.length-1]}}
+function watchCanvas(cv,host,cb){const f=()=>{const dpr=Math.min(2,window.devicePixelRatio||1),w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);cv.style.width=w+'px';cv.style.height=h+'px';cv._dpr=dpr;cb(w,h,dpr)};if(window.ResizeObserver)new ResizeObserver(f).observe(host);window.addEventListener('resize',f);f()}
+function showOv(title,text,btns,small){const o=$('ov');$('ovT').textContent=title;$('ovP').innerHTML=text||'';const b=$('ovB');b.innerHTML='';(btns||[]).forEach(x=>{const e=document.createElement('button');if(x.h)e.innerHTML=x.h;else e.textContent=x.t;if(x.alt)e.className='alt';e.addEventListener('click',ev=>{audioInit();x.fn();ev.stopPropagation()});b.appendChild(e)});$('ovS').textContent=small||'';o.classList.remove('hide');const f=b.querySelector('button');if(f)f.focus({preventScroll:true})}
+function hideOv(){$('ov').classList.add('hide')}
+function ovOpen(){return !$('ov').classList.contains('hide')}
+addEventListener('pointerdown',audioInit);addEventListener('keydown',audioInit);
+$('bm').addEventListener('click',()=>{audioInit();setMute(!muted)});$('bm').textContent=muted?'🔇':'🔊';
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&typeof pauseGame==='function')pauseGame()});
+addEventListener('contextmenu',e=>e.preventDefault());
+function rrect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+const HUDF='800 16px "Trebuchet MS",system-ui,sans-serif';
+function outText(c,s,x,y,fill,size,align){c.font='900 '+size+'px "Futura","Avenir Next",sans-serif';c.textAlign=align||'center';c.lineJoin='miter';c.lineWidth=Math.max(2,size/6);c.strokeStyle='rgba(8,70,66,.9)';c.strokeText(s,x,y);c.fillStyle=fill||'#fff';c.fillText(s,x,y)}
+
+//CORE-START (pure economy + day simulation, no DOM)
+const DAYS=14,START_CASH=20,DAY_LEN=36;
+const WEATHER={sunny:{n:'Sunny',ic:'☀️',m:1.15,t:[24,29]},hot:{n:'Hot',ic:'🔥',m:1.4,t:[31,37]},cloudy:{n:'Cloudy',ic:'⛅',m:.9,t:[18,23]},rain:{n:'Rainy',ic:'🌧️',m:.45,t:[13,18]}};
+const WORDER=['rain','cloudy','sunny','hot'];
+const EVENTS={none:{n:'',m:1},fest:{n:'Street festival nearby! More walkers today.',ic:'🎪',m:1.4},works:{n:'Road works nearby. Fewer walkers today.',ic:'🚧',m:.75},school:{n:'A school trip is passing by!',ic:'🚌',m:1.3}};
+const LOTS={lemon:{n:'Lemons',ic:'🍋',lot:8,base:1.2,unit:'cups'},ice:{n:'Ice',ic:'🧊',lot:12,base:.8,unit:'cups'},cup:{n:'Cups',ic:'🥤',lot:10,base:.6,unit:'cups'},berry:{n:'Berries',ic:'🍓',lot:6,base:2.1,unit:'smoothies'}};
+const UPG=[
+ {id:'sign',n:'Striped sign',ic:'🪧',cost:30,d:'+20% walkers'},
+ {id:'cool',n:'Cooler box',ic:'🧰',cost:35,d:'Fruit spoils less, ice keeps'},
+ {id:'shade',n:'Shady umbrella',ic:'⛱️',cost:25,d:'Customers wait 40% longer'},
+ {id:'blend',n:'Blender',ic:'🍓',cost:55,d:'Unlock berry smoothies'},
+ {id:'help',n:'Helper',ic:'🧑‍🍳',cost:70,d:'Serve customers much faster'},
+ {id:'corner',n:'Prime corner',ic:'📍',cost:120,d:'+35% walkers'}
+];
+function mkRng(seed){let a=seed|0;return function(){a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gauss(r){let u=0,v=0;while(!u)u=r();v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2831853*v)}
+function poisson(r,l){if(l>30)return Math.max(0,Math.round(l+Math.sqrt(l)*gauss(r)));let L=Math.exp(-l),k=0,p=1;do{k++;p*=r()}while(p>L);return k-1}
+function attachRng(G){G.rng=function(){G.rs=(G.rs+0x6D2B79F5)|0;let t=Math.imul(G.rs^G.rs>>>15,1|G.rs);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};return G}
+function newGame(seed){
+ const G={seed,rs:(seed||1)*2654435761|0,day:1,cash:START_CASH,rep:1,stock:{lemon:0,ice:0,cup:0,berry:0},up:{},history:[],totalProfit:0,best:0,plan:null,today:null,over:false};
+ attachRng(G);G.today=makeToday(G);return G}
+function makeToday(G){
+ const r=G.rng,day=G.day;
+ // weather: heat-wave bias mid game
+ const w={rain:.2,cloudy:.25,sunny:.35,hot:.2};if(day>=6&&day<=10){w.hot+=.15;w.rain-=.08;w.cloudy-=.07}
+ let x=r(),k='sunny',acc=0;for(const key of WORDER){acc+=w[key];if(x<acc){k=key;break}}
+ const T=WEATHER[k].t,temp=Math.round(T[0]+(T[1]-T[0])*r());
+ const idx=WORDER.indexOf(k);let fk=k,conf=.75;if(r()>conf){fk=WORDER[clamp(idx+(r()<.5?-1:1),0,3)]}
+ const ft=Math.round(temp+(r()-.5)*4);
+ const er=r();const ev=er<.14?'fest':er<.24?'works':er<.32?'school':'none';
+ const prices={};for(const k2 in LOTS)prices[k2]=Math.round(LOTS[k2].base*(.85+r()*.35)*20)/20;
+ return{weather:k,temp,fWeather:fk,fTemp:ft,event:ev,prices}}
+function lotCost(G,k){return G.today.prices[k]}
+function demandBase(G,p){
+ const W=WEATHER[G.today.weather],ev=EVENTS[G.today.event];
+ let m=55*W.m*ev.m*clamp(G.rep,.7,1.5);
+ if(G.up.sign)m*=1.2;if(G.up.corner)m*=1.35;
+ m*=1+({0:0,4:.12,8:.22})[p.ad||0];
+ return m}
+function refPrice(temp,prod){return prod==='smoothie'?2.0+.07*(temp-22):1.1+.04*(temp-22)}
+const SIG=.38;
+function Phi(z){return .5*(1+erf(z/Math.SQRT2))}
+function erf(x){const s=x<0?-1:1;x=Math.abs(x);const t=1/(1+.3275911*x);const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return s*y}
+function buyProb(price,temp,prod,noIce){let ref=refPrice(temp,prod);if(noIce&&temp>=27)ref*=.78;return 1-Phi(Math.log(price/ref)/SIG)}
+function psmoothie(temp){return clamp(.25+(temp-20)*.03,.15,.7)}
+function expectedBuyers(G,p){
+ const n=demandBase(G,p),t=G.today.temp,smooth=!!G.up.blend;
+ const ps=smooth?psmoothie(t):0;
+ const pl=buyProb(p.pl,t,'lemonade',false),pm=smooth?buyProb(p.ps,t,'smoothie',false):0;
+ // customers choose preferred product, switch to the other half the time if declined
+ const bl=(1-ps)*(pl+(1-pl)*.5*pm)+ps*(pm+(1-pm)*.5*pl);
+ const lem=n*((1-ps)*pl+ps*(1-pm)*.5*pl),sm=n*(ps*pm+(1-ps)*(1-pl)*.5*pm);
+ return{walkers:n,lem,sm,total:lem+sm}}
+// ---------------- the day simulation (shared by animation and headless tests)
+function startDay(G,plan){
+ const r=mkRng(G.seed*131+G.day*7919),t=G.today,n=poisson(r,demandBase(G,plan));
+ const cust=[];
+ const pdf=x=>.6+.9*Math.exp(-Math.pow((x-.42)/.17,2))+.55*Math.exp(-Math.pow((x-.82)/.11,2));
+ for(let i=0;i<n;i++){let x,tries=0;do{x=r();tries++}while(r()*1.6>pdf(x)&&tries<50);
+  const wl=Math.exp(gauss(r)*SIG),ws=Math.exp(gauss(r)*SIG),pref=(G.up.blend&&r()<psmoothie(t.temp))?'smoothie':'lemonade';
+  cust.push({t:x*DAY_LEN,wl,ws,pref,alt:r()<.5,pat:(5.5+r()*3)*(G.up.shade?1.4:1),state:'future',look:Math.floor(r()*1000),id:i})}
+ cust.sort((a,b)=>a.t-b.t);
+ return{G,plan,t:0,cust,ci:0,queue:[],serving:null,serveT:0,done:false,
+  stats:{walkers:n,sold:{lemonade:0,smoothie:0},revenue:0,cost:0,pricey:0,soldout:0,slow:0,busy:0,noice:0,happy:0},
+  stock:Object.assign({},G.stock),serveTime:G.up.help?.32:.6,qmax:5,events:[]}}
+function dayStep(D,dt){
+ if(D.done)return;
+ const G=D.G,tmp=G.today.temp,P=D.plan;D.t+=dt;D.events.length=0;
+ // arrivals (customers reach the stand)
+ while(D.ci<D.cust.length&&D.cust[D.ci].t<=D.t){const c=D.cust[D.ci++];decide(D,c,tmp,P)}
+ // patience
+ for(let i=D.queue.length-1;i>=0;i--){const c=D.queue[i];c.wait+=dt;if(c.wait>c.pat){D.queue.splice(i,1);c.state='left';c.why='slow';D.stats.slow++;D.events.push({k:'slow',c})}}
+ // serving
+ if(D.serving){D.serveT-=dt;if(D.serveT<=0){const c=D.serving;D.serving=null;const price=c.prod==='smoothie'?P.ps:P.pl;G.cash+=0;D.stats.revenue+=price;D.stats.sold[c.prod]++;c.state='left';c.why='bought';D.events.push({k:'sale',c,price});
+   if(c.grumble){D.stats.noice++}else D.stats.happy++}}
+ if(!D.serving&&D.queue.length){const c=D.queue.shift();
+  const need=c.prod==='smoothie'?'berry':'lemon';
+  if(D.stock[need]<1||D.stock.cup<1){c.state='left';c.why='soldout';D.stats.soldout++;D.events.push({k:'soldout',c})}
+  else{D.stock[need]-=1;D.stock.cup-=1;let usedIce=false;if(D.stock.ice>=1){D.stock.ice-=1;usedIce=true}c.grumble=(!usedIce&&tmp>=27);if(c.grumble)D.events.push({k:'noice',c});D.serving=c;D.serveT=D.serveTime;c.state='serve';D.events.push({k:'serve',c})}}
+ if(D.t>=DAY_LEN&&D.ci>=D.cust.length&&!D.serving&&!D.queue.length)D.done=true;
+ if(D.t>DAY_LEN+20)D.done=true;
+}
+function decide(D,c,tmp,P){
+ const G=D.G,noIce=D.stock.ice<1;
+ let prods=[c.pref];if(G.up.blend&&c.alt)prods.push(c.pref==='smoothie'?'lemonade':'smoothie');
+ let reason='pricey',choice=null;
+ for(const pr of prods){
+  const price=pr==='smoothie'?P.ps:P.pl,ref=refPrice(tmp,pr)*(noIce&&tmp>=27?.78:1)*(pr==='smoothie'?c.ws:c.wl);
+  if(price>ref){reason='pricey';continue}
+  const need=pr==='smoothie'?'berry':'lemon';
+  if(D.stock[need]<1||D.stock.cup<1){reason='soldout';continue}
+  choice=pr;break}
+ if(!choice){c.state='left';c.why=reason;if(reason==='pricey')D.stats.pricey++;else D.stats.soldout++;D.events.push({k:reason,c});return}
+ if(D.queue.length>=D.qmax){c.state='left';c.why='busy';D.stats.busy++;D.events.push({k:'busy',c});return}
+ c.prod=choice;c.wait=0;c.state='queue';D.queue.push(c);D.events.push({k:'join',c})
+}
+function finishDay(D){
+ const G=D.G,s=D.stats;
+ // costs: stock bought was paid at plan time (recorded in G.today.spent)
+ const spent=D.plan.spent||0,ad=D.plan.adCost||0;
+ G.cash+=s.revenue;
+ const profit=s.revenue-spent-ad;
+ const served=s.sold.lemonade+s.sold.smoothie,unhappy=s.pricey+s.soldout*.7+s.slow+s.noice*.6,sat=s.happy;
+ // reputation
+ const tot=Math.max(1,served+s.pricey+s.soldout+s.slow);
+ G.rep=clamp(G.rep+((sat-unhappy*1.2)/tot)*.12,.7,1.5);
+ // overnight
+ const sp=G.up.cool?.1:.35,st=D.stock;
+ const lost={lemon:Math.ceil(st.lemon*sp),berry:Math.ceil(st.berry*sp),ice:G.up.cool?Math.floor(st.ice*.4):st.ice};
+ G.stock={lemon:Math.max(0,st.lemon-lost.lemon),berry:Math.max(0,st.berry-lost.berry),ice:Math.max(0,st.ice-lost.ice),cup:st.cup};
+ const rec={day:G.day,weather:G.today.weather,temp:G.today.temp,revenue:s.revenue,spent:spent+ad,profit,cash:G.cash,served,pricey:s.pricey,soldout:s.soldout,slow:s.slow,busy:s.busy,noice:s.noice,walkers:s.walkers,lost,sold:Object.assign({},s.sold),rep:G.rep,pl:D.plan.pl,ps:D.plan.ps};
+ G.history.push(rec);G.totalProfit+=profit;
+ return rec}
+function nextDay(G){G.day++;if(G.day>DAYS){G.over=true;return}G.today=makeToday(G)}
+function canBuy(G,plan,k,q){return true}
+function planCost(G,buy){let c=0;for(const k in buy)c+=buy[k]*lotCost(G,k);return Math.round(c*100)/100}
+function applyBuy(G,buy,ad){const cost=planCost(G,buy);const adCost=ad||0;if(cost+adCost>G.cash+1e-9)return false;G.cash-=cost+adCost;for(const k in buy)G.stock[k]+=buy[k]*LOTS[k].lot;return {cost,adCost}}
+function buyUpgrade(G,id){const u=UPG.find(x=>x.id===id);if(!u||G.up[id]||G.cash<u.cost)return false;G.cash-=u.cost;G.up[id]=1;return true}
+function stars(cash){return cash>=700?3:cash>=450?2:cash>=250?1:0}
+// bot used by tests: buys for expected demand and picks the profit-maximising price
+function botPlan(G,opt){
+ opt=opt||{};const t=G.today;let best=null;
+ const ad=opt.ad||0;
+ for(let pl=.3;pl<=2.5;pl+=.05)for(let ps=G.up.blend?1:0;ps<=(G.up.blend?4:0);ps+=.1){
+  const eb=expectedBuyers(G,{pl:Math.round(pl*100)/100,ps:Math.round(ps*100)/100,ad}),rev=eb.lem*pl+eb.sm*ps;if(!best||rev>best.rev)best={pl:Math.round(pl*100)/100,ps:G.up.blend?Math.round(ps*100)/100:0,rev,eb}}
+ return best}
+//CORE-END
+
+// ------------------------------------------------ UI
+const cv=$('cv'),c=cv.getContext('2d'),panel=$('panel');
+const SW=360,SH=200,GY=170;
+let CW=360,CH=200,DPR=1;
+// canvas size from CSS aspect ratio
+function sizeCanvas(){const dpr=Math.min(2,window.devicePixelRatio||1),w=cv.clientWidth||360,h=Math.round(w*SH/SW);if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}CW=w;CH=h;DPR=dpr}
+if(window.ResizeObserver)new ResizeObserver(sizeCanvas).observe(cv);addEventListener('resize',sizeCanvas);
+let G=null,D=null,plan=null,phase='title',ents=[],vi=0,coins=[],parts=[],texts=[],time=0,speed=1,shown=null,clockAcc=0,rain=[],bgT=0;
+const best=store.get('best',{cash:0,stars:0,runs:0});
+const money=v=>'$'+(Math.round(v*100)/100).toFixed(2);
+const SFXs={tick(){tone(620,.04,'square',.05)},coin(){tone(1250,.08,'square',.07);tone(1650,.12,'square',.07,1,.06)},buy(){tone(500,.07,'triangle',.1);tone(750,.09,'triangle',.1,1,.06)},bad(){tone(200,.15,'triangle',.08,.7)},sad(){tone(300,.25,'triangle',.08,.6)},open(){[523,659,784].forEach((f,i)=>tone(f,.15,'triangle',.12,1,i*.09))},end(){[392,523,659,784,1047].forEach((f,i)=>tone(f,.25,'triangle',.13,1,i*.1))},pour(){noise(.18,.05,300)},up(){[600,800,1000,1300].forEach((f,i)=>tone(f,.12,'square',.07,1,i*.06))},cheer(){[523,659,784,1047,1319].forEach((f,i)=>tone(f,.22,'triangle',.14,1,i*.09))}};
+// ------------------------------------------------ plan helpers
+function suggest(G){
+ const bp=botPlan(G,{ad:plan.ad});
+ plan.pl=bp.pl;if(G.up.blend)plan.ps=bp.ps;
+ const eb=expectedBuyers(G,plan);const needL=Math.ceil(eb.lem*1.15),needS=G.up.blend?Math.ceil(eb.sm*1.15):0;
+ const b={lemon:Math.max(0,Math.ceil((needL-G.stock.lemon)/LOTS.lemon.lot)),berry:G.up.blend?Math.max(0,Math.ceil((needS-G.stock.berry)/LOTS.berry.lot)):0,cup:Math.max(0,Math.ceil((needL+needS-G.stock.cup)/LOTS.cup.lot)),ice:Math.max(0,Math.ceil((needL+needS-G.stock.ice)/LOTS.ice.lot))};
+ // fit cash
+ let guard=0;while(planCost(G,b)+plan.ad>G.cash+1e-9&&guard++<60){if(b.ice>0)b.ice--;else if(b.lemon>1)b.lemon--;else if(b.cup>1)b.cup--;else if(b.berry>0)b.berry--;else break}
+ plan.buy=b;
+}
+function newPlan(){plan={pl:plan?plan.pl:1,ps:plan?plan.ps:2,ad:0,buy:{lemon:0,ice:0,cup:0,berry:0}};suggest(G)}
+function saveGame(){try{store.set('save',{G:JSON.parse(JSON.stringify(G)),plan:plan&&{pl:plan.pl,ps:plan.ps}})}catch(e){}}
+function loadGame(){const s=store.get('save',null);if(!s||!s.G||s.G.over)return false;G=attachRng(s.G);plan={pl:s.plan?s.plan.pl:1,ps:s.plan?s.plan.ps:2,ad:0,buy:{lemon:0,ice:0,cup:0,berry:0}};return true}
+function clearSave(){store.set('save',null)}
+// ------------------------------------------------ HUD
+const setT=(el,t)=>{if(el._t!==t){el.textContent=t;el._t=t}};
+function hud(){
+ setT($('hDay'),'Day '+Math.min(DAYS,G?G.day:1)+'/'+DAYS);
+ let cash=G?G.cash:START_CASH;if(D&&phase==='day')cash+=D.stats.revenue;
+ setT($('hCash'),money(cash));setT($('hRep'),'⭐ '+(G?G.rep:1).toFixed(1));
+ const h=phase==='day'&&D?9+9*Math.min(1,D.t/DAY_LEN):9;const hh=Math.floor(h),mm=Math.floor((h-hh)*60/5)*5;
+ setT($('hClock'),(hh>12?hh-12:hh)+':'+String(mm).padStart(2,'0')+(hh>=12?' pm':' am'));
+}
+// ------------------------------------------------ panels
+function hold(el,fn){let tm=null,iv=null;const stop=()=>{clearTimeout(tm);clearInterval(iv)};el.addEventListener('pointerdown',e=>{e.preventDefault();audioInit();fn();tm=setTimeout(()=>{iv=setInterval(fn,75)},380)});['pointerup','pointerleave','pointercancel'].forEach(ev=>el.addEventListener(ev,stop))}
+function keepScroll(f){const y=panel.scrollTop;f();panel.scrollTop=y}
+function renderPlan(){
+ keepScroll(()=>{
+ const t=G.today,fw=WEATHER[t.fWeather],ev=EVENTS[t.event];
+ const eb=expectedBuyers(G,plan),pb=buyProb(plan.pl,t.temp,'lemonade',false);
+ const vibe=pb>=.8?'😍 Bargain: almost everyone buys':pb>=.55?'🙂 Fair price':pb>=.3?'😬 Pricey: many will say no':'🥶 Way too pricey';
+ const cost=planCost(G,plan.buy),total=cost+plan.ad,afford=total<=G.cash+1e-9;
+ const cupsL=Math.floor(Math.min(G.stock.lemon+plan.buy.lemon*LOTS.lemon.lot,G.stock.cup+plan.buy.cup*LOTS.cup.lot)),cupsS=G.up.blend?Math.floor(Math.min(G.stock.berry+plan.buy.berry*LOTS.berry.lot,G.stock.cup+plan.buy.cup*LOTS.cup.lot)):0;
+ let h=`<div class="card2 fc"><div class="ic">${fw.ic}</div><div><b>${fw.n}, about ${t.fTemp}°C</b><small>Forecast is right about 3 days in 4.${t.fTemp>=27?' Hot! Customers want ice.':t.fTemp<=18?' Chilly: expect fewer buyers.':''}</small>${ev.ic?`<small style="opacity:1;margin-top:3px">${ev.ic} ${ev.n}</small>`:''}</div></div>`;
+ h+=`<div class="card2"><b>Buy stock</b><div class="note">Today's prices. Lemons and berries spoil overnight.</div>`;
+ for(const k of ['lemon','ice','cup','berry']){if(k==='berry'&&!G.up.blend)continue;const L=LOTS[k],q=plan.buy[k];
+  h+=`<div class="row"><div class="nm">${L.ic} ${L.n} <small>${money(t.prices[k])} for ${L.lot} ${L.unit} · you have ${Math.floor(G.stock[k])}</small></div><div class="step"><button data-b="${k}" data-d="-1" ${q<=0?'disabled':''} aria-label="Less ${L.n}">−</button><span>${q}</span><button data-b="${k}" data-d="1" aria-label="More ${L.n}">+</button></div></div>`}
+ h+=`<div class="note" style="margin-top:6px">You can make <b>${cupsL}</b> lemonades${G.up.blend?` and <b>${cupsS}</b> smoothies`:''}. Each cup uses one lemon or berry serving, one ice and one cup.</div></div>`;
+ h+=`<div class="card2"><b>Set your prices</b>
+  <div class="row"><div class="nm">🍋 Lemonade<small>${vibe}</small></div><div class="step"><button data-p="pl" data-d="-.05" aria-label="Lower lemonade price">−</button><span style="min-width:62px">${money(plan.pl)}</span><button data-p="pl" data-d=".05" aria-label="Raise lemonade price">+</button></div></div>`;
+ if(G.up.blend)h+=`<div class="row"><div class="nm">🍓 Berry smoothie<small>Costs more, hot days love it</small></div><div class="step"><button data-p="ps" data-d="-.1" aria-label="Lower smoothie price">−</button><span style="min-width:62px">${money(plan.ps)}</span><button data-p="ps" data-d=".1" aria-label="Raise smoothie price">+</button></div></div>`;
+ h+=`<div class="note">About <b>${Math.round(eb.total)}</b> of ~${Math.round(eb.walkers)} passers-by should buy at these prices.</div></div>`;
+ h+=`<div class="card2"><b>Flyers</b> <span class="note">more walkers today</span><div class="seg" style="margin-top:6px">${[[0,'None'],[4,'$4'],[8,'$8']].map(([v,l])=>`<button data-ad="${v}" class="${plan.ad===v?'on':''}">${l}</button>`).join('')}</div></div>`;
+ h+=`<div class="card2"><div class="grid2"><span>Stock cost <b>${money(cost)}</b></span><span>Flyers <b>${money(plan.ad)}</b></span><span>Cash now <b>${money(G.cash)}</b></span><span>After buying <b style="color:${afford?'#1d7a2e':'#c22'}">${money(G.cash-total)}</b></span></div>${afford?'':'<div class="note" style="color:#c22">Not enough cash: buy a little less.</div>'}</div>`;
+ h+=`<div class="stk"><button class="big" id="go" ${afford&&(cupsL>0||cupsS>0)?'':'disabled'}>Open the stand ▶</button><button class="big alt" id="sg">Suggest a plan for me</button></div>`;
+ panel.innerHTML=h;
+ panel.querySelectorAll('[data-b]').forEach(b=>hold(b,()=>{const k=b.dataset.b,d=+b.dataset.d;plan.buy[k]=Math.max(0,Math.min(20,plan.buy[k]+d));SFXs.tick();renderPlan()}));
+ panel.querySelectorAll('[data-p]').forEach(b=>hold(b,()=>{const k=b.dataset.p,d=+b.dataset.d;plan[k]=Math.round(Math.max(.1,Math.min(k==='pl'?4:8,plan[k]+d))*100)/100;SFXs.tick();renderPlan()}));
+ panel.querySelectorAll('[data-ad]').forEach(b=>b.addEventListener('click',()=>{plan.ad=+b.dataset.ad;SFXs.tick();renderPlan()}));
+ $('go').addEventListener('click',openStand);$('sg').addEventListener('click',()=>{suggest(G);SFXs.buy();renderPlan()});
+ })}
+function openStand(){
+ audioInit();const r=applyBuy(G,plan.buy,plan.ad);if(!r)return;
+ const pl={pl:plan.pl,ps:G.up.blend?plan.ps:0,ad:plan.ad,spent:r.cost,adCost:r.adCost};
+ D=startDay(G,pl);phase='day';ents=[];vi=0;coins=[];parts=[];texts=[];speed=1;rain.length=0;shown=null;SFXs.open();renderDayPanel();hud();
+}
+function renderDayPanel(){
+ const s=D.stats,prog=Math.min(100,D.t/DAY_LEN*100);
+ panel.innerHTML=`<div class="card2"><b>The stand is open!</b><div class="bar"><i style="width:${prog}%"></i></div><div class="grid2"><span>Sold <b id="dS">${s.sold.lemonade+s.sold.smoothie}</b></span><span>Revenue <b id="dR">${money(s.revenue)}</b></span><span>Too pricey <b id="dP">${s.pricey}</b></span><span>Walked off <b id="dL">${s.slow+s.busy}</b></span><span>Sold out <b id="dO">${s.soldout}</b></span><span>Waiting <b id="dW">${D.queue.length}</b></span></div></div><div class="sp" id="sps"><button data-s="1" class="on">1x</button><button data-s="2">2x</button><button data-s="4">4x</button><button data-s="99">Skip ⏭</button></div><div class="note" style="margin-top:8px;text-align:center">Watch the thought bubbles: they tell you what customers think.</div>`;
+ panel.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{audioInit();speed=+b.dataset.s;panel.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('on',x===b));SFXs.tick()}));
+}
+function updDayPanel(){const s=D.stats,q=id=>$(id);if(!q('dS'))return;setT(q('dS'),s.sold.lemonade+s.sold.smoothie);setT(q('dR'),money(s.revenue));setT(q('dP'),s.pricey);setT(q('dL'),s.slow+s.busy);setT(q('dO'),s.soldout);setT(q('dW'),D.queue.length);const b=panel.querySelector('.bar i');if(b)b.style.width=Math.min(100,D.t/DAY_LEN*100)+'%'}
+let lastRec=null;
+function endDay(){
+ lastRec=finishDay(D);phase='summary';D=null;ents.forEach(e=>{if(e.state!=='gone')e.state='leave'});hud();
+ if(lastRec.profit>0)SFXs.cheer();else SFXs.sad();
+ renderSummary();panel.scrollTop=0;
+}
+function renderSummary(){
+ const r=lastRec;const W=WEATHER[r.weather];
+ let tips='';
+ if(r.pricey>=Math.max(4,r.served*.25))tips+=`<li>😬 <b>${r.pricey}</b> customers thought it was too pricey: try a lower price.</li>`;
+ if(r.pricey<=2&&r.served>8)tips+=`<li>😎 Almost nobody complained about price. You might charge a bit more.</li>`;
+ if(r.soldout>=3)tips+=`<li>😢 You sold out and ${r.soldout} customers left: buy more next time.</li>`;
+ if(r.slow+r.busy>=4)tips+=`<li>⌛ <b>${r.slow+r.busy}</b> customers walked off because of the queue: a helper or umbrella helps.</li>`;
+ if(r.noice>=3)tips+=`<li>🥵 <b>${r.noice}</b> grumbled about no ice on a hot day.</li>`;
+ if(r.lost&&(r.lost.lemon+r.lost.berry)>=4)tips+=`<li>🗑️ ${r.lost.lemon+r.lost.berry} servings of fruit spoiled overnight.</li>`;
+ if(!tips)tips='<li>🙂 Smooth day. Customers were happy.</li>';
+ let h=`<div class="card2"><div class="fc"><div class="ic">${W.ic}</div><div><b>Day ${r.day} report</b><small>${W.n}, ${r.temp}°C · reputation ⭐ ${r.rep.toFixed(1)}</small></div></div>
+ <div class="grid2" style="margin-top:8px"><span>Passers-by <b>${r.walkers}</b></span><span>Cups sold <b>${r.served}</b></span><span>Revenue <b>${money(r.revenue)}</b></span><span>Costs <b>${money(r.spent)}</b></span></div>
+ <div style="margin-top:8px;font-size:20px;font-weight:900;color:${r.profit>=0?'#1d7a2e':'#c22'}">${r.profit>=0?'Profit +':'Loss '}${money(r.profit)}</div></div>
+ <div class="card2"><b>What customers said</b><ul style="margin:6px 0 0 18px;font-size:14px;line-height:1.45">${tips}</ul></div>
+ <div class="card2"><b>Your cash</b><canvas id="chart" style="width:100%;aspect-ratio:2/1;display:block;margin-top:6px" aria-label="Profit per day and cash chart"></canvas><div class="note" style="margin-top:4px"><span style="color:#1b9aaa">■</span> profit per day &nbsp; <span style="color:#ff7a1a">━</span> cash</div></div>`;
+ h+=`<div class="card2"><b>Upgrades</b> <span class="note">cash ${money(G.cash)}</span>`;
+ for(const u of UPG){const own=G.up[u.id],ok=G.cash>=u.cost;h+=`<div class="up"><div class="nm">${u.ic} ${u.n}<small>${u.d}</small></div><button data-u="${u.id}" ${own||!ok?'disabled':''}>${own?'Owned ✓':money(u.cost)}</button></div>`}
+ h+=`</div><button class="big" id="nx">${G.day>=DAYS?'See final results ▶':'Next day ▶'}</button>`;
+ panel.innerHTML=h;
+ panel.querySelectorAll('[data-u]').forEach(b=>b.addEventListener('click',()=>{audioInit();if(buyUpgrade(G,b.dataset.u)){SFXs.up();hud();keepScroll(renderSummary)}}));
+ $('nx').addEventListener('click',()=>{audioInit();SFXs.tick();nextMorning()});
+ drawChart();
+}
+function drawChart(){
+ const cvs=$('chart');if(!cvs)return;const dpr=Math.min(2,window.devicePixelRatio||1),w=cvs.clientWidth||300,h=Math.round(w/2);cvs.width=w*dpr;cvs.height=h*dpr;const x=cvs.getContext('2d');x.scale(dpr,dpr);
+ const H=G.history,n=DAYS,L=36,B=22,T=10,R=44,pw=w-L-R,ph=h-T-B;
+ let mn=0,mx=60;for(const r of H){mx=Math.max(mx,r.cash,r.profit);mn=Math.min(mn,r.profit)}mx=Math.ceil(mx/50)*50;mn=Math.floor(mn/20)*20;
+ const X=i=>L+(i+.5)/n*pw,Y=v=>T+ph-(v-mn)/(mx-mn)*ph;
+ x.font='11px "Trebuchet MS",system-ui';x.textAlign='right';x.fillStyle='#7a6a40';x.strokeStyle='#efe0a8';x.lineWidth=1;
+ const ticks=4;for(let i=0;i<=ticks;i++){const v=mn+(mx-mn)*i/ticks,y=Y(v);x.beginPath();x.moveTo(L,y);x.lineTo(L+pw,y);x.stroke();x.fillText('$'+Math.round(v),L-4,y+4)}
+ x.textAlign='center';for(let i=0;i<n;i++){if(i%2===0||n<8)x.fillText(String(i+1),X(i),h-6)}
+ x.strokeStyle='#bfa75a';x.beginPath();x.moveTo(L,Y(0));x.lineTo(L+pw,Y(0));x.stroke();
+ const bw=Math.max(4,pw/n*.55);
+ H.forEach((r,i)=>{x.fillStyle=r.profit>=0?'#1b9aaa':'#d94f4f';const y0=Y(0),y1=Y(r.profit);x.fillRect(X(i)-bw/2,Math.min(y0,y1),bw,Math.max(1,Math.abs(y1-y0)))});
+ x.strokeStyle='#ff7a1a';x.lineWidth=3;x.lineJoin='round';x.beginPath();x.moveTo(L,Y(START_CASH));H.forEach((r,i)=>x.lineTo(X(i),Y(r.cash)));x.stroke();
+ H.forEach((r,i)=>{x.fillStyle='#ff7a1a';x.beginPath();x.arc(X(i),Y(r.cash),3.4,0,6.3);x.fill()});
+ const last=H[H.length-1];if(last){x.fillStyle='#b24c00';x.font='900 12px "Trebuchet MS"';x.textAlign='left';x.fillText('$'+Math.round(last.cash),X(H.length-1)+7,Y(last.cash)+4)}
+}
+function nextMorning(){
+ nextDay(G);
+ if(G.over){finalScreen();return}
+ phase='plan';newPlan();saveGame();hud();ents.length=0;renderPlan();panel.scrollTop=0;
+}
+function finalScreen(){
+ phase='end';clearSave();const st=stars(G.cash);best.runs++;const nb=G.cash>best.cash;if(nb){best.cash=Math.round(G.cash*100)/100}best.stars=Math.max(best.stars,st);store.set('best',best);
+ const bd=G.history.reduce((a,r)=>r.profit>a.profit?r:a,G.history[0]);
+ SFXs.cheer();
+ showOv(st>=3?'Lemonade legend!':st>=2?'Great stand!':st>=1?'Nice work!':'Keep squeezing!',`<div style="font-size:44px;letter-spacing:6px;margin:4px 0">${[0,1,2].map(i=>'<span style="color:'+(i<st?'#ffcf4a':'#6b5f99')+'">★</span>').join('')}</div>Final cash <b style="font-size:24px">${money(G.cash)}</b>${nb?' 🏆 new best':''}<br>Started with ${money(START_CASH)} · best day ${money(bd.profit)} (day ${bd.day})<br><small>Stars: $250 / $450 / $700. Best ever ${money(best.cash)}</small>`,[{t:'Play again',fn:newRun},{t:'See my stats',alt:1,fn:()=>{hideOv();phase='summary';renderFinal()}}]);
+}
+function renderFinal(){
+ let h=`<div class="card2"><b>Your 14 days</b><canvas id="chart" style="width:100%;aspect-ratio:2/1;display:block;margin-top:6px"></canvas></div><button class="big" id="pa">Play again</button>`;panel.innerHTML=h;lastRec=G.history[G.history.length-1];$('pa').addEventListener('click',newRun);drawChart();
+}
+function newRun(){
+ audioInit();clearSave();G=newGame(Math.floor(Math.random()*1e9)+1);plan=null;newPlan();phase='plan';D=null;ents=[];hideOv();LOOP.paused=false;hud();renderPlan();panel.scrollTop=0;saveGame()
+}
+function titleScreen(){
+ const sv=store.get('save',null);const b=[{t:'▶ New game',fn:newRun}];
+ if(sv&&sv.G&&!sv.G.over)b.unshift({t:'Continue (day '+sv.G.day+')',fn:()=>{audioInit();if(loadGame()){phase='plan';hideOv();LOOP.paused=false;hud();renderPlan();panel.scrollTop=0}}});
+ showOv('Zestville','Run a lemonade and smoothie stand for 14 days. Read the weather, buy stock, set your price, and watch the customers!',b,best.runs?'Best cash '+money(best.cash)+' · '+'★'.repeat(best.stars)+'☆'.repeat(3-best.stars):'');
+}
+function pauseGame(){if(phase!=='day'||LOOP.paused||ovOpen())return;LOOP.paused=true;showOv('Paused','The day is on hold.',[{t:'Resume',fn:()=>{hideOv();LOOP.paused=false}},{t:'Quit to title',alt:1,fn:()=>{LOOP.paused=false;phase='title';titleScreen()}}])}
+$('bp').addEventListener('click',()=>{if(ovOpen()&&LOOP.paused){hideOv();LOOP.paused=false}else pauseGame()});
+addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='p'){if(ovOpen()&&LOOP.paused){hideOv();LOOP.paused=false}else pauseGame()}});
+// ------------------------------------------------ scene entities
+const SKIN=['#ffd9b8','#f1b98e','#c98a5e','#8d5a3a'],SHIRT=['#ff6f91','#6ec6ff','#8fe388','#ffb347','#b48cff','#ff8a65','#4dd0c4'],HAIR=['#3a2418','#7a4a22','#222','#d9a43a','#b0432e'];
+function spawnEnt(c){const left=(c.id%2)===0;const e={c,x:left?-24:SW+24,y:GY,side:left?-1:1,state:'walk',tx:SW/2+(left?-82:82),bub:null,bt:0,ph:Math.random()*6,look:c.look,vx:0,off:0};ents.push(e);c.ent=e}
+function bubble(e,kind){e.bub=kind;e.bt=1.6}
+function handleEvents(){
+ for(const ev of D.events){const e=ev.c.ent;if(!e)continue;
+  if(ev.k==='join'){bubble(e,ev.c.prod==='smoothie'?'🍓':'🍋');e.state='queue'}
+  else if(ev.k==='pricey'){bubble(e,'💸');e.state='leave';SFXs.bad()}
+  else if(ev.k==='soldout'){bubble(e,'😢');e.state='leave'}
+  else if(ev.k==='busy'){bubble(e,'🚶');e.state='leave'}
+  else if(ev.k==='slow'){bubble(e,'⌛');e.state='leave'}
+  else if(ev.k==='serve'){e.state='serve';SFXs.pour()}
+  else if(ev.k==='noice'){bubble(e,'🥵')}
+  else if(ev.k==='sale'){bubble(e,e.c.grumble?'😅':'😋');e.state='leave';coins.push({x:SW/2,y:GY-50,t:0,v:ev.price});texts.push({x:SW/2,y:GY-70,s:'+'+money(ev.price),life:1});SFXs.coin()}
+ }
+}
+function queuePos(){ // assign target x for queued customers per side
+ const L=[],R=[];for(const c of D.queue){(c.ent.side<0?L:R).push(c.ent)}
+ L.forEach((e,i)=>{e.tx=SW/2-52-i*24});R.forEach((e,i)=>{e.tx=SW/2+52+i*24});
+ if(D.serving&&D.serving.ent){const e=D.serving.ent;e.tx=SW/2+e.side*38}
+}
+// ------------------------------------------------ update
+function update(dt){
+ time+=dt;bgT+=dt;
+ if(phase==='day'&&D){
+  const steps=speed>=99?Math.ceil(DAY_LEN/dt):speed;
+  for(let s=0;s<steps&&D&&!D.done;s++){
+   dayStep(D,dt);
+   while(vi<D.cust.length&&D.cust[vi].t-2.6<=D.t){spawnEnt(D.cust[vi]);vi++}
+   handleEvents();
+   if(speed>=99){/* skip: keep visuals minimal */}
+  }
+  if(D){queuePos();updDayPanel();if(D.done)endDay()}
+  hud();
+ }
+ for(const e of ents){
+  if(e.bt>0)e.bt-=dt;
+  let target=e.state==='leave'?(e.side<0?-40:SW+40):e.tx;
+  const dx=target-e.x,sp=e.state==='leave'?64:78;
+  if(Math.abs(dx)>1.5){e.vx=Math.sign(dx)*sp;e.x+=e.vx*dt;e.ph+=dt*9}else{e.vx=0;e.ph+=dt*1.2}
+  if(e.state==='leave'&&(e.x<-30||e.x>SW+30))e.state='gone';
+ }
+ if(ents.length&&(time*2|0)!==((time-dt)*2|0))ents=ents.filter(e=>e.state!=='gone');
+ for(let i=coins.length-1;i>=0;i--){const k=coins[i];k.t+=dt*1.7;if(k.t>=1)coins.splice(i,1)}
+ for(let i=texts.length-1;i>=0;i--){texts[i].life-=dt;texts[i].y-=22*dt;if(texts[i].life<=0)texts.splice(i,1)}
+ if(G&&G.today&&(phase==='day'||phase==='plan'||phase==='summary')){const w=phase==='plan'?G.today.fWeather:G.today.weather;if(w==='rain'&&rain.length<90&&(phase==='day'||phase==='summary')){for(let i=0;i<3;i++)rain.push({x:Math.random()*SW,y:-10,v:260+Math.random()*100})}
+  for(let i=rain.length-1;i>=0;i--){const r=rain[i];r.y+=r.v*dt;r.x-=40*dt;if(r.y>GY+14)rain.splice(i,1)}}
+}
+// ------------------------------------------------ render scene
+function lerpC(a,b,t){const pa=parseInt(a.slice(1),16),pb=parseInt(b.slice(1),16);const r=(pa>>16)+((pb>>16)-(pa>>16))*t,g=((pa>>8)&255)+(((pb>>8)&255)-((pa>>8)&255))*t,bl=(pa&255)+((pb&255)-(pa&255))*t;return 'rgb('+(r|0)+','+(g|0)+','+(bl|0)+')'}
+function render(){
+ if(!cv._init){sizeCanvas();cv._init=1}
+ const c2=c;c2.setTransform(DPR*CW/SW,0,0,DPR*CW/SW,0,0);
+ const g=G||{today:{weather:'sunny',temp:25},up:{}};const t=g.today;const w=(phase==='day'||phase==='summary')?t.weather:(phase==='plan'?t.fWeather:'sunny');
+ const dayT=phase==='day'&&D?clamp(D.t/DAY_LEN,0,1):(phase==='summary'?1:0);
+ // sky
+ const sky={sunny:['#6fcaff','#d8f3ff'],hot:['#ffb36b','#ffe9b8'],cloudy:['#9fb4c8','#dfe7ee'],rain:['#6a7f95','#a9b6c4']}[w]||['#6fcaff','#d8f3ff'];
+ c2.fillStyle=sky[1];c2.fillRect(0,0,SW,SH);c2.fillStyle=sky[0];c2.beginPath();c2.moveTo(0,0);c2.lineTo(SW,0);c2.lineTo(SW,GY*.38);c2.lineTo(0,GY*.62);c2.closePath();c2.fill();
+ // sun / clouds
+ const sx=40+dayT*280,sy=80-Math.sin(dayT*3.14)*54;
+ if(w==='sunny'||w==='hot'){const r=w==='hot'?26:20;c2.fillStyle='rgba(255,255,255,.45)';c2.beginPath();for(let i=0;i<6;i++)c2.lineTo(sx+Math.cos(i*1.047)*r*1.7,sy+Math.sin(i*1.047)*r*1.7);c2.fill();c2.fillStyle=w==='hot'?'#ff8a1a':'#ffd93b';c2.beginPath();for(let i=0;i<6;i++)c2.lineTo(sx+Math.cos(i*1.047)*r,sy+Math.sin(i*1.047)*r);c2.fill();c2.fillStyle='rgba(0,0,0,.12)';c2.beginPath();c2.moveTo(sx,sy);c2.lineTo(sx+r,sy);c2.lineTo(sx+Math.cos(1.047)*r,sy+Math.sin(1.047)*r);c2.lineTo(sx+Math.cos(2.094)*r,sy+Math.sin(2.094)*r);c2.lineTo(sx-r,sy);c2.fill();if(w==='hot'){c2.strokeStyle='rgba(255,255,255,.25)';c2.lineWidth=2;for(let i=0;i<4;i++){c2.beginPath();for(let x=0;x<SW;x+=6)c2.lineTo(x,GY-8-i*6+Math.sin(x*.08+time*3+i)*2);c2.stroke()}}}
+ const nc=w==='cloudy'||w==='rain'?5:2;
+ for(let i=0;i<nc;i++){const cx=((i*97+time*(5+i*2))%(SW+120))-60,cy=26+(i*29)%60;c2.fillStyle=w==='rain'?'rgba(90,105,125,.9)':w==='cloudy'?'rgba(255,255,255,.9)':'rgba(255,255,255,.8)';c2.beginPath();c2.moveTo(cx-38,cy+10);c2.lineTo(cx-26,cy-4);c2.lineTo(cx-10,cy-4);c2.lineTo(cx,cy-16);c2.lineTo(cx+14,cy-6);c2.lineTo(cx+30,cy-4);c2.lineTo(cx+42,cy+10);c2.closePath();c2.fill()}
+ // skyline
+ for(let i=0;i<9;i++){const bh=36+((i*53)%40),bx=i*42-6,by=GY-bh-24,bw=26;c2.fillStyle=lerpC('#8fe0d2','#6f9a94',w==='rain'?.7:.1);c2.fillRect(bx,by,bw,bh);c2.fillStyle=lerpC('#5bbfb0','#4a7a76',w==='rain'?.7:.1);c2.beginPath();c2.moveTo(bx+bw,by);c2.lineTo(bx+bw+10,by-6);c2.lineTo(bx+bw+10,by+bh-6);c2.lineTo(bx+bw,by+bh);c2.fill();c2.fillStyle=lerpC('#c9f5ec','#9fc4be',w==='rain'?.7:.1);c2.beginPath();c2.moveTo(bx,by);c2.lineTo(bx+10,by-6);c2.lineTo(bx+bw+10,by-6);c2.lineTo(bx+bw,by);c2.fill()}
+ c2.fillStyle=lerpC('#6fcf86','#4f9a66',w==='rain'?.6:0);for(let i=0;i<8;i++){const tx=i*52+14,th=22+(i%3)*5;c2.beginPath();c2.moveTo(tx,GY-24-th);c2.lineTo(tx-14,GY-20);c2.lineTo(tx,GY-14);c2.closePath();c2.fill();c2.fillStyle=lerpC('#4fb06a','#3a7a50',w==='rain'?.6:0);c2.beginPath();c2.moveTo(tx,GY-24-th);c2.lineTo(tx+14,GY-20);c2.lineTo(tx,GY-14);c2.closePath();c2.fill();c2.fillStyle=lerpC('#6fcf86','#4f9a66',w==='rain'?.6:0)}
+ // street
+ c2.fillStyle='#7fe0b0';c2.fillRect(0,GY-10,SW,10);c2.fillStyle='#4fb98a';c2.fillRect(0,GY-10,SW,2);
+ c2.fillStyle='#ffe9a8';c2.fillRect(0,GY,SW,SH-GY);c2.fillStyle='#f5d27a';for(let i=-2;i<10;i++){c2.beginPath();c2.moveTo(i*52,GY);c2.lineTo(i*52+26,GY);c2.lineTo(i*52+26-30,SH);c2.lineTo(i*52-30,SH);c2.fill()}c2.fillStyle='#fff';c2.fillRect(0,GY+16,SW,2);
+ // entities behind (leaving/walking) then stand then entities in front
+ drawStand(c2,g,w);
+ for(const e of ents)drawCust(c2,e);
+ // coins fly
+ for(const k of coins){const e=k.t,x=SW/2+(SW-28-SW/2)*e,y=(GY-50)+(10-(GY-50))*e-Math.sin(e*3.14)*30;c2.fillStyle='#ffd23f';c2.beginPath();c2.arc(x,y,5,0,6.3);c2.fill();c2.strokeStyle='#c98700';c2.lineWidth=1.5;c2.stroke()}
+ for(const tx of texts){c2.globalAlpha=clamp(tx.life*2,0,1);outText(c2,tx.s,tx.x,tx.y,'#fff7b0',13);c2.globalAlpha=1}
+ // rain
+ if(rain.length){c2.strokeStyle='rgba(200,225,255,.7)';c2.lineWidth=1;c2.beginPath();for(const r of rain){c2.moveTo(r.x,r.y);c2.lineTo(r.x+3,r.y+9)}c2.stroke()}
+ // evening tint
+ if(phase==='day'||phase==='summary'){const k=Math.max(0,dayT-.6)/.4;if(k>0){c2.fillStyle='rgba(255,120,40,'+(k*.22)+')';c2.fillRect(0,0,SW,SH)}const m=Math.max(0,.15-dayT)/.15;if(m>0){c2.fillStyle='rgba(255,220,160,'+(m*.18)+')';c2.fillRect(0,0,SW,SH)}}
+ // weather label
+ if(phase==='plan'||phase==='day'){c2.textAlign='left';const W=WEATHER[w];outText(c2,W.ic+' '+(phase==='plan'?t.fTemp:t.temp)+'°',8,20,'#fff',13,'left')}
+ if(phase==='day'&&D){const sp=speed>=99?'⏭':speed+'x';outText(c2,sp,SW-8,20,'#fff',12,'right')}
+ if(phase==='plan'||phase==='title'){c2.fillStyle='rgba(255,255,255,0)';}
+}
+function drawStand(c,g,w){
+ const x=SW/2,serv=D&&D.serving;
+ // helper / cooler / umbrella / blender decor (behind)
+ if(g.up.shade){const ux=x-82;c.fillStyle='#e85d75';c.beginPath();c.moveTo(ux-34,GY-72);c.quadraticCurveTo(ux,GY-98,ux+34,GY-72);c.lineTo(ux-34,GY-72);c.fill();c.fillStyle='#fff';for(let i=-1;i<=1;i+=2){c.beginPath();c.moveTo(ux+i*17,GY-72);c.quadraticCurveTo(ux+i*8,GY-90,ux,GY-90);c.lineTo(ux,GY-72);c.fill()}c.fillStyle='#7a4a22';c.fillRect(ux-1.5,GY-72,3,62)}
+ // stall body
+ c.fillStyle='rgba(0,0,0,.18)';c.beginPath();c.ellipse(x,GY+2,64,6,0,0,6.3);c.fill();
+ c.fillStyle='#8a5a22';c.beginPath();c.moveTo(x+52,GY-52);c.lineTo(x+68,GY-62);c.lineTo(x+68,GY-12);c.lineTo(x+52,GY-2);c.fill();c.fillStyle='#e8b46a';c.beginPath();c.moveTo(x-52,GY-52);c.lineTo(x-36,GY-62);c.lineTo(x+68,GY-62);c.lineTo(x+52,GY-52);c.fill();c.fillStyle='#b9792f';c.fillRect(x-52,GY-52,104,50);c.fillStyle='#d99a4e';c.fillRect(x-52,GY-52,104,10);
+ c.fillStyle='#9a6322';for(let i=0;i<5;i++)c.fillRect(x-52+i*21+3,GY-40,2,38);
+ // chalk board price
+ c.fillStyle='#2f3d36';rrect(c,x-30,GY-34,60,24,3);c.fill();c.strokeStyle='#e8c98a';c.lineWidth=2;c.stroke();
+ if(D||plan){const P=D?D.plan:plan;c.fillStyle='#fff';c.font='700 9px "Trebuchet MS"';c.textAlign='center';c.fillText('🍋 '+money(P.pl),x,GY-22);if(g.up.blend)c.fillText('🍓 '+money(P.ps),x,GY-12)}
+ // server
+ const bob=serv?Math.sin(time*14)*2:Math.sin(time*2)*1;
+ const vx=x+(g.up.help?-14:0);
+ drawVendor(c,vx,GY-52+bob,'#ff9d2e',!!serv);
+ if(g.up.help)drawVendor(c,x+22,GY-52+(serv?Math.sin(time*14+1)*2:0),'#6ec6ff',false);
+ // counter + jug
+ c.fillStyle='#e9b46a';rrect(c,x-58,GY-56,116,8,3);c.fill();c.fillStyle='#fff3c4';rrect(c,x-54,GY-60,108,4,2);c.fill();
+ c.fillStyle='#ffe566';rrect(c,x-46,GY-72,16,16,4);c.fill();c.fillStyle='rgba(255,255,255,.6)';c.fillRect(x-43,GY-70,3,12);c.fillStyle='#fff';c.fillRect(x-46,GY-74,16,3);
+ for(let i=0;i<3;i++){c.fillStyle='rgba(255,255,255,.8)';c.fillRect(x+30+i*7,GY-66,5,9);c.fillStyle='#ffe566';c.fillRect(x+30+i*7,GY-63,5,6)}
+ if(g.up.blend){c.fillStyle='#ff5a8a';rrect(c,x-22,GY-74,12,18,3);c.fill();c.fillStyle='#fff';c.fillRect(x-24,GY-76,16,3)}
+ // awning
+ const al=g.up.corner?['#ff5a5a','#fff']:['#ff7a1a','#fff3c4'];
+ for(let i=0;i<8;i++){c.fillStyle=i%2?al[1]:al[0];c.beginPath();c.moveTo(x-64+i*16,GY-96);c.lineTo(x-48+i*16,GY-96);c.lineTo(x-50+i*16,GY-78);c.arc(x-56+i*16,GY-78,6,0,3.14);c.closePath();c.fill()}
+ c.fillStyle='#7a4a22';c.fillRect(x-62,GY-96,3,50);c.fillRect(x+59,GY-96,3,50);
+ if(g.up.sign){c.fillStyle='#fff3c4';rrect(c,x-30,GY-122,60,22,6);c.fill();c.strokeStyle='#ff7a1a';c.lineWidth=3;c.stroke();c.fillStyle='#ff7a1a';c.font='900 12px "Trebuchet MS"';c.textAlign='center';c.fillText('LEMONADE',x,GY-107)}
+ if(g.up.corner){c.strokeStyle='#7a4a22';c.lineWidth=1;c.beginPath();c.moveTo(x-110,GY-90);c.quadraticCurveTo(x,GY-70,x+110,GY-90);c.stroke();for(let i=0;i<9;i++){const px=x-100+i*25,py=GY-90+Math.sin((px-x+110)/220*3.14)*14;c.fillStyle=['#ff5a5a','#ffd23f','#4dd0c4','#b48cff'][i%4];c.beginPath();c.moveTo(px-5,py);c.lineTo(px+5,py);c.lineTo(px,py+9);c.fill()}}
+ if(g.up.cool){c.fillStyle='#4aa3df';rrect(c,x+66,GY-24,26,22,3);c.fill();c.fillStyle='#8fcdf2';c.fillRect(x+66,GY-24,26,6);c.fillStyle='#fff';c.fillRect(x+76,GY-30,6,3)}
+ else{c.fillStyle='#8a5a2b';rrect(c,x+68,GY-18,20,16,3);c.fill();c.fillStyle='#ffe566';c.beginPath();c.arc(x+78,GY-18,5,0,3.14,true);c.fill()}
+}
+function drawVendor(c,x,y,col,pour){
+ c.fillStyle='#ffd9b8';c.beginPath();c.arc(x,y-12,9,0,6.3);c.fill();
+ c.fillStyle='#f4d27a';c.beginPath();c.ellipse(x,y-18,15,4,0,0,6.3);c.fill();c.beginPath();c.arc(x,y-20,8,3.14,6.3);c.fill();c.fillStyle='#e0572d';c.fillRect(x-8,y-21,16,2.5);
+ c.fillStyle='#2a1a3a';c.beginPath();c.arc(x-3,y-12,1.3,0,6.3);c.arc(x+3,y-12,1.3,0,6.3);c.fill();c.strokeStyle='#2a1a3a';c.lineWidth=1;c.beginPath();c.arc(x,y-9,2.8,.2,2.9);c.stroke();
+ c.fillStyle=col;rrect(c,x-9,y-3,18,14,5);c.fill();c.fillStyle='#fff';c.fillRect(x-9,y+3,18,3);
+ if(pour){c.strokeStyle=col;c.lineWidth=4;c.lineCap='round';c.beginPath();c.moveTo(x+8,y+3);c.lineTo(x+18,y+10+Math.sin(time*14)*3);c.stroke()}
+}
+function drawCust(c,e){
+ if(e.state==='gone')return;
+ const s=e.look,skin=SKIN[s%4],shirt=SHIRT[(s>>2)%7],hair=HAIR[(s>>4)%5],hat=(s>>6)%4;const moving=Math.abs(e.vx)>1;
+ const leg=moving?Math.sin(e.ph)*5:0,bob=moving?Math.abs(Math.sin(e.ph))*-2:0;
+ const x=e.x,y=e.y+bob,dir=e.vx!==0?Math.sign(e.vx):(x<SW/2?1:-1);
+ c.fillStyle='rgba(0,0,0,.2)';c.beginPath();c.ellipse(x,e.y+1,9,3,0,0,6.3);c.fill();
+ c.strokeStyle='#3a3350';c.lineWidth=3.2;c.lineCap='round';c.beginPath();c.moveTo(x-3,y-12);c.lineTo(x-3+leg,y-1);c.moveTo(x+3,y-12);c.lineTo(x+3-leg,y-1);c.stroke();
+ c.fillStyle=shirt;rrect(c,x-8,y-30,16,20,6);c.fill();c.fillStyle='rgba(255,255,255,.28)';c.fillRect(x-6,y-28,5,3);
+ c.fillStyle=skin;c.beginPath();c.arc(x,y-38,9,0,6.3);c.fill();
+ if(hat===0){c.fillStyle=hair;c.beginPath();c.arc(x,y-40,9,3.14,6.3);c.fill()}else if(hat===1){c.fillStyle=shirt;c.beginPath();c.arc(x,y-40,9.5,3.14,6.3);c.fill();c.fillRect(x+(dir>0?0:-12),y-41,12,3)}else if(hat===2){c.fillStyle='#ff8ab0';c.beginPath();c.arc(x,y-40,9,3.3,6.1);c.fill();c.beginPath();c.arc(x-7,y-44,3.5,0,6.3);c.arc(x-3,y-46,3.5,0,6.3);c.fill()}else{c.fillStyle=hair;c.beginPath();c.arc(x,y-41,10,3,6.4);c.fill();c.fillRect(x-10,y-41,4,10)}
+ c.fillStyle='#2a1a3a';c.beginPath();c.arc(x+dir*3-2,y-38,1.3,0,6.3);c.arc(x+dir*3+3,y-38,1.3,0,6.3);c.fill();
+ if(e.bub&&e.bt>0){const a=clamp(e.bt*2,0,1);c.globalAlpha=a;const by=y-62-(1.6-e.bt)*3;c.fillStyle='#fff';rrect(c,x-13,by-13,26,24,10);c.fill();c.beginPath();c.moveTo(x-3,by+10);c.lineTo(x,by+17);c.lineTo(x+4,by+10);c.fill();c.strokeStyle='rgba(0,0,0,.15)';c.lineWidth=1;rrect(c,x-13,by-13,26,24,10);c.stroke();c.font='15px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';c.textAlign='center';c.fillStyle='#000';c.fillText(e.bub,x,by+5);c.globalAlpha=1}
+}
+// ------------------------------------------------ boot
+G=newGame(7);plan=null;newPlan();hud();renderPlan();
+phase='title';titleScreen();
+runLoop(update,render);
+window.__t={get G(){return G},get D(){return D},get phase(){return phase},perf:perfStats,newRun,openStand,setSpeed:v=>{speed=v},get plan(){return plan},renderPlan,nextMorning,endDay,newGame,startDay,dayStep,finishDay,botPlan,expectedBuyers};
+
+</script></body></html>

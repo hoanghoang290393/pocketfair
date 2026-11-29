@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" data-slug="typing-game-keyrain"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Keyrain – Free Online Typing Game, No Download</title>
+<meta name="description" content="Keyrain is a free typing game. Type the falling words before they hit the garden, build combos, track your WPM and accuracy. Works on phones too.">
+<link rel="canonical" href="https://hoanghoang290393.github.io/pocketfair/typing-game-keyrain/">
+<meta property="og:title" content="Keyrain – Free Online Typing Game, No Download"><meta property="og:description" content="Type the falling words before they hit the garden, build combos, track your WPM and accuracy. Free, no sign-up."><meta property="og:type" content="website"><meta property="og:url" content="https://hoanghoang290393.github.io/pocketfair/typing-game-keyrain/"><meta property="og:image" content="https://hoanghoang290393.github.io/pocketfair/typing-game-keyrain/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0d0d24">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Keyrain","genre":"Word","gamePlatform":"Web browser","applicationCategory":"Game","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/json" id="pf-meta">{"name":"Keyrain","slug":"typing-game-keyrain","genre":"Word","ages":"all ages","blurb":"Type the falling words before they reach the garden. Combos, WPM and levels.","emoji":"⌨️","color":"#ff5fa2"}</script>
+<style>
+:root{--bg:#150f3a;--ink:#f4f1ff;--dim:#c9c0f5;--ac:#ff5fa2;--acd:#b0306c;--hot:#ffd84d;--card1:#3a2a8f;--card2:#241a63;--maxw:980px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font:16px/1.55 "Avenir Next Rounded","SF Pro Rounded","Trebuchet MS",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+body{padding-bottom:env(safe-area-inset-bottom)}
+#top{height:52px;display:flex;align-items:center;gap:6px;padding:env(safe-area-inset-top) 10px 0;max-width:var(--maxw);margin:0 auto}
+#top a{color:var(--dim);font-size:13px;text-decoration:none;white-space:nowrap;min-height:44px;display:flex;align-items:center;font-weight:700}
+#top h1{flex:1;font:800 19px "Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.5px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.ib{min-width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:18px;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center}
+.ib:active{background:rgba(255,255,255,.3)}
+.ib:focus-visible,.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.btn{font:800 20px "Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;color:var(--btnink,#fff);background:var(--ac);border:0;border-radius:999px;padding:12px 34px;min-height:54px;cursor:pointer;box-shadow:0 6px 0 var(--acd),0 12px 22px rgba(0,0,0,.3);transition:transform .08s,box-shadow .08s;letter-spacing:.5px;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--acd),0 4px 10px rgba(0,0,0,.3)}
+.btn.sec{background:rgba(255,255,255,.16);box-shadow:0 5px 0 rgba(0,0,0,.25);font-size:16px;padding:8px 22px;min-height:46px}
+.btn.sec:active{box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.stage{position:relative;margin:0 auto;width:min(100%,var(--maxw));overflow:hidden;border-radius:18px;user-select:none;-webkit-user-select:none;touch-action:none}
+.ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(8,6,30,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:5;padding:14px;text-align:center}
+.ov.hide{display:none}
+.card{background:linear-gradient(180deg,var(--card1),var(--card2));border:2px solid rgba(255,255,255,.18);border-radius:26px;padding:22px 22px 24px;max-width:430px;width:100%;box-shadow:0 18px 50px rgba(0,0,0,.45);animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+.card h2{font:900 34px/1.1 "Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35);margin-bottom:6px}
+.card p{color:var(--dim);margin:6px 0 14px;font-size:15px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 16px}
+.stats div{background:rgba(0,0,0,.25);border-radius:14px;padding:8px 6px}
+.stats b{display:block;font:900 24px "Arial Rounded MT Bold","Trebuchet MS",sans-serif;color:#fff}
+.stats span{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;font-weight:700}
+#how{max-width:760px;margin:26px auto 0;padding:0 18px 40px;color:var(--dim)}
+#how h2{color:#fff;font-size:22px;margin-bottom:8px}
+#how p{margin-bottom:10px}
+.badge{display:inline-block;background:var(--hot);color:#2a1200;font-weight:900;border-radius:999px;padding:3px 12px;font-size:13px;margin:2px 0 6px;letter-spacing:1px}
+@media (prefers-reduced-motion:reduce){.card{animation:none}}
+
+#stage{height:calc(100vh - 60px);height:calc(100dvh - 60px);max-height:840px;min-height:430px;display:flex;flex-direction:column;background:#150f3a;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+#cv{flex:1;min-height:0;width:100%;display:block}
+#kb{display:none;flex:none;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:#0f0a2c;gap:6px;flex-direction:column}
+#kb.on{display:flex}
+#kb .r{display:flex;justify-content:center;gap:5px}
+#kb .k{flex:1;max-width:46px;height:46px;border-radius:10px;background:#3b2f8f;color:#fff;font:800 19px "Trebuchet MS",system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-transform:uppercase;box-shadow:0 3px 0 #1d1560;touch-action:manipulation;cursor:pointer}
+#kb .k.w{max-width:64px;flex:1.5;background:#6a3a8f;font-size:20px}
+#kb .k:active,#kb .k.p{background:#ff5fa2;transform:translateY(2px);box-shadow:0 1px 0 #1d1560}
+#kb .k.nx{background:#ffd84d;color:#2a1a00;box-shadow:0 3px 0 #b08a00}
+section a,footer a{display:inline-block;padding:13px 6px}
+/*p1 skin: pixel 8-bit*/
+:root{--bg:#0d0d24;--ink:#fff1e8;--dim:#c2c3c7}
+html,body{background:#0d0d24;color:#fff1e8;font-family:"Courier New",ui-monospace,Menlo,monospace;font-weight:700}
+canvas{image-rendering:pixelated;image-rendering:crisp-edges}
+#top{max-width:none;margin:0;padding:env(safe-area-inset-top) 10px 0;height:56px;background:#0d0d24;border-bottom:6px solid #29adff;position:relative}
+#top>*{position:relative;z-index:1}
+#top a{color:#83769c;font-family:"Courier New",monospace;text-transform:uppercase;font-size:12px;letter-spacing:1px}
+#top h1{display:flex;justify-content:center;align-items:center;font-size:0;text-shadow:none}
+.ib{border-radius:0;background:#1d2b53;border:3px solid #29adff;box-shadow:0 3px 0 #0d0d24;min-width:46px;height:46px}
+.ib:active{background:#7e2553;transform:translateY(3px)}
+.ib canvas{display:block}
+.stage{border-radius:0;box-shadow:0 0 0 6px #0d0d24,0 0 0 9px #29adff}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:9;background:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.35))}
+.ov{background:rgba(13,13,36,.72);backdrop-filter:none;-webkit-backdrop-filter:none}
+.card{background:#1d2b53;border:6px solid #29adff;border-radius:0;box-shadow:inset 0 0 0 3px #0d0d24;animation:none;padding:20px 18px 22px;clip-path:polygon(0 9px,3px 9px,3px 6px,6px 6px,6px 3px,9px 3px,9px 0,calc(100% - 9px) 0,calc(100% - 9px) 3px,calc(100% - 6px) 3px,calc(100% - 6px) 6px,calc(100% - 3px) 6px,calc(100% - 3px) 9px,100% 9px,100% calc(100% - 9px),calc(100% - 3px) calc(100% - 9px),calc(100% - 3px) calc(100% - 6px),calc(100% - 6px) calc(100% - 6px),calc(100% - 6px) calc(100% - 3px),calc(100% - 9px) calc(100% - 3px),calc(100% - 9px) 100%,9px 100%,9px calc(100% - 3px),6px calc(100% - 3px),6px calc(100% - 6px),3px calc(100% - 6px),3px calc(100% - 9px),0 calc(100% - 9px))}
+.card h2{font-size:0;margin-bottom:10px;text-shadow:none}
+.card p{color:#c2c3c7;font-family:"Courier New",monospace;font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.5px;line-height:1.5}
+.card canvas,.btn canvas,.badge canvas,.stats canvas{display:inline-block;vertical-align:middle}
+.stats div{background:#0d0d24;border-radius:0;border:3px solid #29adff;padding:10px 6px}
+.stats b,.stats span{display:block;font-size:0}
+.stats span{margin-top:6px}
+.badge{background:#ffec27;border-radius:0;padding:5px 12px;font-size:0;margin:2px 0 10px}
+.btn{font-size:0;background:#ff004d;border:3px solid #fff1e8;border-bottom:9px solid #7e2553;border-radius:0;box-shadow:none;padding:10px 30px 8px;min-height:62px;text-shadow:none;transition:none}
+.btn:active{transform:translateY(6px);border-bottom-width:3px}
+#how h2{font-family:"Courier New",monospace;text-transform:uppercase;color:#ffec27;letter-spacing:2px;border-bottom:3px dashed #29adff;padding-bottom:4px}
+#how p{font-family:"Courier New",monospace}
+#kb{background:#0d0d24;border-top:6px solid #29adff}
+#kb .k{border-radius:0;background:#1d2b53;border:3px solid #29adff;box-shadow:0 3px 0 #0d0d24;font-size:0}
+#kb .k canvas{display:block}
+#kb .k.w{background:#7e2553}
+#kb .k:active,#kb .k.p{background:#ff004d;transform:translateY(3px)}
+#kb .k.nx{background:#7e2553;border-color:#ffec27;box-shadow:0 3px 0 #ffa300}
+</style></head><body>
+<div id="top"><a href="../">← Pocketfair</a><h1>Keyrain</h1><button class="ib" id="kbt" aria-label="Show or hide the on-screen keyboard">⌨️</button><button class="ib" id="pz" aria-label="Pause">⏸</button><button class="ib" id="mute"></button></div>
+<div class="stage" id="stage"><canvas id="cv"></canvas><div id="kb"></div><div class="ov" id="ov"></div></div>
+<section id="how"><h2>How to play Keyrain</h2>
+<p>Words fall like raindrops toward your garden. Type a word letter by letter on your keyboard to pop it before it lands. The first letter you type locks onto the lowest matching word, and Backspace lets go of it if you change your mind.</p>
+<p>Every word you finish without a typo builds your combo and boosts your score multiplier. A wrong key or a word that touches the ground breaks the combo, and each landed word wilts one of your five flowers. Pop the golden word to freeze the rain for a few seconds.</p>
+<p>The rain speeds up and the words get longer every ten words. On a phone or tablet an on-screen keyboard appears automatically, and the next letter you need glows. At the end you get your words per minute (WPM) and accuracy, so you can beat your own best.</p></section>
+<!--PF-MORE--><style>.pfm{max-width:940px;margin:28px auto;padding:16px 0 12px;border-radius:24px;background:linear-gradient(160deg,#4a1fa8,#2a1272);border:3px solid #ffffff44;box-shadow:0 6px 0 #0004,0 12px 24px #0004;color:#fff;font:15px/1.4 system-ui,sans-serif;overflow:hidden}.pfm h3{margin:0 16px 4px;font:900 1.2rem/1.2 ui-rounded,'SF Pro Rounded','Arial Rounded MT Bold','Trebuchet MS',system-ui,sans-serif;text-shadow:0 2px 0 #1a0b4d}.pfm .r{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:12px 16px 14px;scroll-snap-type:x proximity}.pfm .r::-webkit-scrollbar{display:none}.pfm a.c{flex:0 0 132px;scroll-snap-align:start;text-decoration:none;color:#fff;transition:transform .18s}.pfm a.c:hover{transform:translateY(-4px)}.pfm a.c:active{transform:scale(.95)}.pfm .i{display:block;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:2.5px solid #ffffff55;box-shadow:0 4px 0 #0004}.pfm .i img{display:block;width:100%;height:100%;object-fit:cover}.pfm .i span{display:flex;align-items:center;justify-content:center;height:100%;font-size:2.4rem}.pfm .n{display:block;margin-top:5px;font:800 .8rem/1.15 ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pfm .g{display:inline-block;margin:0 16px;padding:11px 22px;border-radius:15px;text-decoration:none;font:900 .95rem ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif;color:#4a2300;background:linear-gradient(#fff08a,#ffc21a 55%,#ff9d00);box-shadow:inset 0 2px 0 #fffc,0 4px 0 #b45f00}.pfm .g:active{transform:translateY(3px);box-shadow:0 1px 0 #b45f00}</style><section class="pfm"><h3>🎮 More free games</h3><div class="r"><a class="c" href="../word-scramble-jumblejar/"><span class="i"><img src="../word-scramble-jumblejar/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Jumblejar</span></a><a class="c" href="../word-search-puzzle-seekmint/"><span class="i"><img src="../word-search-puzzle-seekmint/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Seekmint</span></a><a class="c" href="../word-finder-game-tilehunt/"><span class="i"><img src="../word-finder-game-tilehunt/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Tilehunt</span></a><a class="c" href="../penalty-shootout-game-bendkick/"><span class="i"><img src="../penalty-shootout-game-bendkick/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Bendkick</span></a><a class="c" href="../fishing-game-mistcove-angler/"><span class="i"><img src="../fishing-game-mistcove-angler/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Mistcove Angler</span></a><a class="c" href="../honeycomb-drop/"><span class="i"><img src="../honeycomb-drop/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Honeycomb Drop</span></a><a class="c" href="../tennis-game-aceline/"><span class="i"><img src="../tennis-game-aceline/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Aceline</span></a><a class="c" href="../block-puzzle-9x9-cratefit/"><span class="i"><img src="../block-puzzle-9x9-cratefit/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Cratefit</span></a><a class="c" href="../alien-shooter-game-jellyfleet/"><span class="i"><img src="../alien-shooter-game-jellyfleet/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Jellyfleet</span></a><a class="c" href="../kart-racing-game-gooprix/"><span class="i"><img src="../kart-racing-game-gooprix/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Gooprix</span></a></div><a class="g" href="../">▶ All 93 games</a></section><!--/PF-MORE-->
+<script>
+const $=s=>document.querySelector(s);
+const PFK='pf-typing-game-keyrain-';
+function lsGet(k,d){try{const v=localStorage.getItem(PFK+k);return v===null?d:v}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(PFK+k,String(v))}catch(e){}}
+const SFX=(()=>{
+ let ac=null,master=null,nb=null,muted=lsGet('mute','0')==='1';
+ function init(){if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.55;master.connect(ac.destination);
+  nb=ac.createBuffer(1,ac.sampleRate*.6,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}catch(e){ac=null}}
+  if(ac&&ac.state==='suspended'&&ac.resume)ac.resume();return ac}
+ function tone(f,d,o){if(muted||!init())return;o=o||{};const t=ac.currentTime+(o.at||0),os=ac.createOscillator(),g=ac.createGain();
+  os.type=o.type||'sine';os.frequency.setValueAtTime(f,t);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t+d);
+  const v=o.vol||.2;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  os.connect(g);g.connect(master);os.start(t);os.stop(t+d+.03)}
+ function noise(d,o){if(muted||!init())return;o=o||{};const t=ac.currentTime+(o.at||0),s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
+  s.buffer=nb;f.type=o.ft||'lowpass';f.frequency.setValueAtTime(o.f||1200,t);if(o.to)f.frequency.exponentialRampToValueAtTime(o.to,t+d);
+  g.gain.setValueAtTime(o.vol||.2,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);g.connect(master);s.start(t);s.stop(t+d+.02)}
+ return{tone,noise,init,get muted(){return muted},setMuted(m){muted=m;lsSet('mute',m?'1':'0')}}
+})();
+function setupMute(){const b=$('#mute');const sync=()=>{b.replaceChildren(icon(SFX.muted?'mute':'snd'));b.setAttribute('aria-label',SFX.muted?'Unmute sound':'Mute sound')};
+ sync();b.addEventListener('click',()=>{SFX.setMuted(!SFX.muted);sync();if(!SFX.muted)SFX.tone(660,.1,{type:'triangle'})});
+ addEventListener('pointerdown',()=>SFX.init(),{once:true});addEventListener('keydown',()=>SFX.init(),{once:true})}
+const PXS=3,snap=v=>Math.round(v/PXS)*PXS;
+function fit(cv,cb){const ctx=cv.getContext('2d');function rs(){const r=cv.getBoundingClientRect(),w=Math.max(10,r.width),h=Math.max(10,r.height);
+  cv.width=Math.max(4,Math.round(w/PXS));cv.height=Math.max(4,Math.round(h/PXS));ctx.setTransform(cv.width/w,0,0,cv.height/h,0,0);ctx.imageSmoothingEnabled=false;cb(w,h,1)}
+ if(window.ResizeObserver)new ResizeObserver(rs).observe(cv);else addEventListener('resize',rs);rs();return ctx}
+const PFN={A:'01110100011000110001111111000110001',B:'11110100011000111110100011000111110',C:'01111100001000010000100000100001111',D:'11110100011000110001100011000111110',E:'11111100001000011110100001000011111',F:'11111100001000011110100001000010000',G:'01111100001000010111100011000101111',H:'10001100011000111111100011000110001',I:'01110001000010000100001000010001110',J:'00111000010000100001000011000101110',K:'10001100101010011000101001001010001',L:'10000100001000010000100001000011111',M:'10001110111010110101100011000110001',N:'10001110011010110011100011000110001',O:'01110100011000110001100011000101110',P:'11110100011000111110100001000010000',Q:'01110100011000110001101011001001101',R:'11110100011000111110101001001010001',S:'01111100001000001110000010000111110',T:'11111001000010000100001000010000100',U:'10001100011000110001100011000101110',V:'10001100011000110001100010101000100',W:'10001100011000110101101011101110001',X:'10001100010101000100010101000110001',Y:'10001100010101000100001000010000100',Z:'11111000010001000100010001000011111','0':'01110100111010110101110010011001110','1':'00100011000010000100001000010001110','2':'01110100010000100010001000100011111','3':'11110000010000101110000010000111110','4':'00010001100101010010111110001000010','5':'11111100001111000001000010000111110','6':'00110010001000011110100011000101110','7':'11111000010001000100010000100001000','8':'01110100011000101110100011000101110','9':'01110100011000101111000010001001100','-':'00000000000000011111000000000000000',':':'00000001000010000000001000010000000','!':'00100001000010000100001000000000100','+':'00000001000010011111001000010000000','%':'11001110100001000100010000101110011','.':'00000000000000000000000000011000110',"'":'00100001000100000000000000000000000','/':'00001000010001000100010001000010000','?':'01110100010000100010001000000000100'};
+function pxStr(c,s,x,y,g,col){c.fillStyle=col;for(let n=0;n<s.length;n++){const m=PFN[s[n]];if(!m)continue;const ox=x+n*6*g;for(let i=0;i<35;i++)if(m[i]==='1')c.fillRect(ox+(i%5)*g,y+((i/5)|0)*g,g,g)}}
+function pxCanvas(s,u,col,sh){s=String(s).toUpperCase();const w=(s.length*6-1)*u+(sh?u:0),h=7*u+(sh?u:0),e=document.createElement('canvas');e.width=w;e.height=h;e.style.width=w+'px';e.style.height=h+'px';e.setAttribute('aria-hidden','true');const c=e.getContext('2d');if(sh)pxStr(c,s,u,u,u,sh);pxStr(c,s,0,0,u,col);return e}
+const ICO={snd:['...#....','..##..#.','###.#..#','###.#..#','###.#..#','..##..#.','...#....','........'],mute:['...#....','..##.#.#','###...#.','###..#.#','###.#.#.','..##....','...#....','........'],pause:['........','.##..##.','.##..##.','.##..##.','.##..##.','.##..##.','.##..##.','........'],kb:['........','########','#.#.#.##','########','#.#.#.##','########','#.####.#','########']};
+function icon(n){const e=document.createElement('canvas');e.width=e.height=24;e.style.width=e.style.height='24px';e.setAttribute('aria-hidden','true');const c=e.getContext('2d');c.fillStyle='#fff1e8';ICO[n].forEach((r,y)=>{for(let x=0;x<8;x++)if(r[x]==='#')c.fillRect(x*3,y*3,3,3)});return e}
+function pixelize(root){root.querySelectorAll('h2,.btn,.stats b,.stats span,.badge').forEach(e=>{const t=e.textContent;e.setAttribute('aria-label',t);const k=e.tagName==='H2'?[3,'#fff1e8','#ff004d']:e.classList.contains('btn')?[3,'#fff1e8','#7e2553']:e.tagName==='B'?[3,'#ffec27','#0d0d24']:e.classList.contains('badge')?[2,'#0d0d24',null]:[2,'#83769c',null];e.replaceChildren(pxCanvas(t,k[0],k[1],k[2]))})}
+function setOv(h){ov.innerHTML=h;pixelize(ov)}
+function rr(c,x,y,w,h,r){r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(a,rnd){for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a}
+/* particle pool */
+const PN=260,P=[];for(let i=0;i<PN;i++)P.push({on:0,x:0,y:0,vx:0,vy:0,l:0,m:1,s:4,c:'#fff',g:0,k:0,r:0,vr:0});
+let pI=0;
+function emit(x,y,n,o){o=o||{};for(let i=0;i<n;i++){const p=P[pI=(pI+1)%PN],a=Math.random()*6.283,sp=(o.sp||160)*(.35+Math.random()*.65);p.on=1;p.x=x;p.y=y;p.vx=Math.cos(a)*sp+(o.vx||0);p.vy=Math.sin(a)*sp+(o.vy||0)-(o.up||0);p.l=p.m=(o.life||.7)*(.6+Math.random()*.6);
+  p.s=(o.size||5)*(.6+Math.random()*.8);p.c=o.cols?o.cols[(Math.random()*o.cols.length)|0]:(o.col||'#fff');p.g=o.g===undefined?380:o.g;p.k=o.kind||0;p.r=Math.random()*6.28;p.vr=(Math.random()-.5)*14}}
+function updP(dt){for(let i=0;i<PN;i++){const p=P[i];if(!p.on)continue;p.l-=dt;if(p.l<=0){p.on=0;continue}p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt}}
+function drawP(c,m){for(let i=0;i<PN;i++){const p=P[i];if(!p.on)continue;if(m===1&&p.k!==1)continue;if(m===2&&p.k===1)continue;const a=Math.min(1,p.l/p.m*1.6);c.globalAlpha=a;c.fillStyle=p.c;
+  if(p.k===1){c.save();c.translate(p.x,p.y);c.rotate(p.r);c.fillRect(-p.s,-p.s*.5,p.s*2,p.s);c.restore()}
+  else{const z=Math.max(3,snap(p.s*(p.k===2?(.4+a*.6):a)*1.2));c.fillRect(snap(p.x),snap(p.y),z,z)}}c.globalAlpha=1}
+function confetti(w,h,n){const cols=['#ff5e7e','#ffd84d','#4de1ff','#8dff7a','#c18bff','#ff9a3c'];for(let i=0;i<n;i++)emit(Math.random()*w,-10-Math.random()*60,1,{cols,kind:1,sp:60,vy:120+Math.random()*120,g:140,life:2.6,size:5})}
+/* floating text */
+const FT=[];function floatText(x,y,s,col,size){FT.push({x,y,s,col:col||'#fff',size:size||22,l:1,m:1})}
+function updFT(dt){for(let i=FT.length-1;i>=0;i--){const f=FT[i];f.l-=dt*1.1;f.y-=40*dt;if(f.l<=0)FT.splice(i,1)}}
+function drawFT(c){for(const f of FT){const a=Math.min(1,f.l*2),sc=1+Math.max(0,f.l-.8)*2;c.globalAlpha=a;txt(f.s,f.x,f.y,f.size*sc>=33?36:20,f.col,'center')}c.globalAlpha=1}
+/* fixed-step loop with frame-cost hook */
+function startLoop(update,render,isRun){const STEP=1/60;let last=0,acc=0;function f(t){requestAnimationFrame(f);const t0=performance.now();let dt=(t-last)/1000;last=t;if(dt>.1)dt=.1;if(dt<0)dt=0;acc+=dt;let n=0;while(acc>=STEP&&n<5){if(isRun())update(STEP);updP(STEP);updFT(STEP);acc-=STEP;n++}if(n===5)acc=0;render();if(window.__pfm)window.__pfm.push(performance.now()-t0)}requestAnimationFrame(t=>{last=t;f(t)})}
+
+const THEMES={"Animals":["🦁",["lion","tiger","zebra","giraffe","elephant","monkey","panda","koala","kangaroo","dolphin","penguin","rabbit","turtle","parrot","otter","hippo","rhino","camel","wolf","fox","bear","horse","sheep","goat","mouse","squirrel","owl","eagle","snake","lizard","beaver","moose","bison"]],"Ocean":["🐠",["whale","shark","coral","crab","octopus","starfish","seahorse","jellyfish","turtle","dolphin","seaweed","reef","wave","tide","anchor","shell","pearl","lobster","squid","seal","walrus","island","beach","sand","boat","harbor","lagoon"]],"Space":["🚀",["planet","rocket","comet","star","moon","sun","galaxy","orbit","alien","meteor","asteroid","telescope","satellite","mars","venus","saturn","jupiter","neptune","earth","eclipse","cosmos","astronaut","gravity","launch","crater","nebula"]],"Food":["🍕",["pizza","pasta","bread","cheese","apple","banana","grapes","carrot","potato","tomato","cookie","muffin","waffle","pancake","honey","soup","salad","noodle","taco","sandwich","cereal","yogurt","popcorn","pretzel","peanut","lemon","butter"]],"Sports":["⚽",["soccer","tennis","hockey","baseball","basketball","swimming","skiing","cycling","running","archery","bowling","golf","rugby","karate","surfing","skating","diving","volleyball","badminton","cricket","gymnastics","climbing","rowing","sailing","judo","fencing"]],"Weather":["🌦️",["sunny","cloudy","rainy","windy","snowy","storm","thunder","lightning","rainbow","foggy","breeze","hail","frost","tornado","hurricane","drizzle","puddle","umbrella","climate","season","winter","summer","autumn","spring","monsoon"]],"School":["🎒",["pencil","eraser","ruler","notebook","backpack","teacher","lesson","homework","library","science","math","history","art","music","recess","lunch","classroom","desk","book","marker","crayon","scissors","glue","student","principal","paper"]],"Music":["🎵",["piano","guitar","violin","drums","flute","trumpet","harp","banjo","cello","tune","rhythm","melody","chorus","band","song","note","concert","singer","orchestra","clarinet","xylophone","tambourine","harmony","beat","whistle"]],"Garden":["🌷",["tulip","daisy","rose","lily","seed","soil","watering","sprout","blossom","butterfly","bee","ladybug","worm","fence","shovel","rake","hose","lawn","hedge","pond","petal","stem","leaf","pumpkin","flower","bucket"]],"Transport":["🚂",["train","plane","boat","truck","bicycle","scooter","helicopter","submarine","rocket","taxi","tram","ferry","jeep","wagon","motorbike","bus","sailboat","airport","station","harbor","tunnel","bridge","road","balloon"]],"Farm":["🚜",["tractor","barn","cow","pig","chicken","sheep","horse","duck","goat","farmer","harvest","wheat","corn","hay","scarecrow","fence","orchard","meadow","eggs","milk","turkey","pony","lamb","silo","bucket"]],"Party":["🎈",["balloon","cake","candle","present","gift","party","confetti","music","dance","games","pizza","candy","surprise","streamer","banner","clown","wish","smile","friends","song","pinata","juice","cheer","fun"]],"Colors":["🌈",["red","orange","yellow","green","blue","purple","pink","brown","black","white","gray","gold","silver","teal","navy","coral","violet","indigo","magenta","crimson","turquoise","lime","peach","mint","rose"]]},POOL={"4":["lamp","bird","fish","tree","moon","star","rain","snow","wind","cake","milk","ship","frog","duck","bear","lion","wolf","deer","goat","seal","crab","claw","wing","nest","farm","barn","road","bike","boat","ball","game","kite","drum","bell","ring","gold","rock","sand","wave","lake","pond","hill","leaf","rose","seed","corn","bean","rice","soup","pear","plum","lime","beef","ham","toad","newt","mole","hare","fawn","lamb","foal","cube","cone","oval","book","desk","door","wall","roof","room","bath","sink","cook","bake","fork","bowl","dish","cart","taxi","tram","jeep","sail","mast","deck","dock","port","gate","bush","vine","moss","fern","pine","palm","cave","dune","reef","tide","foam","mist","hail","dawn","dusk","noon","week","year","time","hour","song","tune","note","beat","band","play","jump","skip","swim","dive","race","goal","team","coin","card","toys","doll","kiwi","date","nuts","yolk","tart","mint","salt","herb","rust","iron","wood","silk","wool","yarn","rope","tape","glue","page","text","word","read","talk","sing","ride","camp","tent","trip","maps","flag","king","gems","jade","opal","ruby","pink","blue","gray","teal","navy","warm","cold","cool","fast","slow","tall","tiny","huge","soft","hard","loud","calm","kind","nice","busy","glad","luck","wish","hope","shop","park","swan","crow","hawk","dove","lark","wren","puma","lynx","boar","yak","ibis","kiwi","slug","moth","wasp","flea","tick","bugs","hive","sofa","lamp","rugs","mugs","jars","pots","pans","cups","beds","gift","wrap","bows","hats","cape","coat","shoe","sock","boot","belt","vest","mask","ties","sled","skis","golf","judo","yoga","polo","tuba","harp","oboe","fife","gong","bass","solo","duet","jazz","folk","pops"],"5":["apple","grape","lemon","mango","peach","berry","melon","olive","bread","toast","pizza","pasta","candy","cream","honey","sugar","tiger","zebra","horse","sheep","mouse","panda","koala","whale","shark","camel","eagle","robin","otter","bunny","puppy","snail","snake","sloth","llama","goose","plant","grass","cloud","storm","river","ocean","beach","coast","shore","field","clock","watch","phone","radio","piano","drums","flute","video","movie","party","dance","happy","smile","laugh","funny","brave","quick","sleep","dream","light","night","shine","glow","spark","flame","earth","world","space","comet","orbit","alien","robot","magic","fairy","royal","crown","castle","tower","bridge","house","chair","table","couch","shelf","stove","spoon","plate","glass","cabin","truck","train","plane","wheel","pedal","skate","sport","score","match","coach","track","swing","slide","climb","paint","brush","color","paper","ruler","books","study","learn","teach","class","lunch","snack","drink","juice","water","salad","onion","beans","cocoa","spice","sauce","curry","wagon","tulip","daisy","lilac","pansy","maple","cedar","birch","bloom","petal","stone","cliff","delta","marsh","woods","trail","frost","windy","rainy","sunny","foggy","misty","snowy","dusty","tasty","sweet","sour","salty","fresh","crisp","juicy","sharp","round","heavy","clean","quiet","noisy","proud","buddy","crowd","chief","pilot","nurse","baker","clown","diver","judge","guard","giant","knight","prince","queen","throne","maze","seven","eight","dozen","quest","hobby","cards","chess","bingo","kayak","canoe","raft","coral","shell","pearl","squid","crabs","prawn","trout","bison","moose","hippo","rhino","hyena","finch","crane","stork","heron","swift","quail","ferret","gecko","cobra","viper","porch","attic","cellar","patio","lobby"],"6":["rocket","wizard","castle","pencil","eraser","orange","banana","cherry","carrot","potato","tomato","pepper","cheese","butter","cookie","muffin","waffle","donkey","rabbit","turtle","monkey","parrot","dragon","spider","beetle","falcon","salmon","walrus","lizard","kitten","pigeon","flower","garden","forest","island","desert","valley","meadow","canyon","planet","galaxy","meteor","cosmos","shadow","bright","sunset","dinner","supper","picnic","school","lesson","reader","writer","author","artist","singer","dancer","player","runner","jumper","rider","driver","sailor","farmer","doctor","lawyer","puzzle","riddle","secret","anchor","bottle","basket","candle","pillow","mirror","window","carpet","button","ribbon","jacket","pocket","sandal","bridge","engine","wheels","helmet","tennis","soccer","hockey","karate","circus","parade","knight","prince","temple","palace","tunnel","harbor","ferret","hamster","beaver","badger","weasel","jaguar","condor","toucan","pelican","turkey","magnet","pebble","marble","crayon","marker","stapler","sticker","poster","banner","spring","summer","autumn","winter","thunder","breeze"],"7":["dolphin","penguin","giraffe","octopus","machine","rainbow","blanket","sweater","cabinet","kitchen","bedroom","chimney","station","airport","teacher","student","library","science","history","mystery","treasure","fantasy","journey","monster","dragons","unicorn","pirates","captain","fishing","camping","hiking","skating","surfing","cycling","running","jumping","swimming","cookies","pancake","popcorn","pretzel","noodles","lasagna","burrito","sandwich","lemonade","cupcake","brownie","biscuit","pumpkin","cabbage","lettuce","spinach","cucumber","peanuts","walnuts","almonds","blossom","thunder","lightning","tornado","glacier","volcano","prairie","harvest","holiday","weekend","morning","evening","balloon","present","costume","festival","concert","guitar","trumpet","clarinet","harmony","melody","rhythm","chorus","whistle","diamond","emerald","crystal","stardust","eclipse","gravity","orbits","shuttle","rockets","compass","lantern","bicycle","scooter","tractor","trailer","sailing","ferries","tunnels","bridges","cheetah","leopard","panther","gorilla","buffalo","antelope","ostrich","peacock","lobster","seagull","dolphins","giraffes"],"8":["elephant","kangaroo","squirrel","hedgehog","dinosaur","butterfly","starfish","seahorse","crocodile","flamingo","chipmunk","reindeer","mountain","waterfall","rainbows","notebook","backpack","homework","classroom","computer","keyboard","football","baseball","swimming","bicycles","airplane","scooters","sandwich","pancakes","spaghetti","broccoli","pineapple","blueberry","raspberry","cucumber","potatoes","birthday","surprise","festival","fireworks","sunshine","snowflake","snowball","snowman","icicles","blizzard","daylight","midnight","sunlight","moonbeam","stardust","adventure","explorer","universe","asteroid","telescope","spaceship","planetary","astronaut","gigantic","friendly","cheerful","peaceful","playful","colorful","sparkle","thunders","umbrella","pajamas","sneakers","jackets","mittens","blankets","lanterns","trumpets","clarinet","violins","pianists","dancers","painters","builders","gardener","teachers","drivers","doctors","firemen","skaters","swimmers","wizards","princess","unicorns","monsters","mermaids","fairies","castles"]},S3='cat dog sun map cup hat bed pen bus box red sky egg ant bee fox pig cow hen owl bat rat net jam pie tea ice toy key log pan pot van jet zip kid mom dad sea sky run sit hop eat map fun big hot wet new old sad mad top bag bug rug mud hug cap fan fin gym lid oil tub web yes zoo'.split(' ');
+const BYLEN={};{const seen=new Set(),add=w=>{if(w.length<3||w.length>9||seen.has(w))return;seen.add(w);(BYLEN[w.length]=BYLEN[w.length]||[]).push(w)};
+ for(const k in THEMES)THEMES[k][1].forEach(add);for(const k in POOL)POOL[k].forEach(add);S3.forEach(add)}
+const cv=$('#cv'),kbEl=$('#kb'),ov=$('#ov');
+let W=300,H=500,fs=20,PH=38,PADX=14,FONT='',HUDH=58,groundY=400,groundH=60,bgc=null,ctx;
+let state='menu',words=[],target=null,score=0,level=1,popped=0,flowers=[1,1,1,1,1],combo=0,bestCombo=0,errors=0,correct=0,playT=0,freeze=0,spawnT=0,T=0,wpm=0,wpmT=0;
+let shakeT=0,flashT=0,banner=null,overT=0,recent=[],best=+lsGet('best',0),bestWpm=+lsGet('bestwpm',0),newBest=false;
+const stars=[],rain=[],clouds=[];for(let i=0;i<34;i++)stars.push({x:Math.random(),y:Math.random()*.6,p:Math.random()*6,s:.6+Math.random()*1.6});
+for(let i=0;i<22;i++)rain.push({x:Math.random(),y:Math.random(),l:10+Math.random()*16,s:260+Math.random()*220});
+for(let i=0;i<4;i++)clouds.push({x:Math.random(),y:.12+Math.random()*.3,w:.25+Math.random()*.2,s:4+Math.random()*7});
+function pxBg(b){const u=3,gy=groundY,bands=['#0d0d24','#12122e','#181838','#1d2b53','#2b2b6b','#4a2468','#7e2553'],nr=Math.ceil(gy/u),hs=(i)=>((i*2654435761)>>>0)%1000/1000;
+ for(let r=0;r<nr;r++){const t=r/nr*bands.length,bi=Math.min(bands.length-1,Math.floor(t));b.fillStyle=bands[bi];b.fillRect(0,r*u,W,u);if(bi<bands.length-1&&t-bi>.7){b.fillStyle=bands[bi+1];for(let x=((r&1)?u:0);x<W;x+=u*2)b.fillRect(x,r*u,u,u)}}
+ const mx=snap(W*.82),my=snap(gy*.22);b.fillStyle='#fff1e8';for(let dy=-5;dy<=5;dy++)for(let dx=-5;dx<=5;dx++)if(dx*dx+dy*dy<=25)b.fillRect(mx+dx*u,my+dy*u,u,u);b.fillStyle='#c2c3c7';[[1,-2],[-2,1],[2,2],[-1,-3]].forEach(p=>b.fillRect(mx+p[0]*u,my+p[1]*u,u,u));
+ const hill=(base,amp,col,ph)=>{b.fillStyle=col;for(let x=0;x<W;x+=u){const y=snap(base+Math.sin(x/W*6.28*1.3+ph)*amp);b.fillRect(x,y,u,gy+groundH-y)}};
+ hill(gy-groundH*.5,groundH*.28,'#3b1c5a',1);hill(gy-groundH*.15,groundH*.2,'#241040',3);
+ const gt=gy+Math.round(groundH*.12/u)*u;b.fillStyle='#008751';b.fillRect(0,gt,W,H-gt);b.fillStyle='#00e436';b.fillRect(0,gt,W,u);
+ for(let x=0;x<W;x+=u){const k=hs(x/u);if(k>.55){b.fillRect(x,gt-u,u,u);if(k>.85)b.fillRect(x,gt-2*u,u,u)}}
+ b.fillStyle='#ab5236';b.fillRect(0,gt+u*5,W,H-gt-u*5);b.fillStyle='#7e3a2a';for(let y=gt+u*5;y<H;y+=u*2)for(let x=((y/u)&2?0:u*3);x<W;x+=u*6)b.fillRect(x,y,u*3,u);b.fillStyle='#5f574f';b.fillRect(0,gt+u*5,W,u)}
+function layout(){PH=33;PADX=12;FONT='';HUDH=66;groundH=Math.max(57,snap(Math.min(111,H*.13)));groundY=snap(H-groundH);
+ bgc=document.createElement('canvas');bgc.width=cv.width;bgc.height=cv.height;const b=bgc.getContext('2d');b.setTransform(cv.width/W,0,0,cv.height/H,0,0);b.imageSmoothingEnabled=false;pxBg(b);
+ for(const w of words){measure(w);w.x=Math.min(w.x,W-w.w-4)}}
+ctx=fit(cv,(w,h)=>{W=w;H=h;layout()});
+function measure(w){w.cw=[0];for(let i=1;i<=w.s.length;i++)w.cw.push(i*18);w.w=w.s.length*18-3+PADX*2}
+function pickWord(){const maxL=Math.min(9,3+Math.ceil(level/1.6)),minL=Math.max(3,maxL-3);let best=null;
+ for(let t=0;t<10;t++){const L=minL+((Math.random()*(maxL-minL+1))|0),arr=BYLEN[L];if(!arr)continue;const w=arr[(Math.random()*arr.length)|0];if(recent.includes(w))continue;
+  if(!words.some(o=>o.s[0]===w[0])){best=w;break}if(!best)best=w}
+ if(!best)best=BYLEN[4][0];recent.push(best);if(recent.length>16)recent.shift();return best}
+function spawn(){const s=pickWord(),w={s,i:0,x:0,y:HUDH+PH*.6,age:0,shake:0,gold:level>=2&&Math.random()<.08&&!words.some(o=>o.gold),cw:null,w:0};measure(w);
+ let bx=0,bd=-1e9;for(let t=0;t<7;t++){const x=6+Math.random()*Math.max(1,W-w.w-12);let d=1e9;for(const o of words){if(o.y<HUDH+PH*3.2){const dd=Math.abs(o.x+o.w/2-(x+w.w/2))-(o.w+w.w)/2;if(dd<d)d=dd}}if(d>bd){bd=d;bx=x}}
+ w.x=bx;words.push(w)}
+const speed=()=>Math.min(210,44+level*7)*Math.max(.8,Math.min(1.3,H/640));
+const interval=()=>Math.max(1.0,2.5-level*.14);
+function reset(){words=[];target=null;score=0;level=1;popped=0;flowers=[1,1,1,1,1];combo=0;bestCombo=0;errors=0;correct=0;playT=0;freeze=0;spawnT=.25;wpm=0;wpmT=0;banner={s:'Level 1',t:1.4};newBest=false;recent=[];FT.length=0;hintKey()}
+function start(){SFX.init();reset();state='play';ov.classList.add('hide');SFX.tone(440,.1,{type:'triangle'});SFX.tone(660,.14,{type:'triangle',at:.08});SFX.tone(880,.2,{type:'triangle',at:.16})}
+function lives(){return flowers.reduce((a,b)=>a+b,0)}
+function advance(w){w.i++;correct++;const x=w.x+PADX+w.cw[w.i-1];SFX.tone(520+w.i*45,.05,{type:'square',vol:.05});emit(x+6,w.y,3,{cols:['#4de1ff','#fff'],sp:90,g:200,life:.35,size:2.5});if(w.i>=w.s.length)pop(w);hintKey()}
+function pop(w){const n=words.indexOf(w);if(n>=0)words.splice(n,1);if(target===w)target=null;combo++;if(combo>bestCombo)bestCombo=combo;popped++;
+ const mult=1+Math.min(combo-1,30)*.1,pts=Math.round(w.s.length*10*mult*(w.gold?3:1));score+=pts;
+ const cx=w.x+w.w/2;emit(cx,w.y,w.gold?44:22,{cols:w.gold?['#ffd84d','#fff3b0','#ff9a3c']:['#ff5fa2','#4de1ff','#ffd84d','#fff'],sp:260,life:.8,size:5,kind:2});
+ floatText(cx,w.y-PH,'+'+pts,w.gold?'#ffd84d':'#fff',20);
+ SFX.tone(520+Math.min(combo,18)*34,.13,{type:'triangle',vol:.22});SFX.tone((520+Math.min(combo,18)*34)*1.5,.12,{type:'sine',vol:.14,at:.05});
+ if(w.gold){freeze=4;floatText(W/2,H*.42,'FREEZE!','#9ff3ff',34);SFX.tone(1200,.5,{type:'sine',to:300,vol:.15})}
+ if(combo===5||combo===10||combo===20||combo===30){floatText(W/2,H*.32,combo+' IN A ROW!','#ffd84d',30);SFX.tone(880,.12,{type:'square',vol:.08});SFX.tone(1320,.2,{type:'square',vol:.08,at:.1})}
+ if(popped%10===0){level++;banner={s:'Level '+level,t:1.5};SFX.tone(523,.12,{type:'triangle'});SFX.tone(659,.12,{type:'triangle',at:.1});SFX.tone(784,.12,{type:'triangle',at:.2});SFX.tone(1046,.25,{type:'triangle',at:.3});
+  if(level%3===0){const j=flowers.indexOf(0);if(j>=0){flowers[j]=1;floatText(W*(j+.5)/5,groundY-20,'Bloom back!','#ffb3d9',22)}}}}
+function wrong(){errors++;combo=0;flashT=.18;if(target)target.shake=.3;SFX.tone(150,.16,{type:'sawtooth',vol:.12,to:90})}
+function onChar(ch){if(state!=='play')return;
+ if(target){if(target.s[target.i]===ch)advance(target);else wrong();return}
+ let c=null;for(const w of words)if(w.s[0]===ch&&(!c||w.y>c.y))c=w;
+ if(c){target=c;advance(c)}else wrong()}
+function unlock(){if(target){target.i=0;target=null;hintKey()}}
+function miss(w){const k=words.indexOf(w);words.splice(k,1);if(target===w)target=null;combo=0;shakeT=.35;
+ const cx=w.x+w.w/2;let bi=-1,bd=1e9;for(let j=0;j<5;j++)if(flowers[j]){const d=Math.abs(W*(j+.5)/5-cx);if(d<bd){bd=d;bi=j}}
+ if(bi>=0){flowers[bi]=0;emit(W*(bi+.5)/5,groundY+groundH*.4,16,{cols:['#ff9ec7','#ffb3d9','#c8a0ff'],sp:150,up:80,life:.9,size:4})}
+ emit(cx,groundY,18,{cols:['#4de1ff','#9ff3ff','#fff'],sp:170,up:140,life:.6,size:3.5,kind:2});SFX.noise(.3,{f:900,to:200,vol:.28});SFX.tone(200,.3,{type:'sine',to:70,vol:.25});hintKey();
+ if(lives()<=0)over()}
+function over(){state='over';overT=.9;SFX.tone(392,.25,{type:'triangle',vol:.2});SFX.tone(330,.25,{type:'triangle',vol:.2,at:.22});SFX.tone(262,.5,{type:'triangle',vol:.2,at:.44});
+ if(score>best){best=score;lsSet('best',best);newBest=true}if(wpm>bestWpm){bestWpm=Math.round(wpm);lsSet('bestwpm',bestWpm)}}
+function acc(){const t=correct+errors;return t?Math.round(correct/t*100):100}
+function update(dt){T+=dt;if(state==='over'){overT-=dt;if(overT<=0){state='ended';showOver()}return}
+ if(state!=='play')return;playT+=dt;if(freeze>0)freeze-=dt;if(shakeT>0)shakeT-=dt;if(flashT>0)flashT-=dt;if(banner){banner.t-=dt;if(banner.t<=0)banner=null}
+ spawnT-=dt;if(spawnT<=0){spawn();spawnT=interval()*(.85+Math.random()*.3)}
+ const v=speed();for(let i=words.length-1;i>=0;i--){const w=words[i];w.age+=dt;if(w.shake>0)w.shake-=dt;if(freeze<=0)w.y+=v*dt*(w.gold?1.2:1);if(w.y+PH/2>=groundY+4)miss(w)}
+ wpmT-=dt;if(wpmT<=0){wpmT=.4;wpm=playT>2?(correct/5)/(playT/60):0}}
+const FL_A=['..ppp..','.ppypp.','ppyyypp','.ppypp.','..ppp..','...g...','.g.g...','.ggg...','...g.g.','...ggg.','...g...','...g...'],FL_D=['.......','.......','.mm....','mmmm...','.mm.b..','....b..','....b..','....b..','...bb..','...b...','...b...','...b...'];
+function flower(x,y,i,alive){const sw=alive?Math.round(Math.sin(T*1.6+i))*3:0,pc=['#ff77a8','#ffa300','#83769c','#ff004d','#29adff'][i],rows=alive?FL_A:FL_D,u=3,x0=snap(x-3.5*u)+sw,y0=snap(y);
+ rows.forEach((r,j)=>{for(let k=0;k<7;k++){const ch=r[k];if(ch==='.')continue;ctx.fillStyle=ch==='p'?pc:ch==='y'?'#ffec27':ch==='g'?'#00e436':ch==='b'?'#5f574f':'#7e5a4a';ctx.fillRect(x0+k*u+(j>4?-sw:0),y0+j*u,u,u)}})}
+function txt(s,x,y,size,fill,al){const k=size>=33?2:1,g=PXS*k;s=String(s).toUpperCase();const wd=s.length*6*g-g;let x0=al==='center'?x-wd/2:al==='right'?x-wd:x;x0=snap(x0);const y0=snap(y-3.5*g);pxStr(ctx,s,x0+PXS,y0+PXS,g,'rgba(13,13,36,.9)');pxStr(ctx,s,x0,y0,g,fill)}
+function drawWord(w){const sh=w.shake>0?Math.round(Math.sin(w.shake*70))*3:0,x=snap(w.x+sh),y=snap(w.y),lock=w===target,al=Math.min(1,w.age*3),u=3,h=PH,t=y-snap(h/2);
+ ctx.globalAlpha=al;const body=w.gold?'#ffa300':(lock?'#7e2553':'#1d2b53'),bd=w.gold?'#ffec27':(lock?'#ffec27':'#29adff');
+ if(lock){ctx.fillStyle='rgba(255,236,39,.22)';ctx.fillRect(x-6,t-6,w.w+12,h+12)}
+ ctx.fillStyle='rgba(0,0,0,.4)';ctx.fillRect(x+u,t+h,w.w-2*u,u);
+ ctx.fillStyle=bd;ctx.fillRect(x+u,t,w.w-2*u,h);ctx.fillRect(x,t+u,w.w,h-2*u);
+ ctx.fillStyle=body;ctx.fillRect(x+u*2,t+u,w.w-4*u,h-2*u);ctx.fillRect(x+u,t+u*2,w.w-2*u,h-4*u);
+ ctx.fillStyle='rgba(255,255,255,.14)';ctx.fillRect(x+u*2,t+u,w.w-4*u,u);
+ const tx0=x+PADX,ty0=t+u*2;
+ if(w.i>0)pxStr(ctx,w.s.slice(0,w.i).toUpperCase(),tx0,ty0,u,w.gold?'#7e2553':'#ffec27');
+ pxStr(ctx,w.s.slice(w.i).toUpperCase(),tx0+w.i*18,ty0,u,w.gold?'#1a0a00':'#fff1e8');
+ ctx.globalAlpha=1}
+function render(){const c=ctx;c.save();if(shakeT>0)c.translate(snap((Math.random()-.5)*24*shakeT),snap((Math.random()-.5)*24*shakeT));
+ c.drawImage(bgc,0,0,W,H);
+ for(const s of stars){if(Math.sin(T*1.2+s.p)>-.3){c.fillStyle=s.s>1.5?'#fff1e8':'#83769c';c.fillRect(snap(s.x*W),snap(s.y*groundY),PXS,PXS)}}
+ c.fillStyle='rgba(41,173,255,.5)';const rs=freeze>0?0:1;for(const r of rain){if(state==='play'||state==='menu')r.y+=r.s/H/60*rs;if(r.y>1){r.y=0;r.x=Math.random()}c.fillRect(snap(r.x*W),snap(r.y*groundY),PXS,snap(r.l)||PXS*2)}
+ const fy=groundY+Math.round(groundH*.12/3)*3-27;for(let i=0;i<5;i++)flower(W*(i+.5)/5,fy-12,i,flowers[i]);
+ for(const w of words)drawWord(w);
+ drawP(c);drawFT(c);
+ if(freeze>0){c.fillStyle='rgba(41,173,255,'+(.1+.06*Math.sin(T*8))+')';c.fillRect(0,0,W,H);txt('FROZEN '+Math.ceil(freeze),W/2,HUDH+PH*.2+6,16,'#9ff3ff','center')}
+ if(flashT>0){c.fillStyle='rgba(255,0,77,'+flashT*.9+')';c.fillRect(0,0,W,H)}
+ c.fillStyle='#0d0d24';c.fillRect(0,0,W,HUDH-3);c.fillStyle='#29adff';c.fillRect(0,HUDH-6,W,PXS);
+ const sm=W<460;txt(String(score),12,20,26,'#fff1e8');txt(Math.round(wpm)+'WPM '+acc()+'%',12,44,13,'#29adff');
+ const lp=popped%10/10,bx=snap(W/2-48);c.fillStyle='#fff1e8';c.fillRect(bx,6,96,30);c.fillStyle='#0d0d24';c.fillRect(bx+3,9,90,24);if(lp>0){c.fillStyle='#ff004d';c.fillRect(bx+3,9,snap(Math.max(15,90*lp)),24)}txt('LV '+level,W/2,21,15,'#fff1e8','center');
+ if(combo>=2){txt('x'+(1+Math.min(combo-1,30)*.1).toFixed(1),W-12,20,26,'#ffec27','right');txt(combo+' COMBO',W-12,44,13,'#ffa300','right')}
+ if(banner){const k=banner.t,a=Math.min(1,k*2);c.globalAlpha=a;txt(banner.s,W/2,H*.5-30,W<460?36:48,'#fff1e8','center');c.globalAlpha=1}
+ c.restore()}
+function showMenu(){state='menu';ov.classList.remove('hide');setOv('<div class="card"><h2>Keyrain</h2><p>Type the falling words before they land on your garden. Each landed word wilts a flower!</p>'+(best?'<div class="stats"><div><b>'+best+'</b><span>Best score</span></div><div><b>'+bestWpm+'</b><span>Best WPM</span></div></div>':'')+'<button class="btn" id="go">Play</button></div>');$('#go').onclick=start}
+function showOver(){ov.classList.remove('hide');setOv('<div class="card"><h2>Garden\'s wet!</h2>'+(newBest?'<div class="badge">NEW BEST SCORE</div>':'')+'<div class="stats"><div><b>'+score+'</b><span>Score</span></div><div><b>'+level+'</b><span>Level</span></div><div><b>'+Math.round(wpm)+'</b><span>WPM</span></div><div><b>'+acc()+'%</b><span>Accuracy</span></div></div><button class="btn" id="go">Play again</button></div>');$('#go').onclick=start;if(newBest)confetti(W,H,90)}
+function setPause(p){if(p&&state==='play'){state='pause';ov.classList.remove('hide');setOv('<div class="card"><h2>Paused</h2><p>Take a breather. The rain waits for you.</p><button class="btn" id="go">Resume</button></div>');$('#go').onclick=()=>setPause(false)}else if(!p&&state==='pause'){state='play';ov.classList.add('hide')}}
+$('#pz').onclick=()=>{if(state==='play')setPause(true);else if(state==='pause')setPause(false)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)setPause(true)});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+ if(state==='menu'||state==='ended'){if(k==='Enter'||k===' '){e.preventDefault();start()}return}
+ if(state==='pause'){if(k==='Enter'||k===' '||k==='Escape'){e.preventDefault();setPause(false)}return}
+ if(state!=='play')return;
+ if(k==='Escape'){setPause(true);return}if(k==='Backspace'){e.preventDefault();unlock();return}
+ if(k.length===1&&/[a-zA-Z]/.test(k)){e.preventDefault();onChar(k.toLowerCase())}});
+const keyEls={};
+['qwertyuiop','asdfghjkl','zxcvbnm⌫'].forEach(row=>{const r=document.createElement('div');r.className='r';for(const ch of row){const b=document.createElement('div');b.className='k'+(ch==='⌫'?' w':'');b.appendChild(pxCanvas(ch==='⌫'?'DEL':ch,2,'#fff1e8'));b.setAttribute('role','button');b.setAttribute('aria-label',ch==='⌫'?'Backspace':ch);
+ b.addEventListener('pointerdown',e=>{e.preventDefault();SFX.init();b.classList.add('p');if(ch==='⌫')unlock();else onChar(ch)});
+ const up=()=>b.classList.remove('p');b.addEventListener('pointerup',up);b.addEventListener('pointerleave',up);b.addEventListener('pointercancel',up);keyEls[ch]=b;r.appendChild(b)}kbEl.appendChild(r)});
+let nxEl=null;function hintKey(){if(nxEl){nxEl.classList.remove('nx');nxEl=null}if(state==='play'&&target&&target.i<target.s.length){nxEl=keyEls[target.s[target.i]];if(nxEl)nxEl.classList.add('nx')}}
+let kbOn=lsGet('kb',matchMedia('(pointer:coarse)').matches?'1':'0')==='1';
+function applyKb(){kbEl.classList.toggle('on',kbOn);$('#kbt').style.background=kbOn?'rgba(255,95,162,.6)':''}
+$('#kbt').onclick=()=>{kbOn=!kbOn;lsSet('kb',kbOn?'1':'0');applyKb()};applyKb();
+setupMute();$('#pz').replaceChildren(icon('pause'));$('#kbt').replaceChildren(icon('kb'));{const h=$('#top h1');h.setAttribute('aria-label','Keyrain');h.replaceChildren(pxCanvas('KEYRAIN',2,'#fff1e8','#ff004d'))}showMenu();
+startLoop(update,render,()=>true);
+</script></body></html>

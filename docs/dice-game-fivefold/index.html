@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fivefold Dice – Free Online Dice Game, No Download</title>
+<meta name="description" content="Fivefold Dice: roll five dice up to three times and fill a 13-box scorecard. Straights, full house, fivefold bonus. 1 to 4 players with AI. Free.">
+<link rel="canonical" href="https://hoanghoang290393.github.io/pocketfair/dice-game-fivefold/">
+<meta property="og:title" content="Fivefold Dice – Free Online Dice Game">
+<meta property="og:description" content="Fivefold Dice: roll five dice up to three times and fill a 13-box scorecard. Straights, full house, fivefold bonus. 1 to 4 players with AI. Free.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hoanghoang290393.github.io/pocketfair/dice-game-fivefold/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Fivefold Dice", "genre": "Dice", "gamePlatform": "Web browser", "applicationCategory": "Game", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/json" id="pf-meta">{"name": "Fivefold Dice", "slug": "dice-game-fivefold", "genre": "Party", "ages": "all ages", "blurb": "Roll five dice, three tries, fill the scorecard. 1-4 players with AI", "emoji": "\ud83c\udfb2", "color": "#1f9a5a"}</script>
+<style>
+:root{--bg:#3a1f0e;--bg2:#7a4722;--fg:#f6e7c8;--card:#5a3216;--acc:#e8c470;--acc2:#b98b2e;--accfg:#2e1608;--mut:#d9b98a;--line:#a8741c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 "Trebuchet MS","Avenir Next","Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+body{background:radial-gradient(1200px 700px at 50% -10%,var(--bg2),var(--bg) 70%) fixed}
+.top{display:flex;align-items:center;gap:10px;padding:6px 12px;padding-top:max(6px,env(safe-area-inset-top));background:rgba(0,0,0,.28);border-bottom:1px solid var(--line)}
+.top a{color:var(--mut);text-decoration:none;font-size:14px;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+.top h1{flex:1;margin:0;font-size:20px;text-align:center;font-weight:900;letter-spacing:.3px;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+button{font:inherit;font-weight:800;cursor:pointer;border:0;background:var(--card);color:var(--fg);border-radius:14px;padding:8px 16px;min-height:44px;box-shadow:0 4px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .08s,box-shadow .08s,filter .15s}
+button:hover{filter:brightness(1.12)}button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+button:disabled{opacity:.4;cursor:default;filter:none}
+button.pri{background:linear-gradient(var(--acc),var(--acc2));color:var(--accfg)}
+button.on{background:linear-gradient(var(--acc),var(--acc2));color:var(--accfg)}
+button.big{font-size:19px;min-height:54px;width:100%;margin-top:10px}
+#mute{padding:6px 12px;min-width:44px;font-size:18px}
+#wrap{max-width:1100px;margin:0 auto;padding:6px max(8px,env(safe-area-inset-right)) 0 max(8px,env(safe-area-inset-left));text-align:center;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#st{min-height:30px;font-weight:900;font-size:18px;margin:6px 0;text-shadow:0 2px 0 rgba(0,0,0,.4)}
+canvas{touch-action:none}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0 4px}
+#rec{color:var(--mut);font-size:13px;margin:4px 0}
+.how{max-width:620px;margin:22px auto 0;padding:0 16px 8px;color:var(--mut);text-align:left}
+.how h2{font-size:18px;color:var(--fg);margin:0 0 6px}
+.ov{position:fixed;inset:0;background:rgba(2,8,20,.78);display:flex;align-items:center;justify-content:center;z-index:20;padding:14px;overflow:auto;animation:fade .25s}
+.ov.hide{display:none}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{0%{transform:scale(.8);opacity:0}70%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
+.dlg{background:linear-gradient(var(--card),var(--bg));border:2px solid var(--line);border-radius:22px;padding:20px;max-width:400px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);animation:pop .3s;max-height:96vh;overflow:auto}
+.dlg h2{margin:0 0 6px;font-size:26px;font-weight:900;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.dlg p{margin:6px 0 10px;color:var(--mut)}
+.lbl{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut);margin:12px 0 5px;font-weight:800}
+.seg{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.seg button{flex:1;min-width:64px;padding:8px 8px}
+
+#wrap{max-width:1000px}
+#game{display:block}
+#left{position:sticky;top:0;z-index:5;padding-top:4px;background:linear-gradient(var(--bg) 82%,rgba(0,0,0,0))}
+#cv{display:block;margin:4px auto;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#st{min-height:26px;font-size:16px;margin:2px 0}
+#rollb{font-size:20px;min-height:50px;width:100%;max-width:440px}
+.sc{table-layout:fixed;width:100%;max-width:520px;margin:8px auto 0;border-collapse:separate;border-spacing:0 3px;font-size:14px}
+.sc th{font-size:13px;padding:4px 2px;font-weight:900;color:var(--mut)}
+.sc th.cur{color:var(--acc)}
+.sc td{background:rgba(0,0,0,.22);height:40px;text-align:center;font-weight:800;padding:0 2px}
+.sc td:first-child,.sc th:first-child{width:36%}.sc td:first-child{text-align:left;padding-left:10px;border-radius:12px 0 0 12px;white-space:nowrap}
+.sc td:last-child{border-radius:0 12px 12px 0}
+.sc td small{display:block;font-weight:600;color:var(--mut);font-size:10px;line-height:1.1}
+.sc td.c{font-size:17px}
+.sc td.cur{background:rgba(255,207,51,.12)}
+.sc td.pot{color:rgba(255,236,160,.9);cursor:pointer;background:rgba(255,207,51,.2);box-shadow:inset 0 0 0 2px rgba(255,207,51,.55);animation:pulse 1.2s infinite}
+.sc td.pot.zero{color:rgba(255,255,255,.4);animation:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);background:rgba(255,255,255,.06)}
+.sc td.flash{animation:fl .7s}
+@keyframes pulse{50%{background:rgba(255,207,51,.33)}}
+@keyframes fl{0%{background:#ffe46b;color:#000;transform:scale(1.25)}100%{transform:none}}
+.sc tr.sum td{background:rgba(255,255,255,.08);color:var(--mut);font-size:13px}
+.sc tr.tot td{background:rgba(255,207,51,.2);font-size:19px;font-weight:900}
+.sc tr.tot td:first-child{font-size:15px}
+.setp{display:flex;gap:6px;align-items:center;justify-content:center;margin:4px 0}
+@media(min-width:880px){#game{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}#left{top:6px;background:none}}
+
+body{padding-bottom:env(safe-area-inset-bottom)}
+
+/* v4 – wooden board-game box */
+html,body{font-family:"Optima","Palatino","Georgia",serif}
+body{background:repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 2px,transparent 2px 13px),repeating-linear-gradient(88deg,rgba(255,210,150,.05) 0 5px,transparent 5px 23px),linear-gradient(#7a4722,#4e2a12) fixed,#4e2a12}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(700px 500px at 28% 12%,rgba(255,205,120,.28),transparent 70%),radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.5));z-index:40}
+.top{background:linear-gradient(#3a1f0e,#2e1608);border-bottom:3px solid #a8741c;box-shadow:0 3px 0 #1a0c04}
+.top h1{flex:0 1 auto;margin:0 auto;background:linear-gradient(#f0d58a,#b98b2e);color:#33200a;border:2px solid #5a3a0a;border-radius:4px;padding:5px 22px;font:700 17px "Copperplate","Optima",serif;letter-spacing:5px;text-transform:uppercase;text-shadow:0 1px 0 rgba(255,240,190,.7);box-shadow:inset 0 0 0 2px rgba(90,58,10,.35),0 2px 3px rgba(0,0,0,.5)}
+.top a{color:#e8c470;font-size:13px;letter-spacing:.5px}
+button{background:linear-gradient(#8a5a2e,#5e3a18);color:#f6e7c8;border:2px solid #2e1608;border-radius:8px;box-shadow:inset 0 1px 0 rgba(255,230,180,.4),0 3px 0 #2e1608;font-family:"Copperplate","Optima",serif;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:14px}
+button:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,230,180,.4),0 1px 0 #2e1608}
+button.pri,button.on{background:linear-gradient(#f0d58a,#b98b2e);color:#2e1608;border-color:#5a3a0a}
+#st{font-family:"Optima",serif;font-weight:700;text-shadow:0 1px 0 rgba(0,0,0,.6);color:#f6e7c8;letter-spacing:.5px}
+.ov{background:rgba(24,12,4,.8)}
+.dlg{background:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 2px,transparent 2px 13px),linear-gradient(#6b3d1c,#4a2810);border:6px solid #2e1608;border-radius:10px;box-shadow:inset 0 0 0 2px #c8902a,0 20px 60px rgba(0,0,0,.7)}
+.dlg h2{font:700 24px "Copperplate","Optima",serif;letter-spacing:4px;text-transform:uppercase;color:#f0d58a;text-shadow:0 -1px 0 #000,0 1px 0 rgba(255,220,160,.35)}
+.dlg p{color:#e8d3aa}
+.lbl{font-family:"Copperplate","Optima",serif;color:#e8c470}
+#left{background:linear-gradient(#4e2a12 82%,rgba(0,0,0,0))}
+#cv{border-radius:12px;box-shadow:0 0 0 4px #2e1608,0 0 0 6px #c8902a,0 10px 30px rgba(0,0,0,.6)}
+.sc{font-family:"Optima",serif}
+.sc th{color:#e8d3aa}.sc th.cur{color:#f0d58a}
+.sc td{background:rgba(246,231,200,.94);color:#33200a}
+.sc td small{color:#6b4a22}
+.sc td.cur{background:#f0dba8}
+.sc td.pot{color:#14452d;background:#cfe6b8;box-shadow:inset 0 0 0 2px #2e7a4a}
+.sc td.pot{animation:none}
+.sc td.pot.zero{color:#8a7a5a;background:rgba(246,231,200,.7);box-shadow:inset 0 0 0 1px rgba(90,58,10,.3)}
+.sc tr.sum td{background:rgba(220,196,150,.95);color:#5a3a0a}
+.sc tr.tot td{background:#e8c470;color:#2e1608}
+.how{font-family:"Optima","Palatino",serif;color:#e8d3aa}.how h2{color:#f0d58a;font-family:"Copperplate","Optima",serif;letter-spacing:2px}
+</style></head><body>
+<div class="top"><a href="../">← Pocketfair</a><h1>Fivefold Dice</h1><button id="mute" aria-label="Mute">🔊</button></div>
+<div id="wrap"><div id="game"><div id="left"><div id="st">Roll the dice!</div><canvas id="cv" aria-label="Dice tray"></canvas><div class="row" style="margin:6px 0"><button id="rollb" class="pri">🎲 Roll</button></div></div>
+<div id="right"><table class="sc" id="sc"></table><div class="row"><button id="menub">⚙ New game</button></div><div id="rec"></div></div></div></div>
+<div class="ov" id="startov"><div class="dlg"><h2>🎲 Fivefold Dice</h2><p>Roll five dice, keep the best, fill 13 boxes. Highest score wins!</p><div class="lbl">Players</div><div class="seg" id="np"></div><div class="lbl">Who plays?</div><div id="who"></div><button class="pri big" id="go">▶ Start game</button><div id="rec2" style="margin-top:10px;color:var(--mut);font-size:13px"></div></div></div>
+<div class="ov hide" id="endov"><div class="dlg"><h2 id="endt"></h2><div id="endlist"></div><p id="endm"></p><button class="pri big" id="again">Play again</button><button class="big" id="review">View scorecard</button><button class="big" id="tomenu">Menu</button></div></div>
+
+<section class="how"><h2>How to play Fivefold Dice</h2><p>On your turn roll the five dice. Tap dice to hold them, then roll the rest again, up to three rolls in total. Then tap a box on your scorecard to score the roll; every box can be used once, so thirteen turns end the game. Match numbers in the top section and reach 63 points for a 35 point bonus. Straights, a full house and three or four of a kind score in the lower section, and five of a kind is a Fivefold worth 50. Play alone or with up to four players, each one a person or a computer.</p></section>
+<!--PF-MORE--><style>.pfm{max-width:940px;margin:28px auto;padding:16px 0 12px;border-radius:24px;background:linear-gradient(160deg,#4a1fa8,#2a1272);border:3px solid #ffffff44;box-shadow:0 6px 0 #0004,0 12px 24px #0004;color:#fff;font:15px/1.4 system-ui,sans-serif;overflow:hidden}.pfm h3{margin:0 16px 4px;font:900 1.2rem/1.2 ui-rounded,'SF Pro Rounded','Arial Rounded MT Bold','Trebuchet MS',system-ui,sans-serif;text-shadow:0 2px 0 #1a0b4d}.pfm .r{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:12px 16px 14px;scroll-snap-type:x proximity}.pfm .r::-webkit-scrollbar{display:none}.pfm a.c{flex:0 0 132px;scroll-snap-align:start;text-decoration:none;color:#fff;transition:transform .18s}.pfm a.c:hover{transform:translateY(-4px)}.pfm a.c:active{transform:scale(.95)}.pfm .i{display:block;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:2.5px solid #ffffff55;box-shadow:0 4px 0 #0004}.pfm .i img{display:block;width:100%;height:100%;object-fit:cover}.pfm .i span{display:flex;align-items:center;justify-content:center;height:100%;font-size:2.4rem}.pfm .n{display:block;margin-top:5px;font:800 .8rem/1.15 ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pfm .g{display:inline-block;margin:0 16px;padding:11px 22px;border-radius:15px;text-decoration:none;font:900 .95rem ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif;color:#4a2300;background:linear-gradient(#fff08a,#ffc21a 55%,#ff9d00);box-shadow:inset 0 2px 0 #fffc,0 4px 0 #b45f00}.pfm .g:active{transform:translateY(3px);box-shadow:0 1px 0 #b45f00}</style><section class="pfm"><a class="pp" href="https://buy.polar.sh/polar_cl_4e4fhGzYPdjMZvdtDWkCdpmnU1Dq3MJ2HsXyF1eNumG" rel="noopener" style="display:block;margin:0 0 12px;padding:12px 14px;border-radius:14px;background:#fff3c4;color:#3a2a00;text-decoration:none;font-weight:700">🎲 Playing offline at a party? Get the <u>Party Night Card Pack</u> – 240 printable trivia cards + 320 charades cards, instant PDF, $4.</a><h3>🎮 More free games</h3><div class="r"><a class="c" href="../family-trivia-quiz/"><span class="i"><img src="../family-trivia-quiz/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Hearthside Quiz Night</span></a><a class="c" href="../charades-generator/"><span class="i"><img src="../charades-generator/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Tiltaroo Charades</span></a><a class="c" href="../sliding-puzzle-tilepic/"><span class="i"><img src="../sliding-puzzle-tilepic/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Tilepic Slide</span></a><a class="c" href="../gomoku-game-fivefield/"><span class="i"><img src="../gomoku-game-fivefield/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Fivefield Gomoku</span></a><a class="c" href="../tank-battle-tankaroo/"><span class="i"><img src="../tank-battle-tankaroo/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Tankaroo</span></a><a class="c" href="../air-hockey-game-puckrush/"><span class="i"><img src="../air-hockey-game-puckrush/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Puckrush</span></a><a class="c" href="../idle-clicker-game-crumbtown-bakery/"><span class="i"><img src="../idle-clicker-game-crumbtown-bakery/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Crumbtown Bakery</span></a><a class="c" href="../one-tap-game-glowswing/"><span class="i"><img src="../one-tap-game-glowswing/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Glowswing</span></a><a class="c" href="../basketball-game-swishline/"><span class="i"><img src="../basketball-game-swishline/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Swishline</span></a><a class="c" href="../solitaire-classic-foxdeck/"><span class="i"><img src="../solitaire-classic-foxdeck/thumb.png" width="132" height="99" alt="" loading="lazy"></span><span class="n">Foxdeck Solitaire</span></a></div><a class="g" href="../">▶ All 93 games</a></section><!--/PF-MORE-->
+<script>
+const SLUG="dice-game-fivefold";
+const $=id=>document.getElementById(id);
+function lsGet(k,d){try{const v=localStorage.getItem('pf-'+SLUG+'-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem('pf-'+SLUG+'-'+k,JSON.stringify(v))}catch(e){}}
+let AC=null,master=null,muted=lsGet('mute',false),NB=null;
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.85;master.connect(AC.destination)}catch(e){}}if(AC&&AC.state==='suspended')AC.resume().catch(function(){});return AC}
+function tone(f,d,o){o=o||{};if(muted)return;const a=ac();if(!a)return;const t=a.currentTime+(o.delay||0);const os=a.createOscillator(),g=a.createGain();os.type=o.type||'sine';os.frequency.setValueAtTime(f,t);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t+d);const v=o.vol==null?.16:o.vol;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);os.connect(g);g.connect(master);os.start(t);os.stop(t+d+.05)}
+function noise(d,o){o=o||{};if(muted)return;const a=ac();if(!a)return;if(!NB){NB=a.createBuffer(1,a.sampleRate,a.sampleRate);const x=NB.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1}const t=a.currentTime+(o.delay||0);const s=a.createBufferSource();s.buffer=NB;s.loop=true;const f=a.createBiquadFilter();f.type=o.ft||'lowpass';f.frequency.setValueAtTime(o.f||1200,t);if(o.fto)f.frequency.exponentialRampToValueAtTime(o.fto,t+d);const g=a.createGain();g.gain.setValueAtTime(o.vol||.2,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);g.connect(master);s.start(t);s.stop(t+d+.05)}
+function setMuteUI(){const b=$('mute');if(b){b.textContent=muted?'\u{1F507}':'\u{1F50A}';b.setAttribute('aria-label',muted?'Unmute':'Mute')}}
+document.addEventListener('DOMContentLoaded',function(){setMuteUI();$('mute').addEventListener('click',function(){muted=!muted;lsSet('mute',muted);setMuteUI();if(!muted){ac();tone(660,.1)}})});
+document.addEventListener('pointerdown',function(){if(!muted)ac()},{once:true});
+document.addEventListener('visibilitychange',function(){if(!AC)return;if(document.hidden)AC.suspend().catch(function(){});else if(!muted)AC.resume().catch(function(){})});
+const PERF=[];window.__perfStats=function(){const a=PERF.slice().sort(function(x,y){return x-y});let s=0;for(const v of a)s+=v;return{n:a.length,avg:s/(a.length||1),p95:a[Math.floor(a.length*.95)]||0}};
+function startLoop(upd,drw){let last=0;function fr(ts){requestAnimationFrame(fr);if(document.hidden){last=0;return}const t0=performance.now();const dt=last?Math.min(.05,(ts-last)/1000):.016;last=ts;upd(dt,ts/1000);drw(ts/1000);if(PERF.length<6000)PERF.push(performance.now()-t0)}requestAnimationFrame(fr)}
+const CONF={p:[],n:0};
+(function(){for(let i=0;i<260;i++)CONF.p.push({on:0,x:0,y:0,vx:0,vy:0,r:0,vr:0,c:'#fff',s:6,life:0})})();
+function confetti(x,y,n,cols,spread){cols=cols||['#ff5a4d','#ffd23f','#3ddc97','#4cc9f0','#b388ff'];spread=spread||1;let k=0;for(const p of CONF.p){if(p.on)continue;p.on=1;p.x=x;p.y=y;const a=-Math.PI/2+(Math.random()-.5)*2.6*spread,v=240+Math.random()*420;p.vx=Math.cos(a)*v;p.vy=Math.sin(a)*v;p.r=Math.random()*6;p.vr=(Math.random()-.5)*14;p.c=cols[Math.random()*cols.length|0];p.s=5+Math.random()*6;p.life=1.8+Math.random()*1.2;if(++k>=n)break}}
+function confUpdate(dt){for(const p of CONF.p){if(!p.on)continue;p.life-=dt;if(p.life<=0){p.on=0;continue}p.vy+=700*dt;p.vx*=.992;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt}}
+function confDraw(c){for(const p of CONF.p){if(!p.on)continue;c.save();c.globalAlpha=Math.min(1,p.life*1.5);c.translate(p.x,p.y);c.rotate(p.r);c.fillStyle=p.c;c.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);c.restore()}}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function seg(el,opts,val,cb){el.innerHTML='';opts.forEach(function(o){const b=document.createElement('button');b.textContent=o[1];b.dataset.v=o[0];if(String(o[0])===String(val))b.classList.add('on');b.onclick=function(){for(const x of el.children)x.classList.remove('on');b.classList.add('on');tone(520,.06,{type:'triangle'});cb(o[0])};el.appendChild(b)})}
+
+/*LOGIC*/
+const CATS=['Aces','Twos','Threes','Fours','Fives','Sixes','3 of a kind','4 of a kind','Full house','Small straight','Large straight','Fivefold','Chance'];
+const PAR=[2.2,4.6,7,9.5,12,14.5,21,13,15,19,21,12,22];
+function counts(d){const c=[0,0,0,0,0,0,0];for(const v of d)c[v]++;return c}
+function isFive(d){return d[0]===d[1]&&d[1]===d[2]&&d[2]===d[3]&&d[3]===d[4]}
+function sumd(d){return d[0]+d[1]+d[2]+d[3]+d[4]}
+function score(cat,d,joker){const c=counts(d);if(cat<6)return c[cat+1]*(cat+1);
+ let mx=0,has3=false,has2=false;for(let v=1;v<=6;v++){if(c[v]>mx)mx=c[v];if(c[v]===3)has3=true;if(c[v]===2)has2=true}
+ switch(cat){case 6:return mx>=3?sumd(d):0;case 7:return mx>=4?sumd(d):0;case 8:return(has3&&has2)||joker?25:0;
+ case 9:{const r=(c[1]&&c[2]&&c[3]&&c[4])||(c[2]&&c[3]&&c[4]&&c[5])||(c[3]&&c[4]&&c[5]&&c[6]);return r||joker?30:0}
+ case 10:{const r=(c[1]&&c[2]&&c[3]&&c[4]&&c[5])||(c[2]&&c[3]&&c[4]&&c[5]&&c[6]);return r||joker?40:0}
+ case 11:return mx===5?50:0;default:return sumd(d)}}
+function newCard(){return{s:new Array(13).fill(null),bonus:0}}
+function upperSum(card){let t=0;for(let i=0;i<6;i++)t+=card.s[i]||0;return t}
+function upperBonus(card){return upperSum(card)>=63?35:0}
+function total(card){let t=card.bonus+upperBonus(card);for(const v of card.s)t+=v||0;return t}
+function jokerOn(card,d){return isFive(d)&&card.s[11]!==null}
+function legal(card,d){const open=[];for(let i=0;i<13;i++)if(card.s[i]===null)open.push(i);if(!jokerOn(card,d))return open;const up=d[0]-1;if(card.s[up]===null)return[up];const low=open.filter(function(i){return i>=6});return low.length?low:open}
+function applyScore(card,cat,d){const j=jokerOn(card,d);const p=score(cat,d,j);if(isFive(d)&&card.s[11]===50)card.bonus+=100;card.s[cat]=p;return p}
+function catValue(card,cat,d){const j=jokerOn(card,d);let p=score(cat,d,j);let v=p-PAR[cat];if(cat<6){const n=cat+1;v+=(p/n-3)*n*.9;} if(cat===11&&p===50)v+=12;if(isFive(d)&&card.s[11]===50)v+=100;if(cat===12)v-=2;return v}
+function bestCat(card,d){let b=-1,bv=-1e9;for(const i of legal(card,d)){const v=catValue(card,i,d);if(v>bv){bv=v;b=i}}return{cat:b,v:bv}}
+const _vm=new Map();let _vc=null;
+function valueOf(card,d){const k=d.slice().sort().join('');let v=_vm.get(k);if(v===undefined){v=bestCat(card,d).v;_vm.set(k,v)}return v}
+function aiHold(card,d,rollsLeft){if(_vc!==card){_vm.clear();_vc=card}_vm.clear();let bestM=0,bv=-1e9;const out=[0,0,0,0,0];
+ for(let m=0;m<32;m++){const idx=[];for(let i=0;i<5;i++)if(!(m>>i&1))idx.push(i);const nrr=idx.length;let tot=0;const n=Math.pow(6,nrr);const t=d.slice();
+  for(let o=0;o<n;o++){let x=o;for(let q=0;q<nrr;q++){t[idx[q]]=x%6+1;x=(x/6)|0}tot+=valueOf(card,t)}let ev=tot/n;if(rollsLeft===2)ev+=(m===31?-1e9:0);
+  if(ev>bv+1e-9){bv=ev;bestM=m}}
+ for(let i=0;i<5;i++)out[i]=bestM>>i&1;return out}
+/*ENDLOGIC*/
+const cv=$('cv'),c=cv.getContext('2d');
+let players=[],np=lsGet('np',1),cpu=lsGet('cpu',[0,1,1,1]),cur=0,dice=[1,2,3,4,5],held=[0,0,0,0,0],rolls=0,turnNo=0,busy=false,phase='setup',DPR=1,CW=400,CH=170,dd=[],T=0,over=false;
+for(let i=0;i<5;i++)dd.push({shown:1,t0:-9,dur:0,hop:0,spin:0,tilt:0,lift:0});
+function resize(){const W=Math.min(460,Math.max(300,(document.documentElement.clientWidth>=880?Math.min(480,document.documentElement.clientWidth/2-40):document.documentElement.clientWidth-16)));DPR=Math.min(2,devicePixelRatio||1);CW=Math.floor(W);CH=Math.floor(Math.min(170,CW*.33));cv.style.width=CW+'px';cv.style.height=CH+'px';cv.width=CW*DPR;cv.height=CH*DPR;c.setTransform(DPR,0,0,DPR,0,0)}
+window.addEventListener('resize',resize);
+function dieGeom(i){const s=Math.min(70,(CW-36)/5.5,CH-34),gap=(CW-s*5)/6;return{x:gap+i*(s+gap),y:(CH-s)/2+4,s:s}}
+const PIPS={1:[[.5,.5]],2:[[.27,.27],[.73,.73]],3:[[.27,.27],[.5,.5],[.73,.73]],4:[[.27,.27],[.73,.27],[.27,.73],[.73,.73]],5:[[.27,.27],[.73,.27],[.5,.5],[.27,.73],[.73,.73]],6:[[.27,.25],[.73,.25],[.27,.5],[.73,.5],[.27,.75],[.73,.75]]};
+function drawDie(cx,cy,s,v,rot,hold,sq){c.save();c.translate(cx,cy);c.rotate(rot);c.scale(1+sq*.1,1-sq*.1);const h=s/2;
+ if(hold){c.shadowColor='#ffcf33';c.shadowBlur=18}else{c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=8;c.shadowOffsetY=3}
+ const g=c.createLinearGradient(-h,-h,h,h);g.addColorStop(0,'#fffaf0');g.addColorStop(1,hold?'#ffe08a':'#e4d6b8');c.fillStyle=g;rr(c,-h,-h,s,s,s*.2);c.fill();c.shadowColor='transparent';c.lineWidth=hold?3:1.5;c.strokeStyle=hold?'#d99a00':'#8a7a5a';c.stroke();
+ c.fillStyle='rgba(255,255,255,.9)';rr(c,-h+3,-h+3,s-6,s*.3,s*.12);c.globalAlpha=.5;c.fill();c.globalAlpha=1;
+ for(const p of PIPS[v]){const px=(p[0]-.5)*s,py=(p[1]-.5)*s;c.fillStyle=v===1?'#c4281c':'#1a1208';c.beginPath();c.arc(px,py,s*(v===1?.13:.085),0,6.3);c.fill();c.fillStyle='rgba(255,255,255,.4)';c.beginPath();c.arc(px-s*.02,py-s*.025,s*.025,0,6.3);c.fill()}c.restore()}
+function draw(t){T=t;
+ let g=c.createLinearGradient(0,0,0,CH);g.addColorStop(0,'#2f8a55');g.addColorStop(1,'#0f3d25');rr(c,0,0,CW,CH,20);c.fillStyle=g;c.fill();c.save();rr(c,0,0,CW,CH,20);c.clip();c.strokeStyle='rgba(255,255,255,.05)';c.lineWidth=1;for(let i=-CH;i<CW;i+=9){c.beginPath();c.moveTo(i,0);c.lineTo(i+CH,CH);c.stroke()}c.restore();
+ c.lineWidth=6;c.strokeStyle='#4a2810';rr(c,3,3,CW-6,CH-6,18);c.stroke();c.lineWidth=2;c.strokeStyle='rgba(255,220,160,.35)';rr(c,6,6,CW-12,CH-12,16);c.stroke();
+ for(let i=0;i<5;i++){const G=dieGeom(i),a=dd[i],u=a.dur?Math.min(1,(t-a.t0)/a.dur):1;let y=G.y,rot=a.tilt,sq=0,v=dice[i];
+  const lift=held[i]?-10:0;a.lift+=(lift-a.lift)*.25;
+  if(u<1&&t>=a.t0){const hop=Math.sin(u*Math.PI)*a.hop*(1-u*.4);y-=hop;const b=u>.7?Math.abs(Math.sin((u-.7)/.3*Math.PI))*8*(1-(u-.7)/.3):0;y-=b;rot=a.tilt+a.spin*(1-u)*(1-u)*9;if(u>.8&&u<.9)sq=.8;v=((Math.floor(t*14)+i*3)%6)+1;if(u>.88)v=dice[i];if(u<.02)v=a.shown}
+  else if(t<a.t0)v=a.shown;
+  y+=a.lift;c.fillStyle='rgba(0,0,0,.28)';c.beginPath();c.ellipse(G.x+G.s/2,G.y+G.s+4,G.s*.4*(1-(G.y-y)/200),G.s*.1,0,0,6.3);c.fill();
+  if(phase==='play'&&rolls>0&&rolls<3)drawTagIf(i,G);drawDie(G.x+G.s/2,y+G.s/2,G.s,v,rot,held[i],sq)}
+ confDraw(c)}
+function drawTagIf(i,G){if(!held[i])return;c.font='700 10px Optima,Georgia,serif';c.textAlign='center';c.fillStyle='#ffcf33';c.fillText('HELD',G.x+G.s/2,G.y+G.s+16)}
+function update(dt){confUpdate(dt)}
+// ---- flow
+function setSt(t){$('st').textContent=t}
+function newGame(){players=[];for(let i=0;i<np;i++)players.push({name:i===0?'You':(cpu[i]?'CPU '+i:'P'+(i+1)),ai:i>0&&!!cpu[i],card:newCard()});if(np===1)players[0].name='You';else if(!players.some(function(p){return p.ai}))players.forEach(function(p,i){p.name='P'+(i+1)});else players[0].name='P1';
+ cur=0;turnNo=0;over=false;rolls=0;held=[0,0,0,0,0];busy=false;phase='play';$('startov').classList.add('hide');$('endov').classList.add('hide');resize();render();beginTurn()}
+function beginTurn(){rolls=0;held=[0,0,0,0,0];busy=false;const p=players[cur];render();if(p.ai){setSt(p.name+' is thinking…');busy=true;setTimeout(doRoll,700)}else setSt(players.length>1?p.name+': your turn – roll!':'Roll the dice!');$('rollb').disabled=p.ai}
+function doRoll(){if(over)return;const p=players[cur];if(rolls>=3)return;busy=true;rolls++;const t=T;
+ for(let i=0;i<5;i++){if(held[i]&&rolls>1)continue;const d=dd[i];d.shown=dice[i];dice[i]=1+(Math.random()*6|0);d.t0=t+i*.05;d.dur=.75;d.hop=26+Math.random()*16;d.spin=(Math.random()<.5?-1:1)*(.6+Math.random()*.5);d.tilt=(Math.random()-.5)*.14}
+ noise(.5,{ft:'bandpass',f:900,fto:300,vol:.3});for(let k=0;k<6;k++)tone(180+Math.random()*120,.05,{type:'square',delay:k*.08+.05,vol:.05});tone(160,.08,{delay:.7,type:'triangle',vol:.14});
+ $('rollb').disabled=true;render();
+ setTimeout(function(){busy=false;if(over)return;afterRoll()},900)}
+function afterRoll(){const p=players[cur];render();
+ if(p.ai){busy=true;if(rolls<3){const h=aiHold(p.card,dice,3-rolls);if(h.every(Boolean)){setTimeout(aiScore,500);return}
+   setTimeout(function(){held=h;tone(700,.08,{type:'triangle'});setSt(p.name+' keeps '+h.filter(Boolean).length+'…');setTimeout(doRoll,800)},500)}else setTimeout(aiScore,600);return}
+ $('rollb').disabled=rolls>=3;setSt(rolls>=3?'Pick a box on your scorecard':'Tap dice to hold, then roll again – or pick a box');$('rollb').textContent='🎲 Roll again ('+(3-rolls)+' left)';if(rolls>=3)$('rollb').textContent='Choose a box ↓'}
+function aiScore(){const p=players[cur];const b=bestCat(p.card,dice);score_(b.cat)}
+function score_(cat){if(over)return;const p=players[cur];if(!legal(p.card,dice).includes(cat))return;busy=true;const pts=applyScore(p.card,cat,dice);
+ tone(pts?660:220,.12,{type:'triangle'});if(pts>0){tone(880,.15,{delay:.08,type:'triangle'});}if(cat===11&&pts===50){[523,659,784,1047,1319].forEach(function(f,i){tone(f,.2,{delay:i*.08,type:'triangle'})});confetti(CW/2,CH,60);setSt('🎉 FIVEFOLD! 50 points!')}
+ else setSt(p.name+' scored '+pts+' in '+CATS[cat]);render(cat);
+ turnNo++;const done=players.every(function(q){return q.card.s.every(function(v){return v!==null})});
+ setTimeout(function(){if(done)return finish();cur=(cur+1)%players.length;$('rollb').textContent='🎲 Roll';beginTurn()},players[cur].ai||players.length>1?1100:700)}
+function finish(){over=true;phase='over';const tt=players.map(function(p,i){return{i:i,p:p,t:total(p.card)}}).sort(function(a,b){return b.t-a.t});const top=tt[0];const key=np===1?'best1':'best';const best=lsGet(key,0);let m='';
+ if(np===1){const nb=top.t>best;if(nb)lsSet(key,top.t);m=nb?'New personal best!':'Best: '+best}else{const hw=tt[0].t>tt[1].t&&!tt[0].p.ai;m=tt[0].t===tt[1].t?'Same score – nobody loses!':'Won by '+(tt[0].t-tt[1].t)+' points'}
+ lsSet('games',lsGet('games',0)+1);
+ const winHuman=!top.p.ai;$('endt').textContent=np===1?(top.t>=250?'🏆 Amazing! '+top.t:'Game over: '+top.t):'🏆 '+(tt[0].t===tt[1].t?'It is a tie!':top.p.name+' wins!');
+ $('endlist').innerHTML=tt.map(function(x,r){return'<div style="display:flex;justify-content:space-between;padding:8px 14px;margin:4px 0;border-radius:12px;background:rgba(255,255,255,'+(r?.06:.16)+');font-weight:900;font-size:18px"><span>'+['🥇','🥈','🥉','4️⃣'][r]+' '+x.p.name+'</span><span>'+x.t+'</span></div>'}).join('');$('endm').textContent=m;
+ if(winHuman){[523,659,784,1047].forEach(function(f,i){tone(f,.25,{delay:i*.14,type:'triangle'})});for(let i=0;i<4;i++)setTimeout(function(){confetti(CW*(.2+.2*i),CH*.9,45)},i*250)}else tone(260,.5,{type:'sawtooth',to:120,vol:.1});
+ setSt('Game over');setTimeout(function(){$('endov').classList.remove('hide')},1200);showRec()}
+// ---- scorecard
+function render(flash){const tb=$('sc');let h='<tr><th></th>'+players.map(function(p,i){return'<th class="'+(i===cur&&!over?'cur':'')+'">'+p.name+(p.ai?' 🤖':'')+'</th>'}).join('')+'</tr>';
+ const cp=players[cur],canPick=phase==='play'&&!cp.ai&&rolls>0&&!busy&&!over;const lg=canPick?legal(cp.card,dice):[];const joker=canPick&&jokerOn(cp.card,dice);
+ const sub=['sum of 1s','sum of 2s','sum of 3s','sum of 4s','sum of 5s','sum of 6s','sum of all','sum of all','25','30','40','50','sum of all'];const gl=['⚀','⚁','⚂','⚃','⚄','⚅'];
+ function row(i){let r='<tr><td>'+(i<6?gl[i]+' ':'')+CATS[i]+'<small>'+sub[i]+'</small></td>';players.forEach(function(p,pi){const v=p.card.s[i];let cl='c'+(pi===cur&&!over?' cur':''),txt='';if(v!==null){txt=v;if(flash===i&&pi===cur)cl+=' flash'}else if(pi===cur&&canPick&&lg.includes(i)){const pv=score(i,dice,joker);txt=pv;cl+=' pot'+(pv?'':' zero')}r+='<td class="'+cl+'" data-c="'+(pi===cur&&canPick&&v===null&&lg.includes(i)?i:'')+'">'+txt+'</td>'});return r+'</tr>'}
+ for(let i=0;i<6;i++)h+=row(i);
+ h+='<tr class="sum"><td>Bonus +35<small>at 63 or more</small></td>'+players.map(function(p){const u=upperSum(p.card);return'<td>'+(u>=63?'+35':u+'/63')+'</td>'}).join('')+'</tr>';
+ for(let i=6;i<13;i++)h+=row(i);
+ h+='<tr class="sum"><td>Fivefold bonus<small>+100 each extra</small></td>'+players.map(function(p){return'<td>'+(p.card.bonus||'–')+'</td>'}).join('')+'</tr>';
+ h+='<tr class="tot"><td>TOTAL</td>'+players.map(function(p){return'<td>'+total(p.card)+'</td>'}).join('')+'</tr>';tb.innerHTML=h;
+ const rb=$('rollb');if(!cp.ai&&!over&&!busy&&rolls<3)rb.disabled=false;if(rolls===0)rb.textContent='🎲 Roll'}
+$('sc').addEventListener('pointerdown',function(e){const td=e.target.closest('td');if(!td||td.dataset.c===''||td.dataset.c==null)return;const cat=+td.dataset.c;const cp=players[cur];if(cp.ai||busy||rolls<1||over)return;score_(cat)});
+$('rollb').onclick=function(){if(busy||over||players[cur].ai||rolls>=3)return;ac();doRoll()};
+cv.addEventListener('pointerdown',function(e){if(busy||over||phase!=='play'||players[cur].ai||rolls<1||rolls>=3)return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;for(let i=0;i<5;i++){const G=dieGeom(i);if(x>=G.x-8&&x<=G.x+G.s+8&&y>=G.y-14&&y<=G.y+G.s+14){held[i]^=1;tone(held[i]?800:500,.06,{type:'triangle'});return}}});
+window.addEventListener('keydown',function(e){if(phase!=='play'||players[cur].ai)return;if(e.code==='Space'||e.key==='Enter'){e.preventDefault();$('rollb').click()}else if(e.key>='1'&&e.key<='5'&&!busy&&rolls>=1&&rolls<3){held[+e.key-1]^=1}});
+// ---- menu
+function buildMenu(){seg($('np'),[[1,'1'],[2,'2'],[3,'3'],[4,'4']],np,function(v){np=+v;lsSet('np',np);who()});who()}
+function who(){const el=$('who');el.innerHTML='';for(let i=0;i<np;i++){const d=document.createElement('div');d.className='setp';const b=document.createElement('button');b.style.minWidth='170px';if(i===0){b.textContent='Player 1: Person';b.disabled=true}else{b.textContent='Player '+(i+1)+': '+(cpu[i]?'🤖 Computer':'🧑 Person');b.onclick=function(){cpu[i]=cpu[i]?0:1;lsSet('cpu',cpu);tone(520,.06,{type:'triangle'});who()}}d.appendChild(b);el.appendChild(d)}if(np===1)el.innerHTML='<p style="margin:0">Solo – beat your best score</p>'}
+function showRec(){$('rec2').textContent=lsGet('best1',0)?'Solo best: '+lsGet('best1',0)+' · Games played: '+lsGet('games',0):'A great solo score is 250+.';$('rec').textContent=lsGet('best1',0)?'Solo best '+lsGet('best1',0):''}
+$('go').onclick=function(){tone(660,.1,{type:'triangle'});newGame()};$('menub').onclick=function(){$('startov').classList.remove('hide');showRec()};
+$('again').onclick=newGame;$('review').onclick=function(){$('endov').classList.add('hide')};$('tomenu').onclick=function(){$('endov').classList.add('hide');$('startov').classList.remove('hide');showRec()};
+buildMenu();showRec();players=[{name:'You',ai:false,card:newCard()}];resize();render();startLoop(update,draw);
+window.__qa={newGame:newGame,setNp:function(n,a){np=n;cpu=a},state:function(){return{cur:cur,rolls:rolls,busy:busy,over:over,phase:phase}},players:function(){return players},roll:doRoll,pick:score_,legal:function(){return legal(players[cur].card,dice)},hold:function(h){held=h},dice:function(){return dice}};
+
+</script></body></html>
