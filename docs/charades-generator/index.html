@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tiltaroo Charades – Free Online Party Game, No Download</title>
+<meta name="description" content="Free charades generator for parties: 8 categories, 320 kid-safe words, timer, tilt-your-phone or tap controls and team scores. No sign-up.">
+<link rel="canonical" href="https://hoanghoang290393.github.io/pocketfair/charades-generator/">
+<meta property="og:title" content="Tiltaroo Charades – Free Online Party Game">
+<meta property="og:description" content="Free charades generator for parties: 8 categories, 320 kid-safe words, timer, tilt-your-phone or tap controls and team scores. No sign-up.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://hoanghoang290393.github.io/pocketfair/charades-generator/">
+<meta property="og:image" content="https://hoanghoang290393.github.io/pocketfair/charades-generator/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Tiltaroo Charades", "genre": "Party", "gamePlatform": "Web browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/json" id="pf-meta">{"name":"Tiltaroo Charades","slug":"charades-generator","genre":"Party","ages":"all ages","blurb":"Charades on your phone: 320 words, tilt or tap, team scores","emoji":"🎭","color":"#7c3aed"}</script>
+
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100vh;background:#1b1033;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background:radial-gradient(1200px 600px at 50% -10%,#4b2a8a 0,#1b1033 60%) fixed}
+.top{display:flex;align-items:center;gap:10px;padding:10px 14px;max-width:960px;margin:auto}
+.top a{color:#c9b8ff;font-size:13px;text-decoration:none}
+.top h1{flex:1;margin:0;font-size:18px;text-align:center}
+.top button{background:#ffffff1a;border:0;color:#fff;border-radius:10px;font-size:18px;padding:6px 10px;cursor:pointer}
+main{max-width:960px;margin:auto;padding:6px 14px 20px}
+.card{background:#ffffff12;border:1px solid #ffffff22;border-radius:18px;padding:16px;margin-bottom:14px}
+h2{margin:0 0 10px;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid #ffffff33;background:#ffffff0d;color:#fff;border-radius:999px;padding:9px 13px;font-size:15px;cursor:pointer}
+.chip.on{background:#ffb703;color:#2b1a00;border-color:#ffb703;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input.tn{background:#ffffff1a;border:1px solid #ffffff33;color:#fff;border-radius:10px;padding:9px 11px;font-size:16px;width:150px}
+.btn{border:0;border-radius:16px;padding:14px 22px;font-size:20px;font-weight:800;cursor:pointer;color:#2b1a00;background:#ffb703}
+.btn.big{width:100%;font-size:24px;padding:18px}
+.btn.ok{background:#2ee59d}.btn.no{background:#ff7a90;color:#3a0010}.btn.gh{background:#ffffff22;color:#fff}
+.hide{display:none!important}
+.center{text-align:center}
+.score{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.sc{background:#ffffff18;border-radius:14px;padding:8px 14px;min-width:90px}
+.sc.cur{outline:3px solid #ffb703}
+.sc b{display:block;font-size:26px}
+.hand{font-size:clamp(26px,6vw,44px);font-weight:800;margin:14px 0}
+#play{position:relative;min-height:calc(100dvh - 80px);display:flex;flex-direction:column}
+.bar{height:12px;background:#ffffff22;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:#2ee59d;width:100%;transition:width .25s linear}
+.tm{font-size:28px;font-weight:800;display:flex;justify-content:space-between;margin:6px 0}
+.word{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;line-height:1.05;font-size:clamp(40px,13vw,120px);padding:10px;word-break:break-word;border-radius:22px;transition:background .15s}
+.word.flashok{background:#2ee59d44}.word.flashno{background:#ff7a9044}
+.catlab{text-align:center;opacity:.8;font-size:15px}
+.btns{display:flex;gap:12px;margin-top:10px}.btns .btn{flex:1}
+.res{list-style:none;padding:0;margin:0;columns:2;gap:10px}
+.res li{padding:8px 10px;margin-bottom:6px;border-radius:10px;background:#ffffff14;font-size:16px;break-inside:avoid;cursor:pointer;display:flex;gap:8px}
+.res li.y{background:#2ee59d33}.res li .m{width:20px}
+.cd{font-size:clamp(100px,40vw,260px);font-weight:900;text-align:center;color:#ffb703;margin:40px 0}
+.how{max-width:960px;margin:0 auto;padding:10px 18px 30px;color:#d9ccff;font-size:15px;line-height:1.5}
+.how h2{color:#fff}
+.small{font-size:13px;opacity:.75}
+@media(max-width:480px){.res{columns:1}}
+</style></head><body>
+<div class="top"><a href="../">← Pocketfair</a><h1>Tiltaroo Charades</h1><button id="mute" aria-label="Sound on/off">🔊</button></div>
+<main>
+<section id="setup">
+ <div class="card"><h2>1 · Pick categories</h2><div class="chips" id="cats"></div></div>
+ <div class="card"><h2>2 · Teams &amp; timer</h2>
+  <div class="row" style="margin-bottom:10px"><span>Teams</span><div class="chips" id="nteams"></div></div>
+  <div class="row" id="tnames" style="margin-bottom:10px"></div>
+  <div class="row" style="margin-bottom:10px"><span>Seconds</span><div class="chips" id="secs"></div></div>
+  <div class="row" style="margin-bottom:10px"><span>Turns each</span><div class="chips" id="rounds"></div></div>
+  <div class="row"><span>Controls</span><div class="chips" id="mode"></div></div>
+  <p class="small" id="modehelp"></p>
+ </div>
+ <button class="btn big" id="go">▶ Play</button>
+</section>
+<section id="hand" class="hide center">
+ <div class="score" id="sc1"></div>
+ <div class="hand" id="handT"></div>
+ <p id="handP" style="font-size:18px"></p>
+ <button class="btn big" id="ready">I'm ready!</button>
+</section>
+<section id="cd" class="hide"><div class="cd" id="cdn">3</div><p class="center" id="cdp" style="font-size:20px"></p></section>
+<section id="play" class="hide">
+ <div class="tm"><span id="tl">60</span><span id="pts">0 ✓</span></div>
+ <div class="bar"><i id="bar"></i></div>
+ <div class="catlab" id="catlab"></div>
+ <div class="word" id="word"></div>
+ <div class="btns"><button class="btn no" id="pass">⏭ Pass</button><button class="btn ok" id="corr">✓ Correct</button></div>
+</section>
+<section id="end" class="hide">
+ <div class="card"><h2 id="endT"></h2><ul class="res" id="resl"></ul><p class="small">Tap a word to change your mind.</p></div>
+ <div class="score" id="sc2"></div>
+ <button class="btn big" id="next">Next team →</button>
+</section>
+<section id="fin" class="hide center">
+ <div class="hand" id="winT"></div><div class="score" id="sc3"></div>
+ <button class="btn big" id="again">Play again 🎉</button>
+</section>
+</main>
+<div class="how"><h2>How to play</h2>
+<p>Pick your categories, add your teams and press Play. One player holds the phone against their forehead (or faces it to the team) so everyone can see the word except them; the team acts, mimes and describes it without saying the word. Tilt the phone down for a correct guess and up to pass, or just tap the big buttons. Score as many as you can before the timer ends, then pass the phone to the next team. Works great for family gatherings, holiday parties and road trips — no sign-up, no download.</p></div>
+<!--PF-MORE--><section style="max-width:900px;margin:24px auto;padding:0 16px;font:15px/1.6 system-ui,sans-serif"><b>More free games:</b> <a href="../family-trivia-quiz/">🧠 Hearthside Quiz Night</a> · <a href="../daily-word-ladder/">🪜 Rungle</a> · <a href="../daily-sum-path/">🧭 Sumtrail</a> · <a href="../memory-game-for-kids/">🐰 Critter Pairs</a> · <a href="../counting-game-for-kids/">🎈 Pop and Count</a> · <a href="../coloring-game-for-kids/">🖍️ Tappy Crayons</a> · <a href="../">all games</a></section><!--/PF-MORE-->
+<script>
+const CATS=[
+{id:"animals",name:"Animals",emoji:"🐘",items:"elephant|penguin|kangaroo|monkey|giraffe|snake|frog|butterfly|lion|dolphin|chicken|rabbit|bat|crab|octopus|horse|cat stretching|dog begging|snail|owl|gorilla|turtle|flamingo|bee|shark|duck|camel|squirrel|peacock|seal clapping|spider|cow|pig in mud|goldfish|hedgehog|woodpecker|polar bear|sloth|parrot|whale"},
+{id:"actions",name:"Actions",emoji:"🏃",items:"brushing teeth|washing dishes|riding a bike|taking a selfie|eating spaghetti|sneezing|blowing bubbles|vacuuming|walking a dog|baking a cake|climbing a ladder|painting a wall|tying shoelaces|playing guitar|swimming|flying a kite|combing hair|taking a bath|raking leaves|ironing clothes|catching a fish|rowing a boat|texting|jumping rope|brushing a horse|making a bed|pouring juice|opening a gift|waiting in line|yawning|sleepwalking|mowing the lawn|skateboarding|knitting|shoveling snow|blowing a balloon|building a sandcastle|hiccuping|dancing in the rain|juggling"},
+{id:"things",name:"Everyday Things",emoji:"🧦",items:"umbrella|toothbrush|alarm clock|ladder|washing machine|sunglasses|toaster|bicycle|camera|backpack|mirror|candle|lawn mower|drum|broom|ice cube|rocket ship|treasure map|telephone|hot air balloon|teapot|scissors|flashlight|rainbow|volcano|robot|snowman|windmill|clock tower|train|wheelbarrow|piano|magnet|trampoline|lighthouse|tent|cuckoo clock|slide|bubble bath|pillow fight"},
+{id:"christmas",name:"Christmas & Winter",emoji:"🎄",items:"decorating the tree|Santa Claus|reindeer|snowman|wrapping a present|hanging stockings|baking cookies|ice skating|sledding|snowball fight|singing carols|opening presents|elf|candy cane|gingerbread house|hot chocolate|building a snow fort|making a snow angel|jingle bells|mistletoe|fireplace|string lights|sleigh ride|shoveling snow|writing a letter to Santa|angel on the tree|turkey dinner|ugly sweater|new year countdown|fireworks|mittens|snow globe|icicle|penguin on ice|wreath|skiing|cozy blanket|polar express train|snowflake|stuck in a chimney"},
+{id:"jobs",name:"Jobs",emoji:"👩‍🚒",items:"firefighter|doctor|chef|pilot|farmer|teacher|dentist|astronaut|mail carrier|painter|barber|librarian|plumber|zookeeper|bus driver|photographer|magician|window washer|carpenter|lifeguard|baker|singer|conductor|clown|scientist|construction worker|waiter|gardener|fisher|detective|mechanic|nurse|judge|dog walker|tailor|referee|cashier|DJ|archaeologist|beekeeper"},
+{id:"sports",name:"Sports & Games",emoji:"⚽",items:"soccer goalie|basketball dunk|tennis serve|swimming race|golf swing|bowling|archery|gymnastics|surfing|rock climbing|baseball pitcher|hockey|karate|yoga|weightlifting|ping pong|sprinting|high jump|skiing|boxing a punching bag|volleyball|fencing|horse riding|diving|rowing|cycling race|skateboard trick|hula hooping|tug of war|limbo|musical chairs|hide and seek|leapfrog|jumping jacks|pole vault|hopscotch|marbles|balancing on one foot|trampoline|relay race"},
+{id:"food",name:"Food & Drink",emoji:"🍕",items:"pizza|ice cream melting|popcorn popping|hot dog|spaghetti|pancake flipping|banana peeling|watermelon|corn on the cob|sandwich|soup too hot|lemon sour face|cupcake|chewing gum|noodles|apple bobbing|drinking from a straw|birthday cake|salad|milkshake|pretzel|taco|cracking an egg|toast popping|stirring a pot|spicy pepper|marshmallow roasting|sushi|burger|cheese|chopsticks|grapes|carrot|mashed potatoes|jelly wobbling|cereal|tea party|donut|peeling an orange|cotton candy"},
+{id:"fun",name:"Places & Hobbies",emoji:"🎡",items:"beach|zoo|circus|camping|fishing trip|library|farm|airport|haunted house|supermarket|playground|movie theater|pirate ship|space station|swimming pool|snowy mountain|castle|jungle|desert|bakery|birthday party|museum|carnival ride|campfire|haircut|road trip|picnic|puppet show|scuba diving|stargazing|drawing|gardening|bird watching|karaoke|board game night|magic trick|painting a portrait|treasure hunt|playing chess|building blocks"}
+];
+
+const SLUG="charades-generator",P="pf-"+SLUG+"-";
+const $=id=>document.getElementById(id);
+const sv=(k,v)=>{try{localStorage.setItem(P+k,JSON.stringify(v))}catch(e){}};
+const ld=(k,d)=>{try{const v=localStorage.getItem(P+k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+let S={cats:ld("cats",["animals","actions","christmas"]),n:ld("n",2),names:ld("names",["Team 1","Team 2","Team 3","Team 4"]),secs:ld("secs",60),rounds:ld("rounds",2),mode:ld("mode","tap"),muted:ld("muted",false)};
+let teams=[],turn=0,deck=[],log=[],tleft=0,tick=null,tiltOK=false,tiltArmed=true,playing=false,actx=null,endAt=0;
+function show(id){["setup","hand","cd","play","end","fin"].forEach(s=>$(s).classList.toggle("hide",s!==id));window.scrollTo(0,0)}
+function chips(el,opts,sel,cb,multi){el.innerHTML="";opts.forEach(o=>{const b=document.createElement("button");b.className="chip"+((multi?sel.includes(o.v):sel===o.v)?" on":"");b.textContent=o.t;b.onclick=()=>cb(o.v);el.appendChild(b)})}
+function renderSetup(){
+ chips($("cats"),CATS.map(c=>({v:c.id,t:c.emoji+" "+c.name})),S.cats,v=>{S.cats=S.cats.includes(v)?S.cats.filter(x=>x!==v):S.cats.concat(v);if(!S.cats.length)S.cats=[v];sv("cats",S.cats);renderSetup()},true);
+ chips($("nteams"),[1,2,3,4].map(n=>({v:n,t:n+""})),S.n,v=>{S.n=v;sv("n",v);renderSetup()});
+ chips($("secs"),[30,60,90].map(n=>({v:n,t:n+"s"})),S.secs,v=>{S.secs=v;sv("secs",v);renderSetup()});
+ chips($("rounds"),[1,2,3,4].map(n=>({v:n,t:n+""})),S.rounds,v=>{S.rounds=v;sv("rounds",v);renderSetup()});
+ chips($("mode"),[{v:"tap",t:"👆 Tap buttons"},{v:"tilt",t:"📱 Tilt phone"}],S.mode,v=>{S.mode=v;sv("mode",v);renderSetup()});
+ $("modehelp").textContent=S.mode==="tilt"?"Hold the phone on your forehead, screen facing out. Tilt DOWN (screen toward the floor) = Correct. Tilt UP (toward the ceiling) = Pass. Buttons still work. Needs a phone with motion sensors.":"The guesser's team sees the screen; tap Correct or Pass. Keyboard: → or Space = Correct, ← or P = Pass.";
+ const t=$("tnames");t.innerHTML="";for(let i=0;i<S.n;i++){const inp=document.createElement("input");inp.className="tn";inp.maxLength=14;inp.value=S.names[i];inp.setAttribute("aria-label","Team "+(i+1)+" name");inp.oninput=()=>{S.names[i]=inp.value.trim()||"Team "+(i+1);sv("names",S.names)};t.appendChild(inp)}
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function buildDeck(){deck=[];CATS.filter(c=>S.cats.includes(c.id)).forEach(c=>c.items.split("|").forEach(w=>deck.push({w,c:c.emoji+" "+c.name})));shuffle(deck)}
+function scoreHTML(cur){return teams.map((t,i)=>`<div class="sc${i===cur?" cur":""}"><span></span>${esc(t.name)}<b>${t.score}</b></div>`).join("")}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function audio(){if(!actx){try{actx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(actx&&actx.state==="suspended")actx.resume()}
+function beep(f,d,type,v){if(S.muted||!actx)return;const o=actx.createOscillator(),g=actx.createGain();o.type=type||"sine";o.frequency.value=f;g.gain.value=v||.15;o.connect(g);g.connect(actx.destination);const t=actx.currentTime;g.gain.setValueAtTime(v||.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d)}
+const sfx={ok(){beep(660,.1);setTimeout(()=>beep(990,.15),90)},no(){beep(220,.18,"triangle")},tick(){beep(880,.06,"square",.07)},end(){[523,415,330].forEach((f,i)=>setTimeout(()=>beep(f,.25,"sawtooth",.1),i*180))},go(){beep(784,.3)}};
+function vib(n){try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}}
+$("mute").onclick=()=>{S.muted=!S.muted;sv("muted",S.muted);$("mute").textContent=S.muted?"🔇":"🔊"};
+$("mute").textContent=S.muted?"🔇":"🔊";
+$("go").onclick=()=>{audio();teams=[];for(let i=0;i<S.n;i++)teams.push({name:S.names[i],score:0,turns:0});turn=0;buildDeck();toHand()};
+function toHand(){const t=teams[turn%teams.length];$("sc1").innerHTML=scoreHTML(turn%teams.length);$("handT").textContent=t.name+", you're up!";$("handP").textContent=S.mode==="tilt"?"Hold the phone on your forehead when the countdown starts. Down = Correct, Up = Pass.":"Hand the phone to a teammate who will show the word to the guessers... or hold it up so only your team sees.";show("hand")}
+async function askTilt(){tiltOK=false;if(S.mode!=="tilt")return;try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==="function"){const r=await DeviceOrientationEvent.requestPermission();tiltOK=r==="granted"}else tiltOK=!!window.DeviceOrientationEvent&&("ondeviceorientation" in window)}catch(e){tiltOK=false}}
+$("ready").onclick=async()=>{audio();await askTilt();let n=3;$("cdp").textContent=S.mode==="tilt"?(tiltOK?"Phone on forehead!":"Tilt not available here — use the buttons."):"Get set!";$("cdn").textContent=n;show("cd");sfx.tick();const iv=setInterval(()=>{n--;if(n<=0){clearInterval(iv);startPlay()}else{$("cdn").textContent=n;sfx.tick()}},800)};
+let cur=null,gotList=[],hasMotion=false;
+function nextWord(){if(!deck.length)buildDeck();cur=deck.pop();$("word").textContent=cur.w;$("catlab").textContent=cur.c;fitWord()}
+function fitWord(){const w=$("word");w.style.fontSize="";let fs=parseFloat(getComputedStyle(w).fontSize);let g=0;while((w.scrollHeight>w.clientHeight+2||w.scrollWidth>w.clientWidth+2)&&fs>22&&g++<40){fs*=.9;w.style.fontSize=fs+"px"}}
+function startPlay(){log=[];tleft=S.secs;endAt=Date.now()+S.secs*1000;playing=true;tiltArmed=false;updTimer();$("pts").textContent="0 ✓";show("play");sfx.go();nextWord();
+ clearInterval(tick);tick=setInterval(()=>{const l=Math.max(0,Math.ceil((endAt-Date.now())/1000));if(l!==tleft){tleft=l;if(l<=5&&l>0)sfx.tick()}updTimer();if(Date.now()>=endAt)finish()},200)}
+function updTimer(){$("tl").textContent=tleft+"s";$("bar").style.width=(Math.max(0,endAt-Date.now())/(S.secs*10))+"%";$("bar").style.background=tleft<=10?"#ff7a90":"#2ee59d"}
+function mark(ok){if(!playing)return;log.push({w:cur.w,ok});const wd=$("word");wd.classList.remove("flashok","flashno");void wd.offsetWidth;wd.classList.add(ok?"flashok":"flashno");ok?sfx.ok():sfx.no();vib(ok?60:[30,30,30]);$("pts").textContent=log.filter(x=>x.ok).length+" ✓";nextWord()}
+$("corr").onclick=()=>mark(true);$("pass").onclick=()=>mark(false);
+document.addEventListener("keydown",e=>{if(!playing)return;if(e.key==="ArrowRight"||e.key===" "||e.key==="Enter"){e.preventDefault();mark(true)}else if(e.key==="ArrowLeft"||e.key.toLowerCase()==="p"){mark(false)}});
+window.addEventListener("deviceorientation",e=>{if(!playing||!tiltOK||e.beta==null)return;const b=e.beta*Math.PI/180,g=(e.gamma||0)*Math.PI/180;const up=Math.cos(b)*Math.cos(g);
+ if(Math.abs(up)<.35){tiltArmed=true;return}if(!tiltArmed)return;if(up<-.7){tiltArmed=false;mark(true)}else if(up>.7){tiltArmed=false;mark(false)}});
+function finish(){if(!playing)return;playing=false;clearInterval(tick);sfx.end();vib(300);showEnd()}
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing){clearInterval(tick);window._left=endAt-Date.now()}else if(!document.hidden&&playing&&window._left!=null){endAt=Date.now()+window._left;window._left=null;tick=setInterval(()=>{const l=Math.max(0,Math.ceil((endAt-Date.now())/1000));tleft=l;updTimer();if(Date.now()>=endAt)finish()},200)}});
+function showEnd(){const t=teams[turn%teams.length];$("endT").textContent="⏰ Time's up, "+t.name+"!";renderRes();show("end")}
+function renderRes(){const t=teams[turn%teams.length];const base=t.score;const got=log.filter(x=>x.ok).length;$("endT").textContent="⏰ "+t.name+": "+got+" correct";const ul=$("resl");ul.innerHTML="";if(!log.length){ul.innerHTML="<li>No words this turn</li>"}log.forEach((x,i)=>{const li=document.createElement("li");li.className=x.ok?"y":"";li.innerHTML=`<span class="m">${x.ok?"✓":"–"}</span>${esc(x.w)}`;li.onclick=()=>{x.ok=!x.ok;renderRes()};ul.appendChild(li)});
+ const tmp=teams.map((q,i)=>i===turn%teams.length?{name:q.name,score:q.score+got}:q);$("sc2").innerHTML=tmp.map((q,i)=>`<div class="sc${i===turn%teams.length?" cur":""}">${esc(q.name)}<b>${q.score}</b></div>`).join("");
+ const last=(turn+1>=teams.length*S.rounds);$("next").textContent=last?"See final scores 🏆":"Next team →"}
+$("next").onclick=()=>{const t=teams[turn%teams.length];t.score+=log.filter(x=>x.ok).length;turn++;if(turn>=teams.length*S.rounds)return fin();toHand()};
+function fin(){const m=Math.max(...teams.map(t=>t.score));const w=teams.filter(t=>t.score===m);$("winT").textContent=teams.length===1?"🎉 You scored "+m+"!":(w.length>1?"🤝 Tie! ":"🏆 ")+w.map(t=>t.name).join(" & ")+(w.length>1?"":" wins!");$("sc3").innerHTML=scoreHTML(-1);
+ const best=ld("best",0);if(m>best)sv("best",m);show("fin");sfx.ok()}
+$("again").onclick=()=>show("setup");
+window.addEventListener("resize",()=>{if(playing)fitWord()});
+renderSetup();
+window.__t={S,mark,get teams(){return teams}};
+</script></body></html>

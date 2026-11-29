@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Critter Pairs – Free Online Memory Game, No Download</title>
+<meta name="description" content="A free memory matching game for kids with cute animals. 4 to 12 cards, no reading, no ads, no sign-up. Play on phone or tablet.">
+<link rel="canonical" href="https://hoanghoang290393.github.io/pocketfair/memory-game-for-kids/">
+<meta property="og:title" content="Critter Pairs – Free Online Memory Game">
+<meta property="og:description" content="A free memory matching game for kids with cute animals. 4 to 12 cards, no reading, no ads, no sign-up. Play on phone or tablet.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hoanghoang290393.github.io/pocketfair/memory-game-for-kids/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Critter Pairs", "genre": "Memory", "gamePlatform": "Web browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/json" id="pf-meta">{"genre": "Kids", "ages": "4+", "blurb": "Flip cards and match the cute animal pairs. Gentle, no ads.", "emoji": "\ud83d\udc30", "color": "#8d7bff", "name": "Critter Pairs", "slug": "memory-game-for-kids"}</script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#d9f3ff;color:#3a3366;-webkit-user-select:none;user-select:none}
+.top{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 10px}
+.top a{font-size:12px;color:inherit;opacity:.65;text-decoration:none;padding:6px 4px}
+.top b{font-size:17px}
+#mute{width:48px;height:38px;border:0;background:rgba(255,255,255,.75);border-radius:12px;font-size:19px}
+#stage{position:relative;height:calc(100vh - 44px);height:calc(100dvh - 44px);overflow:hidden}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(255,255,255,.55);backdrop-filter:blur(3px);z-index:50;text-align:center;padding:20px}
+.ov.hide{display:none}
+.big{width:112px;height:112px;border-radius:50%;border:0;background:#ff7a59;color:#fff;font-size:52px;box-shadow:0 8px 0 #d9532f;cursor:pointer;padding:0 0 0 8px}
+.big:active{transform:translateY(5px);box-shadow:0 3px 0 #d9532f}
+.ov p{margin:0;font-size:20px;font-weight:600;max-width:320px}
+.how{max-width:640px;margin:0 auto;padding:24px 18px 40px;line-height:1.55;font-size:16px;-webkit-user-select:text;user-select:text}
+.how h2{margin-top:0}
+
+#stage{background:radial-gradient(circle at 20% 0%,#fff6c9,transparent 55%),#d9f3ff}
+#hud{position:absolute;top:6px;left:12px;font-size:22px;font-weight:700;z-index:5;background:rgba(255,255,255,.75);padding:4px 12px;border-radius:16px}
+#board{position:absolute;inset:44px 10px 10px;display:grid;justify-content:center;align-content:center;gap:12px;grid-template-columns:repeat(var(--c),var(--s))}
+.card{perspective:700px;border:0;background:none;padding:0;width:var(--s);height:var(--s);cursor:pointer}
+.in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.up .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:20%;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 5px 0 rgba(60,50,120,.25);overflow:hidden}
+.back{background:repeating-radial-gradient(circle at 50% 50%,#8d7bff 0 8px,#9d8dff 8px 16px);display:flex;align-items:center;justify-content:center;font-size:calc(var(--s)*.4);color:#fff}
+.front{transform:rotateY(180deg);background:#fff;border:4px solid #fff}
+.front svg{width:100%;height:100%;display:block}
+.card.done .in{animation:hop .6s}
+.card.done .front{background:#fff7d6}
+@keyframes hop{0%,100%{transform:rotateY(180deg) scale(1)}40%{transform:rotateY(180deg) scale(1.14) translateY(-6px)}}
+.spark{position:absolute;font-size:26px;pointer-events:none;z-index:9;animation:fl 1s forwards}
+@keyframes fl{to{transform:translateY(-60px) scale(1.5);opacity:0}}
+.row3{font-size:64px;letter-spacing:6px}
+.row3 span{display:inline-block;animation:pp .6s backwards}
+.row3 span:nth-child(2){animation-delay:.15s}.row3 span:nth-child(3){animation-delay:.3s}
+@keyframes pp{from{transform:scale(0) rotate(-90deg)}}
+
+</style></head><body>
+<header class="top"><a href="../">← Pocketfair</a><b>Critter Pairs</b><button id="mute" aria-label="Sound on or off">🔊</button></header>
+<main id="stage"><div id="hud">⭐ <span id="sc">0</span></div><div id="board"></div>
+<div class="ov" id="ovStart"><div style="font-size:64px">🐱🐶🐰</div><button class="big" id="play" aria-label="Play">▶</button><p>Find the matching pairs!</p></div>
+<div class="ov hide" id="ovWin"><div class="row3"><span>⭐</span><span>⭐</span><span>⭐</span></div><button class="big" id="next" aria-label="Next">▶</button></div></main>
+<section class="how"><h2>How to play</h2><p>Tap a card to flip it over and see the animal hiding underneath, then tap a second card. If the two animals match, they stay face-up and sparkle; if not, they flip back so you can try again. Find every pair to win stars, and the game grows with you from 4 cards up to 12.</p>
+<p><b>For parents:</b> this free memory game for kids practices visual memory, attention and matching skills. There is nothing to read, no timers, no losing and no ads, and nothing is collected or sent anywhere. Progress stays on your own device only.</p></section>
+<!--PF-MORE--><section style="max-width:900px;margin:24px auto;padding:0 16px;font:15px/1.6 system-ui,sans-serif"><b>More free games:</b> <a href="../counting-game-for-kids/">🎈 Pop and Count</a> · <a href="../coloring-game-for-kids/">🖍️ Tappy Crayons</a> · <a href="../daily-word-ladder/">🪜 Rungle</a> · <a href="../daily-sum-path/">🧭 Sumtrail</a> · <a href="../snake-game-bloomtail/">🌸 Bloomtail</a> · <a href="../one-tap-game-glowswing/">🏮 Glowswing</a> · <a href="../">all games</a></section><!--/PF-MORE-->
+<script>
+const K='pf-memory-game-for-kids-';
+let AC=null,muted=false;try{muted=localStorage.getItem(K+'mute')==='1'}catch(e){}
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(f,d,t,v,when){d=d||.15;t=t||'sine';v=v||.18;when=when||0;if(muted)return;const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=t;o.frequency.value=f;const s=a.currentTime+when;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.015);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(a.destination);o.start(s);o.stop(s+d+.05)}
+function jingle(){[523,659,784,1047].forEach((f,i)=>tone(f,.25,'triangle',.16,i*.11))}
+const $=s=>document.querySelector(s);
+const sv=(k,v)=>{try{localStorage.setItem(K+k,v)}catch(e){}};
+const ld=(k,d)=>{try{const v=localStorage.getItem(K+k);return v===null?d:v}catch(e){return d}};
+const muteBtn=$('#mute');muteBtn.textContent=muted?'🔇':'🔊';
+muteBtn.onclick=()=>{muted=!muted;sv('mute',muted?'1':'0');muteBtn.textContent=muted?'🔇':'🔊';if(!muted){ac();tone(660,.12)}};
+document.addEventListener('visibilitychange',()=>{if(AC){document.hidden?AC.suspend():AC.resume()}});
+function confetti(n){const st=$('#stage');const em=['⭐','🎈','✨','🌈','🎉'];for(let i=0;i<(n||26);i++){const s=document.createElement('span');s.textContent=em[i%em.length];s.style.cssText='position:absolute;top:-30px;left:'+Math.random()*100+'%;font-size:'+(22+Math.random()*22)+'px;z-index:80;pointer-events:none;transition:transform '+(1.6+Math.random()*1.4)+'s ease-in,opacity 2.8s;';st.appendChild(s);requestAnimationFrame(()=>{s.style.transform='translateY('+(st.clientHeight+60)+'px) rotate('+(Math.random()*540-270)+'deg)';s.style.opacity='.2'});setTimeout(()=>s.remove(),3200)}}
+
+const D='#2b2540';
+const eye=(x,y,r)=>{r=r||5;return `<circle cx="${x}" cy="${y}" r="${r}" fill="${D}"/><circle cx="${x+r*.35}" cy="${y-r*.35}" r="${r*.35}" fill="#fff"/>`};
+const mouth=(y)=>`<path d="M50 ${y}q-5 6-10 2M50 ${y}q5 6 10 2" stroke="${D}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+const blush=(y)=>`<circle cx="28" cy="${y}" r="5" fill="#ff8fa3" opacity=".5"/><circle cx="72" cy="${y}" r="5" fill="#ff8fa3" opacity=".5"/>`;
+const AN={
+cat:()=>`<path d="M16 42L20 8L46 24Z M84 42L80 8L54 24Z" fill="#f29a3c"/><path d="M23 30L24 17L36 25Z M77 30L76 17L64 25Z" fill="#ffb3c1"/><ellipse cx="50" cy="58" rx="35" ry="31" fill="#f29a3c"/><path d="M50 28v10M42 30l2 8M58 30l-2 8" stroke="#c9741c" stroke-width="3" stroke-linecap="round"/>${eye(37,54)}${eye(63,54)}<path d="M45 62h10l-5 6z" fill="#e8607f"/>${mouth(68)}<path d="M8 58l16 3M8 68l16-3M92 58l-16 3M92 68l-16-3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>`,
+dog:()=>`<ellipse cx="19" cy="50" rx="11" ry="23" fill="#7a4a2b" transform="rotate(15 19 50)"/><ellipse cx="81" cy="50" rx="11" ry="23" fill="#7a4a2b" transform="rotate(-15 81 50)"/><circle cx="50" cy="54" r="31" fill="#e0a96d"/><ellipse cx="64" cy="48" rx="12" ry="11" fill="#9a6338"/>${eye(36,50)}${eye(64,50)}<ellipse cx="50" cy="63" rx="8" ry="6" fill="${D}"/>${mouth(70)}<path d="M46 77q4 10 8 0z" fill="#ff7a8f"/>`,
+bunny:()=>`<ellipse cx="34" cy="24" rx="10" ry="23" fill="#f6f1f6" stroke="#e5dce5" stroke-width="1.5" transform="rotate(-8 34 24)"/><ellipse cx="66" cy="24" rx="10" ry="23" fill="#f6f1f6" stroke="#e5dce5" stroke-width="1.5" transform="rotate(8 66 24)"/><ellipse cx="34" cy="26" rx="4.5" ry="15" fill="#ffb3c8" transform="rotate(-8 34 26)"/><ellipse cx="66" cy="26" rx="4.5" ry="15" fill="#ffb3c8" transform="rotate(8 66 26)"/><circle cx="50" cy="62" r="29" fill="#f6f1f6" stroke="#e5dce5" stroke-width="1.5"/>${eye(38,58)}${eye(62,58)}<ellipse cx="50" cy="67" rx="4.5" ry="3.5" fill="#ff7a9a"/>${mouth(70)}${blush(70)}`,
+bear:()=>`<circle cx="23" cy="30" r="13" fill="#8a5a3b"/><circle cx="77" cy="30" r="13" fill="#8a5a3b"/><circle cx="23" cy="30" r="6.5" fill="#d9a97d"/><circle cx="77" cy="30" r="6.5" fill="#d9a97d"/><circle cx="50" cy="55" r="32" fill="#8a5a3b"/><ellipse cx="50" cy="67" rx="15" ry="12" fill="#e3bc92"/>${eye(37,50)}${eye(63,50)}<ellipse cx="50" cy="61" rx="6" ry="4.2" fill="${D}"/>${mouth(66)}`,
+frog:()=>`<ellipse cx="50" cy="62" rx="38" ry="28" fill="#62c75a"/><circle cx="30" cy="34" r="14" fill="#62c75a"/><circle cx="70" cy="34" r="14" fill="#62c75a"/><circle cx="30" cy="34" r="9.5" fill="#fff"/><circle cx="70" cy="34" r="9.5" fill="#fff"/>${eye(31,35,5.5)}${eye(69,35,5.5)}<path d="M24 66Q50 88 76 66" stroke="${D}" stroke-width="2.8" fill="none" stroke-linecap="round"/><circle cx="45" cy="55" r="1.8" fill="#3f9b3a"/><circle cx="55" cy="55" r="1.8" fill="#3f9b3a"/><circle cx="22" cy="70" r="5" fill="#ff9aa8" opacity=".6"/><circle cx="78" cy="70" r="5" fill="#ff9aa8" opacity=".6"/>`,
+pig:()=>`<path d="M20 38L24 12L46 28Z M80 38L76 12L54 28Z" fill="#f48ba5"/><circle cx="50" cy="55" r="32" fill="#fcb7c9"/><ellipse cx="50" cy="64" rx="15" ry="11" fill="#f48ba5"/><ellipse cx="44" cy="64" rx="2.8" ry="4" fill="#b84a68"/><ellipse cx="56" cy="64" rx="2.8" ry="4" fill="#b84a68"/>${eye(35,47)}${eye(65,47)}${blush(58)}`,
+panda:()=>`<circle cx="23" cy="28" r="13" fill="${D}"/><circle cx="77" cy="28" r="13" fill="${D}"/><circle cx="50" cy="54" r="32" fill="#fff" stroke="#e3e0ee" stroke-width="1.5"/><ellipse cx="35" cy="50" rx="9" ry="12" fill="${D}" transform="rotate(20 35 50)"/><ellipse cx="65" cy="50" rx="9" ry="12" fill="${D}" transform="rotate(-20 65 50)"/><circle cx="36" cy="49" r="3.6" fill="#fff"/><circle cx="64" cy="49" r="3.6" fill="#fff"/><ellipse cx="50" cy="65" rx="6" ry="4.5" fill="${D}"/>${mouth(70)}`,
+lion:()=>`<circle cx="50" cy="52" r="44" fill="#d9822b"/><g fill="#c26f1f"><circle cx="14" cy="40" r="10"/><circle cx="86" cy="40" r="10"/><circle cx="12" cy="66" r="10"/><circle cx="88" cy="66" r="10"/><circle cx="30" cy="12" r="10"/><circle cx="70" cy="12" r="10"/><circle cx="32" cy="90" r="10"/><circle cx="68" cy="90" r="10"/></g><circle cx="27" cy="31" r="8" fill="#ffd37a"/><circle cx="73" cy="31" r="8" fill="#ffd37a"/><circle cx="50" cy="55" r="28" fill="#ffd37a"/>${eye(39,50)}${eye(61,50)}<ellipse cx="50" cy="62" rx="6" ry="4.5" fill="#c2543a"/>${mouth(67)}`,
+mouse:()=>`<circle cx="22" cy="30" r="17" fill="#b9b5c9"/><circle cx="78" cy="30" r="17" fill="#b9b5c9"/><circle cx="22" cy="30" r="10" fill="#ffb3c8"/><circle cx="78" cy="30" r="10" fill="#ffb3c8"/><ellipse cx="50" cy="60" rx="29" ry="28" fill="#b9b5c9"/>${eye(38,55)}${eye(62,55)}<circle cx="50" cy="67" r="5" fill="#ff7a9a"/>${mouth(70)}<path d="M8 62l16 2M8 72l16-4M92 62l-16 2M92 72l-16-4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>`,
+chick:()=>`<path d="M44 24Q42 10 50 8Q58 10 56 24Z" fill="#ffc400"/><circle cx="50" cy="56" r="34" fill="#ffd93d"/><ellipse cx="17" cy="60" rx="7" ry="13" fill="#ffc400" transform="rotate(20 17 60)"/><ellipse cx="83" cy="60" rx="7" ry="13" fill="#ffc400" transform="rotate(-20 83 60)"/>${eye(37,50)}${eye(63,50)}<path d="M42 58h16l-8 12z" fill="#ff8c1a"/>${blush(62)}`,
+owl:()=>`<path d="M20 36L18 8L42 22Z M80 36L82 8L58 22Z" fill="#7a5a40"/><ellipse cx="50" cy="56" rx="34" ry="36" fill="#9a7452"/><ellipse cx="50" cy="74" rx="18" ry="16" fill="#d9bb94"/><circle cx="35" cy="48" r="16" fill="#fff" stroke="#e9c27a" stroke-width="3"/><circle cx="65" cy="48" r="16" fill="#fff" stroke="#e9c27a" stroke-width="3"/>${eye(36,49,7)}${eye(64,49,7)}<path d="M44 58h12l-6 11z" fill="#ff9f1c"/>`,
+fox:()=>`<path d="M12 44L14 6L44 26Z M88 44L86 6L56 26Z" fill="#f08a24"/><path d="M17 30L18 14L32 24Z M83 30L82 14L68 24Z" fill="${D}"/><path d="M12 38Q50 12 88 38Q94 66 50 94Q6 66 12 38Z" fill="#f08a24"/><path d="M12 54Q40 62 50 94Q16 84 12 54Z M88 54Q60 62 50 94Q84 84 88 54Z" fill="#fff"/>${eye(36,50)}${eye(64,50)}<circle cx="50" cy="88" r="5.5" fill="${D}"/>`
+};
+const NAMES=Object.keys(AN);
+const SIZES=[4,6,8,12];
+let level=Math.min(3,+ld('level',0)||0),stars=+ld('stars',0)||0,cards=[],first=null,lock=false,matched=0;
+const board=$('#board');
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function layout(){
+  const n=cards.length;if(!n)return;const w=board.clientWidth,h=board.clientHeight,gap=12;let best=0,bc=2;
+  for(let c=2;c<=6;c++){const r=Math.ceil(n/c);const s=Math.min((w-gap*(c-1))/c,(h-gap*(r-1))/r);if(s>best){best=s;bc=c}}
+  board.style.setProperty('--c',bc);board.style.setProperty('--s',Math.max(64,Math.min(170,Math.floor(best)))+'px');
+}
+function startLevel(){
+  $('#ovWin').classList.add('hide');board.innerHTML='';first=null;lock=false;matched=0;
+  const n=SIZES[level];const pick=shuffle(NAMES.slice()).slice(0,n/2);
+  cards=shuffle(pick.concat(pick)).map(name=>{
+    const b=document.createElement('button');b.className='card';b.setAttribute('aria-label','Card');
+    b.innerHTML='<div class="in"><div class="face back">🐾</div><div class="face front"><svg viewBox="0 0 100 100" aria-hidden="true">'+AN[name]()+'</svg></div></div>';
+    const c={name,el:b,up:false,done:false};b.onclick=()=>flip(c);board.appendChild(b);return c});
+  layout();
+}
+function sparkle(el){const r=el.getBoundingClientRect(),s=$('#stage').getBoundingClientRect();for(let i=0;i<3;i++){const p=document.createElement('span');p.className='spark';p.textContent='✨';p.style.left=(r.left-s.left+Math.random()*r.width*.8)+'px';p.style.top=(r.top-s.top+Math.random()*r.height*.6)+'px';$('#stage').appendChild(p);setTimeout(()=>p.remove(),1000)}}
+function flip(c){
+  if(lock||c.up||c.done)return;ac();c.up=true;c.el.classList.add('up');tone(500+Math.random()*200,.1,'sine',.1);
+  if(!first){first=c;return}
+  const a=first;first=null;
+  if(a.name===c.name){
+    lock=true;a.done=c.done=true;matched+=2;
+    setTimeout(()=>{[a,c].forEach(x=>{x.el.classList.add('done');sparkle(x.el)});tone(659,.18,'triangle',.18);tone(880,.25,'triangle',.18,.1);lock=false;
+      if(matched===cards.length)setTimeout(win,700)},450);
+  }else{
+    lock=true;setTimeout(()=>{tone(330,.15,'sine',.08);a.up=c.up=false;a.el.classList.remove('up');c.el.classList.remove('up');lock=false},950);
+  }
+}
+function win(){stars++;sv('stars',stars);$('#sc').textContent=stars;jingle();confetti(20);$('#ovWin').classList.remove('hide')}
+$('#next').onclick=()=>{ac();if(level<3){level++;sv('level',level)}startLevel()};
+$('#play').onclick=()=>{ac();$('#ovStart').classList.add('hide');tone(784,.15,'triangle');startLevel()};
+$('#sc').textContent=stars;
+addEventListener('resize',layout);
+
+</script></body></html>

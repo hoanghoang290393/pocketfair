@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pop and Count – Free Online Counting Game, No Download</title>
+<meta name="description" content="A free counting game for kids: count fruit into a basket and pop the right balloon. Numbers 1 to 10, no ads, no sign-up.">
+<link rel="canonical" href="https://hoanghoang290393.github.io/pocketfair/counting-game-for-kids/">
+<meta property="og:title" content="Pop and Count – Free Online Counting Game">
+<meta property="og:description" content="A free counting game for kids: count fruit into a basket and pop the right balloon. Numbers 1 to 10, no ads, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hoanghoang290393.github.io/pocketfair/counting-game-for-kids/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Pop and Count", "genre": "Educational", "gamePlatform": "Web browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/json" id="pf-meta">{"genre": "Kids", "ages": "4+", "blurb": "Count fruit into the basket and pop the right balloons. Numbers 1 to 10.", "emoji": "\ud83c\udf88", "color": "#4ea8ff", "name": "Pop and Count", "slug": "counting-game-for-kids"}</script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#bfe9ff;color:#3a3366;-webkit-user-select:none;user-select:none}
+.top{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 10px}
+.top a{font-size:12px;color:inherit;opacity:.65;text-decoration:none;padding:6px 4px}
+.top b{font-size:17px}
+#mute{width:48px;height:38px;border:0;background:rgba(255,255,255,.75);border-radius:12px;font-size:19px}
+#stage{position:relative;height:calc(100vh - 44px);height:calc(100dvh - 44px);overflow:hidden}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(255,255,255,.55);backdrop-filter:blur(3px);z-index:50;text-align:center;padding:20px}
+.ov.hide{display:none}
+.big{width:112px;height:112px;border-radius:50%;border:0;background:#ff7a59;color:#fff;font-size:52px;box-shadow:0 8px 0 #d9532f;cursor:pointer;padding:0 0 0 8px}
+.big:active{transform:translateY(5px);box-shadow:0 3px 0 #d9532f}
+.ov p{margin:0;font-size:20px;font-weight:600;max-width:320px}
+.how{max-width:640px;margin:0 auto;padding:24px 18px 40px;line-height:1.55;font-size:16px;-webkit-user-select:text;user-select:text}
+.how h2{margin-top:0}
+
+#stage{background:linear-gradient(#bfe9ff,#f4fbff 70%,#c8f0b8 100%)}
+#hud{position:absolute;top:6px;left:12px;font-size:22px;font-weight:700;z-index:5;background:rgba(255,255,255,.8);padding:4px 12px;border-radius:16px}
+#hud.bump{animation:bp .5s}@keyframes bp{50%{transform:scale(1.35)}}
+#area{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:44px}
+.badge{min-width:96px;height:96px;border-radius:28px;background:#fff;box-shadow:0 6px 0 rgba(60,50,120,.2);font-size:68px;font-weight:800;display:flex;align-items:center;justify-content:center;color:#ff7a59;padding:0 14px;flex:none}
+.badge.pop{animation:bp .5s}
+.dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:300px;margin-top:8px;min-height:22px;flex:none}
+.dots i{width:20px;height:20px;border-radius:50%;background:#ff7a59}
+.sky{flex:1;width:100%;max-width:760px;display:flex;align-items:center;justify-content:space-around;gap:6px;padding:10px 6px 40px}
+.bal{border:0;background:none;padding:0;width:min(30vw,190px);cursor:pointer;animation:flt 3s ease-in-out infinite}
+.bal:nth-child(2){animation-delay:-1s}.bal:nth-child(3){animation-delay:-2s}
+.bal svg{width:100%;display:block;overflow:visible}
+@keyframes flt{50%{transform:translateY(-18px)}}
+.bal.pop{animation:none;transform:scale(1.5);opacity:0;transition:transform .25s,opacity .25s;pointer-events:none}
+.bal.wob{animation:wob .45s}
+@keyframes wob{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+.bal.hint{animation:hn .8s infinite}
+@keyframes hn{50%{transform:scale(1.12)}}
+.table{position:relative;flex:1;width:100%;max-width:720px;margin-top:10px}
+.fruit{position:absolute;border:0;background:none;padding:0;cursor:pointer;transition:transform .55s cubic-bezier(.5,-.3,.6,1.2);z-index:1}
+.fruit svg{width:100%;height:100%;display:block}
+.fruit.in{pointer-events:none}
+.fruit:not(.in){animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{margin-top:-6px}}
+.basket{flex:none;position:relative;z-index:2;width:min(70vw,300px);margin-bottom:14px}
+.basket svg{width:100%;display:block}
+.burst{position:absolute;width:14px;height:14px;border-radius:50%;pointer-events:none;z-index:70;animation:bu .6s forwards}
+@keyframes bu{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+
+</style></head><body>
+<header class="top"><a href="../">← Pocketfair</a><b>Pop and Count</b><button id="mute" aria-label="Sound on or off">🔊</button></header>
+<main id="stage"><div id="hud">⭐ <span id="sc">0</span></div><div id="area"></div>
+<div class="ov" id="ovStart"><div style="font-size:64px">🎈🍎🧺</div><button class="big" id="play" aria-label="Play">▶</button><p>Tap and count!</p></div></main>
+<section class="how"><h2>How to play</h2><p>Tap the big orange button to start. In the fruit rounds, tap each piece of fruit to drop it into the basket and watch the number grow as you count. In the balloon rounds, look at the big number on top and tap the balloon that has the same number of dots to pop it. Every round earns a star, and the numbers get a little bigger as you collect more.</p>
+<p><b>For parents:</b> this free counting game for kids practices counting from 1 to 10, one-to-one correspondence and number recognition. Nobody can lose: a wrong balloon just wobbles, and after two tries the right one gently bounces to help. No reading, no timers, no ads, and no data is collected.</p></section>
+<!--PF-MORE--><section style="max-width:900px;margin:24px auto;padding:0 16px;font:15px/1.6 system-ui,sans-serif"><b>More free games:</b> <a href="../memory-game-for-kids/">🐰 Critter Pairs</a> · <a href="../coloring-game-for-kids/">🖍️ Tappy Crayons</a> · <a href="../daily-word-ladder/">🪜 Rungle</a> · <a href="../daily-sum-path/">🧭 Sumtrail</a> · <a href="../snake-game-bloomtail/">🌸 Bloomtail</a> · <a href="../one-tap-game-glowswing/">🏮 Glowswing</a> · <a href="../">all games</a></section><!--/PF-MORE-->
+<script>
+const K='pf-counting-game-for-kids-';
+let AC=null,muted=false;try{muted=localStorage.getItem(K+'mute')==='1'}catch(e){}
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(f,d,t,v,when){d=d||.15;t=t||'sine';v=v||.18;when=when||0;if(muted)return;const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=t;o.frequency.value=f;const s=a.currentTime+when;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.015);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(a.destination);o.start(s);o.stop(s+d+.05)}
+function jingle(){[523,659,784,1047].forEach((f,i)=>tone(f,.25,'triangle',.16,i*.11))}
+const $=s=>document.querySelector(s);
+const sv=(k,v)=>{try{localStorage.setItem(K+k,v)}catch(e){}};
+const ld=(k,d)=>{try{const v=localStorage.getItem(K+k);return v===null?d:v}catch(e){return d}};
+const muteBtn=$('#mute');muteBtn.textContent=muted?'🔇':'🔊';
+muteBtn.onclick=()=>{muted=!muted;sv('mute',muted?'1':'0');muteBtn.textContent=muted?'🔇':'🔊';if(!muted){ac();tone(660,.12)}};
+document.addEventListener('visibilitychange',()=>{if(AC){document.hidden?AC.suspend():AC.resume()}});
+function confetti(n){const st=$('#stage');const em=['⭐','🎈','✨','🌈','🎉'];for(let i=0;i<(n||26);i++){const s=document.createElement('span');s.textContent=em[i%em.length];s.style.cssText='position:absolute;top:-30px;left:'+Math.random()*100+'%;font-size:'+(22+Math.random()*22)+'px;z-index:80;pointer-events:none;transition:transform '+(1.6+Math.random()*1.4)+'s ease-in,opacity 2.8s;';st.appendChild(s);requestAnimationFrame(()=>{s.style.transform='translateY('+(st.clientHeight+60)+'px) rotate('+(Math.random()*540-270)+'deg)';s.style.opacity='.2'});setTimeout(()=>s.remove(),3200)}}
+
+const COL=['#ff5d73','#ffb020','#5fd068','#4ea8ff','#a77bff','#ff8fc7'];
+const FR={
+apple:'<circle cx="50" cy="58" r="32" fill="#ee4b4b"/><path d="M50 28q0-12 8-16" stroke="#6b3a1f" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M54 24q14-10 24 0q-12 10-24 0z" fill="#4fb04f"/><ellipse cx="37" cy="46" rx="5" ry="10" fill="#fff" opacity=".35" transform="rotate(20 37 46)"/>',
+orange:'<circle cx="50" cy="56" r="33" fill="#ff9f1c"/><path d="M50 24q10-14 22-6q-8 10-22 6z" fill="#4fb04f"/><ellipse cx="38" cy="44" rx="5" ry="9" fill="#fff" opacity=".35" transform="rotate(20 38 44)"/>',
+pear:'<path d="M50 14c10 0 12 14 14 24c20 12 20 52-14 52s-34-40-14-52c2-10 4-24 14-24z" fill="#b8d84a"/><path d="M50 14q2-8 8-10" stroke="#6b3a1f" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="38" cy="62" rx="4" ry="10" fill="#fff" opacity=".35"/>',
+cherry:'<path d="M32 62Q40 20 62 10M68 66Q66 26 62 10" stroke="#5a7d2a" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="30" cy="70" r="20" fill="#d92b4b"/><circle cx="68" cy="72" r="20" fill="#d92b4b"/><circle cx="24" cy="63" r="5" fill="#fff" opacity=".4"/><circle cx="62" cy="65" r="5" fill="#fff" opacity=".4"/><path d="M62 10q14-4 20 8q-14 4-20-8z" fill="#4fb04f"/>',
+berry:'<path d="M50 90C20 66 10 44 18 32Q30 22 50 32Q70 22 82 32C90 44 80 66 50 90Z" fill="#f2395a"/><path d="M30 30Q50 14 70 30Q50 40 30 30Z" fill="#4fb04f"/><g fill="#ffe27a"><ellipse cx="34" cy="50" rx="2.2" ry="3.4"/><ellipse cx="50" cy="48" rx="2.2" ry="3.4"/><ellipse cx="66" cy="50" rx="2.2" ry="3.4"/><ellipse cx="42" cy="64" rx="2.2" ry="3.4"/><ellipse cx="58" cy="64" rx="2.2" ry="3.4"/><ellipse cx="50" cy="77" rx="2.2" ry="3.4"/></g>',
+lemon:'<ellipse cx="50" cy="55" rx="38" ry="28" fill="#ffe04a" transform="rotate(-20 50 55)"/><path d="M14 66l-6 6M88 42l6-6" stroke="#ffe04a" stroke-width="9" stroke-linecap="round"/><ellipse cx="38" cy="46" rx="10" ry="4" fill="#fff" opacity=".45" transform="rotate(-20 38 46)"/>'
+};
+const FK=Object.keys(FR);
+const fruitSVG=k=>'<svg viewBox="0 0 100 100" aria-hidden="true">'+FR[k]+'</svg>';
+const LAY={1:[1],2:[2],3:[3],4:[2,2],5:[3,2],6:[3,3],7:[4,3],8:[4,4],9:[3,3,3],10:[4,3,3]};
+function dotsSVG(n){const L=LAY[n],rows=L.length;let s='';const dy=15,y0=52-(rows-1)*dy/2;L.forEach((c,r)=>{const dx=15,x0=50-(c-1)*dx/2;for(let i=0;i<c;i++)s+=`<circle cx="${x0+i*dx}" cy="${y0+r*dy}" r="6" fill="#fff" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/>`});return s}
+function balloon(n,col){return `<svg viewBox="0 0 100 135" aria-hidden="true"><path d="M50 96q-6 14 4 22q-8 6-2 16" stroke="#888" stroke-width="2" fill="none"/><path d="M50 92l-7 9h14z" fill="${col}"/><ellipse cx="50" cy="50" rx="41" ry="46" fill="${col}"/><ellipse cx="30" cy="30" rx="8" ry="13" fill="#fff" opacity=".35" transform="rotate(30 30 30)"/>${dotsSVG(n)}</svg>`}
+const basketSVG='<svg viewBox="0 0 200 90" aria-hidden="true"><path d="M10 6h180l-20 78H30Z" fill="#c98b4a"/><path d="M10 6h180v14H10Z" fill="#a8702f"/><path d="M40 28l8 52M80 28l4 52M120 28l-4 52M160 28l-8 52M22 44h156M26 62h148" stroke="#a8702f" stroke-width="4" fill="none"/></svg>';
+let stars=+ld('stars',0)||0,round=+ld('round',0)||0,busy=false,wrong=0;
+const area=$('#area');
+const maxN=()=>Math.min(10,4+Math.floor(stars/3));
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+function nextRound(){
+  busy=false;wrong=0;area.innerHTML='';const N=1+rnd(maxN());
+  if(round%2===0)fruitRound(N);else balloonRound(N);round++;sv('round',round);
+}
+function burst(x,y,col){const st=$('#stage').getBoundingClientRect();for(let i=0;i<9;i++){const p=document.createElement('i');p.className='burst';p.style.background=col;p.style.left=(x-st.left-7)+'px';p.style.top=(y-st.top-7)+'px';const a=i/9*6.28,d=40+rnd(40);p.style.setProperty('--x',Math.cos(a)*d+'px');p.style.setProperty('--y',Math.sin(a)*d+'px');$('#stage').appendChild(p);setTimeout(()=>p.remove(),700)}}
+function award(){
+  stars++;sv('stars',stars);$('#sc').textContent=stars;const h=$('#hud');h.classList.remove('bump');void h.offsetWidth;h.classList.add('bump');
+  jingle();if(stars%5===0)confetti(30);setTimeout(nextRound,1800);
+}
+function balloonRound(N){
+  const pool=[];for(let i=1;i<=maxN();i++)if(i!==N)pool.push(i);const vals=shuffle([N].concat(shuffle(pool).slice(0,2)));
+  const cols=shuffle(COL.slice());
+  area.innerHTML='<div class="badge" id="bd">'+N+'</div><div class="dots">'+'<i></i>'.repeat(N)+'</div><div class="sky"></div>';
+  const sky=area.querySelector('.sky');
+  vals.forEach((v,i)=>{const b=document.createElement('button');b.className='bal';b.setAttribute('aria-label','Balloon');b.innerHTML=balloon(v,cols[i]);
+    b.onclick=()=>{if(busy)return;ac();
+      if(v===N){busy=true;b.classList.add('pop');const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height*.35,cols[i]);tone(880,.12,'square',.08);tone(1200,.2,'triangle',.14,.05);award()}
+      else{wrong++;b.classList.remove('wob');void b.offsetWidth;b.classList.add('wob');tone(300,.22,'triangle',.12);tone(260,.22,'triangle',.1,.12);
+        if(wrong>=2)sky.querySelectorAll('.bal').forEach((x,j)=>x.classList.toggle('hint',vals[j]===N))}};
+    sky.appendChild(b)});
+}
+function fruitRound(N){
+  const kind=FK[rnd(FK.length)];
+  area.innerHTML='<div class="badge" id="bd">&nbsp;</div><div class="table" id="tb"></div><div class="basket" id="bk">'+basketSVG+'</div>';
+  const tb=$('#tb'),bk=$('#bk'),bd=$('#bd');let count=0;
+  const W=tb.clientWidth,H=tb.clientHeight;
+  let cols=Math.max(1,Math.round(Math.sqrt(N*W/H)));cols=Math.min(cols,N);let rows=Math.ceil(N/cols);
+  const cw=W/cols,ch=H/rows,sz=Math.max(64,Math.min(cw,ch)*.78,0);
+  const cells=shuffle([...Array(cols*rows).keys()]).slice(0,N);
+  cells.forEach(ci=>{const c=ci%cols,r=Math.floor(ci/cols);
+    const f=document.createElement('button');f.className='fruit';f.setAttribute('aria-label','Fruit');f.innerHTML=fruitSVG(kind);
+    const s=Math.min(sz,130);f.style.width=f.style.height=s+'px';
+    f.style.left=Math.max(0,c*cw+(cw-s)/2+(Math.random()-.5)*Math.max(0,cw-s)*.6)+'px';
+    f.style.top=Math.max(0,r*ch+(ch-s)/2+(Math.random()-.5)*Math.max(0,ch-s)*.6)+'px';
+    f.onclick=()=>{if(f.classList.contains('in'))return;ac();f.classList.add('in');count++;
+      const b=bk.getBoundingClientRect(),fr=f.getBoundingClientRect();
+      const dx=b.left+b.width/2-(fr.left+fr.width/2)+(Math.random()-.5)*b.width*.45,dy=b.top+b.height*.12-(fr.top+fr.height/2)-(Math.random()*8);
+      f.style.transform=`translate(${dx}px,${dy}px) scale(.55)`;
+      bd.textContent=count;bd.classList.remove('pop');void bd.offsetWidth;bd.classList.add('pop');
+      tone([523,587,659,698,784,880,988,1047,1175,1319][count-1],.22,'triangle',.18);
+      if(count===N&&!busy){busy=true;setTimeout(()=>{bd.classList.add('pop');jingle()},350);setTimeout(()=>{award()},500)}};
+    tb.appendChild(f)});
+}
+$('#play').onclick=()=>{ac();tone(784,.15,'triangle');$('#ovStart').classList.add('hide');nextRound()};
+$('#sc').textContent=stars;
+
+</script></body></html>

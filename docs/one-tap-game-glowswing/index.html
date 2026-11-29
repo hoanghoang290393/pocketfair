@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Glowswing – Free Online One-Tap Game, No Download</title>
+<meta name="description" content="Glowswing is a free one-tap game. Swing a glowing lantern on a burning rope, let go at the right moment and catch the next ring. Play instantly, no download.">
+<link rel="canonical" href="https://hoanghoang290393.github.io/pocketfair/one-tap-game-glowswing/">
+<meta property="og:title" content="Glowswing – Free Online One-Tap Game, No Download"><meta property="og:description" content="Glowswing is a free one-tap game. Swing a glowing lantern on a burning rope, let go at the right moment and catch the next ring. Play instantly, no download."><meta property="og:type" content="website"><meta property="og:url" content="https://hoanghoang290393.github.io/pocketfair/one-tap-game-glowswing/"><meta property="og:image" content="https://hoanghoang290393.github.io/pocketfair/one-tap-game-glowswing/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#14103a">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Glowswing", "genre": "One-Tap", "gamePlatform": "Web browser", "applicationCategory": "Game", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/json" id="pf-meta">{"name": "Glowswing", "slug": "one-tap-game-glowswing", "genre": "Arcade", "ages": "all ages", "blurb": "Swing a lantern on a burning rope, let go and catch the next ring.", "emoji": "\ud83c\udfee", "color": "#ffc65c"}</script>
+<style>
+:root{--bg:#14103a;--ac:#ffc65c;--maxw:1000px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:#f3efe6;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+#top{height:48px;display:flex;align-items:center;gap:6px;padding:0 10px;max-width:var(--maxw);margin:0 auto}
+#top a{color:#d9d4ff;font-size:13px;text-decoration:none;white-space:nowrap}
+#top h1{flex:1;font-size:17px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.3px}
+#top button{width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.13);color:#fff;font-size:15px;cursor:pointer;flex:none}
+#stage{position:relative;margin:0 auto;width:min(100%,var(--maxw));height:calc(100vh - 56px);height:calc(100dvh - 56px);max-height:780px;min-height:380px;overflow:hidden;border-radius:14px;background:#000;touch-action:none;user-select:none;-webkit-user-select:none}
+@media(max-width:520px){#stage{border-radius:0}}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(8,6,20,.55);backdrop-filter:blur(3px);text-align:center;padding:20px}
+#ov .card{max-width:340px}
+#ovT{font-size:30px;line-height:1.15;margin-bottom:8px}
+#ovP{opacity:.9;margin-bottom:18px;font-size:15px}
+#ovB{font:700 20px system-ui;padding:14px 44px;border-radius:40px;border:0;background:var(--ac);color:#150f2a;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+#ovB:active{transform:scale(.96)}
+#ovS{margin-top:14px;font-size:13px;opacity:.75}
+#how{max-width:640px;margin:22px auto 10px;padding:0 16px}
+#how h2{font-size:20px;margin-bottom:8px}#how p{margin-bottom:10px;opacity:.88}
+footer{max-width:640px;margin:0 auto;padding:6px 16px 28px;font-size:12px;opacity:.55}
+</style></head><body>
+<div id="top"><a href="../">← Pocketfair</a><h1>Glowswing</h1><button id="bp" aria-label="Pause">⏸</button><button id="br" aria-label="Restart">↻</button><button id="bm" aria-label="Mute sound">🔊</button></div>
+<div id="stage"><canvas id="cv"></canvas><div id="ov"><div class="card"><h2 id="ovT"></h2><p id="ovP"></p><button id="ovB">Play</button><p id="ovS"></p></div></div></div>
+<section id="how"><h2>How to play Glowswing</h2><p>Glowswing is a one-tap arcade game. Your lantern hangs from a rope and swings like a pendulum. Tap, click or press Space to let go, and the lantern flies in the direction it was swinging.</p><p>Fly it into the glowing ring ahead of you to catch on. Land close to the centre of the ring for a Perfect catch worth 2 points. Every rope is a burning fuse, so don't wait too long: when it runs out the lantern is cut loose.</p><p>Miss a ring and the lantern falls and goes out. The rings get farther apart and the fuses burn faster the higher your score climbs. Your best score is saved in this browser.</p></section>
+<!--PF-MORE--><section style="max-width:900px;margin:24px auto;padding:0 16px;font:15px/1.6 system-ui,sans-serif"><b>More free games:</b> <a href="../snake-game-bloomtail/">🌸 Bloomtail</a> · <a href="../stacking-game-sleighload/">🎁 Sleighload</a> · <a href="../daily-word-ladder/">🪜 Rungle</a> · <a href="../daily-sum-path/">🧭 Sumtrail</a> · <a href="../memory-game-for-kids/">🐰 Critter Pairs</a> · <a href="../counting-game-for-kids/">🎈 Pop and Count</a> · <a href="../">all games</a></section><!--/PF-MORE-->
+<footer>Free to play, no sign-up, no downloads. Your best score is saved only in your own browser.</footer>
+<script>
+window.PF_SLUG="one-tap-game-glowswing";window.PF_NAME="Glowswing";window.PF_HINT="One tap to let go of the rope. Catch the next glowing ring before the fuse burns out.";
+const PF=(()=>{
+const P={},SLUG=window.PF_SLUG,$=id=>document.getElementById(id);
+const cv=$('cv'),ctx=cv.getContext('2d');
+P.cv=cv;P.ctx=ctx;P.w=300;P.h=300;P.dpr=1;P.state='ready';P.t=0;P.shake=0;P.parts=[];
+function ls(k,v){try{if(v===undefined)return localStorage.getItem('pf-'+SLUG+'-'+k);localStorage.setItem('pf-'+SLUG+'-'+k,v);}catch(e){}return null}
+P.ls=ls;P.best=+ls('best')||0;
+let muted=ls('mute')==='1',ac=null,master=null,G=null,overT=0,last=0,acc=0;
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+P.unlock=()=>{if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.5;master.connect(ac.destination)}catch(e){}}
+ if(ac&&ac.state==='suspended')ac.resume()};
+P.tone=(f,d=.12,type='sine',vol=.22,slide=0,delay=0)=>{if(!ac||muted)return;try{const t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
+ if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(20,f*slide),t+d);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.03)}catch(e){}};
+P.noise=(d=.2,vol=.2,hp=800)=>{if(!ac||muted)return;try{const n=Math.floor(ac.sampleRate*d),b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);
+ const s=ac.createBufferSource();s.buffer=b;const f=ac.createBiquadFilter();f.type='highpass';f.frequency.value=hp;const g=ac.createGain();g.gain.value=vol;s.connect(f);f.connect(g);g.connect(master);s.start()}catch(e){}};
+P.burst=(x,y,n,o)=>{o=o||{};for(let i=0;i<n;i++){if(P.parts.length>500)P.parts.shift();const a=Math.random()*6.283,s=(o.speed||120)*(.3+Math.random());
+ P.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-(o.up||0),life:0,max:(o.life||.7)*(.6+Math.random()*.7),size:(o.size||3)*(.6+Math.random()*.8),color:o.color||'#fff',g:o.g===undefined?300:o.g,add:!!o.add})}};
+P.updateParts=dt=>{const p=P.parts;for(let i=p.length-1;i>=0;i--){const q=p[i];q.life+=dt;if(q.life>=q.max){p[i]=p[p.length-1];p.pop();continue}q.vy+=q.g*dt;q.x+=q.vx*dt;q.y+=q.vy*dt}};
+P.drawParts=c=>{for(const q of P.parts){const k=1-q.life/q.max;c.globalAlpha=Math.max(0,k);c.globalCompositeOperation=q.add?'lighter':'source-over';c.fillStyle=q.color;c.beginPath();c.arc(q.x,q.y,Math.max(.3,q.size*(.4+.6*k)),0,6.283);c.fill()}c.globalAlpha=1;c.globalCompositeOperation='source-over'};
+P.addShake=v=>{P.shake=Math.min(12,Math.max(P.shake,reduce?v*.3:v))};
+P.pos=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+function resize(){const s=$('stage'),w=Math.max(200,s.clientWidth),h=Math.max(200,s.clientHeight);P.dpr=Math.min(window.devicePixelRatio||1,2.5);P.w=w;P.h=h;cv.width=Math.round(w*P.dpr);cv.height=Math.round(h*P.dpr);if(G&&G.resize)G.resize(w,h)}
+function ov(show,title,text,btn,sm){const o=$('ov');o.style.display=show?'flex':'none';if(show){$('ovT').textContent=title;$('ovP').textContent=text;$('ovB').textContent=btn;$('ovS').textContent=sm||''}}
+P.begin=()=>{P.unlock();if(P.state==='pause'){P.resume();return}P.restart()};
+P.restart=()=>{P.unlock();P.parts.length=0;P.shake=0;clearTimeout(overT);G.reset();P.state='play';ov(false);syncBtns()};
+P.pause=()=>{if(P.state!=='play')return;P.state='pause';ov(true,'Paused','Take a breather. Your run is safe.','Resume','');syncBtns()};
+P.resume=()=>{if(P.state!=='pause')return;P.state='play';ov(false);syncBtns();last=0};
+P.over=(score,extra)=>{if(P.state!=='play')return;P.state='over';let nb=false;if(score>P.best){P.best=score;ls('best',String(score));nb=score>0}
+ syncBtns();overT=setTimeout(()=>{if(P.state==='over')ov(true,nb?'New best!':'Game over',(extra?extra+' ':'')+'Score '+score+' · Best '+P.best,'Play again','')},750)};
+function syncBtns(){$('bm').textContent=muted?'🔇':'🔊';$('bp').style.opacity=P.state==='play'?1:.4}
+$('bm').onclick=()=>{muted=!muted;ls('mute',muted?'1':'0');P.unlock();syncBtns();$('bm').blur()};
+$('bp').onclick=()=>{P.state==='play'?P.pause():P.resume();$('bp').blur()};
+$('br').onclick=()=>{P.restart();$('br').blur()};
+$('ovB').onclick=()=>{P.begin();$('ovB').blur()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)P.pause()});
+addEventListener('blur',()=>P.pause());
+addEventListener('keydown',e=>{const k=e.key;if(e.metaKey||e.ctrlKey||e.altKey)return;
+ if(k==='p'||k==='P'||k==='Escape'){if(P.state==='play')P.pause();else if(P.state==='pause')P.resume();return}
+ const shown=$('ov').style.display!=='none';
+ if(shown){if(k===' '||k==='Enter'){e.preventDefault();P.begin()}return}
+ if(P.state==='play'){if([' ','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(k))e.preventDefault();if(G.key)G.key(e)}});
+addEventListener('keyup',e=>{if(P.state==='play'&&G.keyup)G.keyup(e)});
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+const STEP=1/120;
+function frame(t){requestAnimationFrame(frame);if(!last)last=t;let dt=(t-last)/1000;last=t;if(dt>.25)dt=.25;P.t+=dt;
+ if(P.state==='play'||P.state==='over'){acc+=dt;let n=0;while(acc>=STEP&&n++<40){G.update(STEP);P.updateParts(STEP);P.shake*=Math.pow(.02,STEP);acc-=STEP}}
+ ctx.setTransform(P.dpr,0,0,P.dpr,0,0);ctx.save();if(P.shake>.2)ctx.translate((Math.random()-.5)*P.shake,(Math.random()-.5)*P.shake);G.draw(ctx,P.w,P.h);ctx.restore()}
+P.start=g=>{G=g;resize();new ResizeObserver(resize).observe($('stage'));G.reset();syncBtns();ov(true,window.PF_NAME,window.PF_HINT,'Play','Best: '+P.best);requestAnimationFrame(frame)};
+return P})();
+
+(()=>{
+const G={};let S=1,vw=420,vh=640,camX=0,camY=0;
+let hooks,cur,prevHook,lx,ly,vx,vy,th,om,Lr,score,dead,fuse,fuseMax,pops,trail,combo,acc2,firstTap;
+const g=1400,R=40,rnd=(a,b)=>a+Math.random()*(b-a),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+function addHook(){const l=hooks[hooks.length-1],ramp=Math.min(1,score/40);
+ hooks.push({x:l.x+rnd(130,170)+ramp*rnd(25,65),y:l.y+rnd(55+ramp*10,110+ramp*15),ph:Math.random()*6})}
+function reset(){score=0;dead=false;combo=0;pops=[];trail=[];acc2=0;firstTap=true;
+ hooks=[{x:0,y:vh*.3,ph:0}];while(hooks.length<14)addHook();cur=hooks[0];prevHook=null;Lr=125;th=-1.2;om=0;fuse=fuseMax=8;
+ lx=cur.x+Lr*Math.sin(th);ly=cur.y+Lr*Math.cos(th);vx=vy=0;camX=-vw*.4;camY=hooks[0].y-vh*.28}
+G.reset=reset;
+G.resize=(w,h)=>{S=Math.min(w/420,h/640);vw=w/S;vh=h/S};
+function release(){if(dead||!cur)return;vx=Lr*om*Math.cos(th);vy=-Lr*om*Math.sin(th);prevHook=cur;cur=null;firstTap=false;
+ PF.tone(420,.16,'sine',.2,2);PF.burst(lx,ly,8,{speed:90,color:'#ffd27a',add:true,g:0,life:.4,size:2.5})}
+function die(){dead=true;PF.addShake(9);PF.noise(.5,.3,300);PF.tone(300,.5,'sawtooth',.2,.25);PF.burst(lx,Math.min(ly,camY+vh),40,{speed:220,color:'#ffb347',add:true,life:1,size:3.5});PF.over(score,'The lantern went out.')}
+function pop(t,c){pops.push({x:lx,y:ly-30,t:0,s:t,c:c||'#fff'})}
+function catchHook(h,d){cur=h;const dx=lx-h.x,dy=ly-h.y;Lr=cl(d,70,170);th=Math.atan2(dx,dy);lx=h.x+Lr*Math.sin(th);ly=h.y+Lr*Math.cos(th);
+ om=(vx*Math.cos(th)-vy*Math.sin(th))/Lr;om=cl(om*1.07,-4.2,4.2);if(Math.abs(om*Lr)<170)om=(om<0?-1:1)*170/Lr;
+ const perfect=d<16;combo=perfect?combo+1:0;const pts=perfect?2:1;score+=pts;fuseMax=fuse=Math.max(2.1,4.4-score*.06);
+ PF.tone(660,.18,'triangle',.22);PF.tone(990,.25,'sine',.16,0,.07);if(perfect){PF.tone(1320,.3,'sine',.14,0,.14);pop('Perfect! +2','#ffe27a');PF.addShake(3)}else pop('+1','#fff');
+ PF.burst(h.x,h.y,perfect?26:14,{speed:perfect?200:130,color:perfect?'#ffe27a':'#ffd7a0',add:true,g:60,life:.7,size:3})}
+G.update=dt=>{if(dead){if(ly<camY+vh+200){vy+=g*dt;ly+=vy*dt}return}
+ const t=(cur?cur.x:lx)-vw*.4;if(t>camX)camX+=(t-camX)*Math.min(1,dt*4);
+ let fy=ly;if(cur)fy=cur.y;else{for(const h of hooks)if(h!==prevHook&&h.x>lx){fy=h.y;break}}camY+=(fy-vh*.3-camY)*Math.min(1,dt*2.2);
+ while(hooks[hooks.length-1].x<camX+vw*1.8)addHook();while(hooks.length>6&&hooks[1].x<camX-200&&hooks[0]!==cur&&hooks[0]!==prevHook)hooks.shift();
+ for(const p of pops)p.t+=dt;pops=pops.filter(p=>p.t<.9);
+ if(cur){om+=-(g/Lr)*Math.sin(th)*dt;th+=om*dt;lx=cur.x+Lr*Math.sin(th);ly=cur.y+Lr*Math.cos(th);
+  fuse-=dt;if(fuse<=0){PF.noise(.15,.2,2500);PF.burst((cur.x+lx)/2,(cur.y+ly)/2,12,{speed:100,color:'#ff7a3a',add:true,life:.5});release()}}
+ else{vy+=g*dt;lx+=vx*dt;ly+=vy*dt;
+  for(const h of hooks){if(h===prevHook||h.x<lx-70||h.x>lx+120)continue;const d=Math.hypot(h.x-lx,h.y-ly);if(d<R){catchHook(h,d);break}}
+  if(ly>camY+vh+30||lx<camX-80){die();return}}
+ acc2+=dt;if(acc2>.025){acc2=0;trail.push({x:lx,y:ly,a:1});if(trail.length>22)trail.shift()}
+ for(const q of trail)q.a-=dt*2.2;
+ if(Math.random()<.3)PF.burst(lx,ly+4,1,{speed:20,color:'#ffcf6a',add:true,g:-40,life:.6,size:2})};
+const stars=[];for(let i=0;i<70;i++)stars.push([Math.random(),Math.random()*.75,Math.random()*1.4+.4,Math.random()*6]);
+function ridge(c,w,h,f,base,amp,col){c.fillStyle=col;c.beginPath();c.moveTo(0,h);for(let x=0;x<=w+8;x+=8){const u=x+camX*S*f;c.lineTo(x,h*base-(Math.sin(u/110)*amp+Math.sin(u/47+2)*amp*.4+Math.sin(u/300)*amp*1.2))}c.lineTo(w,h);c.fill()}
+G.draw=(c,w,h)=>{const gr=c.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#14103a');gr.addColorStop(.6,'#4a2468');gr.addColorStop(1,'#d9697a');c.fillStyle=gr;c.fillRect(0,0,w,h);
+ for(const s of stars){c.globalAlpha=.4+.6*Math.abs(Math.sin(PF.t*1.5+s[3]));c.fillStyle='#fff';const x=((s[0]*w-camX*S*.05)%w+w)%w;c.fillRect(x,s[1]*h,s[2],s[2])}c.globalAlpha=1;
+ ridge(c,w,h,.15,.88,22,'#3a1d5a');ridge(c,w,h,.3,.95,18,'#26123f');
+ c.save();c.scale(S,S);c.translate(-camX,-camY);
+ let nxt=null;for(const hk of hooks)if(hk!==cur&&hk!==prevHook&&hk.x>lx){nxt=hk;break}
+ for(const hk of hooks){if(hk.x<camX-60||hk.x>camX+vw+60||hk.y<camY-100||hk.y>camY+vh+60)continue;const nx=hk===nxt;
+  c.save();c.translate(hk.x,hk.y);c.strokeStyle='rgba(120,90,160,.35)';c.lineWidth=2;c.beginPath();c.moveTo(0,camY-hk.y);c.lineTo(0,-9);c.stroke();
+  c.globalCompositeOperation='lighter';const rg=c.createRadialGradient(0,0,2,0,0,34);rg.addColorStop(0,nx?'rgba(255,220,130,.5)':'rgba(255,200,120,.22)');rg.addColorStop(1,'rgba(255,200,120,0)');c.fillStyle=rg;c.beginPath();c.arc(0,0,34,0,6.3);c.fill();c.globalCompositeOperation='source-over';
+  c.strokeStyle='#e9c46a';c.lineWidth=3.5;c.beginPath();c.arc(0,0,8,0,6.3);c.stroke();
+  if(nx&&!dead){c.strokeStyle='rgba(255,230,160,'+(.35+.25*Math.sin(PF.t*5))+')';c.setLineDash([4,6]);c.lineWidth=1.5;c.beginPath();c.arc(0,0,R,PF.t,PF.t+6.283);c.stroke();c.setLineDash([])}
+  c.restore()}
+ if(cur){const k=cl(fuse/fuseMax,0,1);c.lineCap='round';c.lineWidth=3;c.strokeStyle='rgba(230,215,190,.9)';c.beginPath();c.moveTo(cur.x,cur.y);c.lineTo(lx,ly);c.stroke();
+  const bx=cur.x+(lx-cur.x)*(1-k),by=cur.y+(ly-cur.y)*(1-k);c.strokeStyle='#ff8a3d';c.lineWidth=3.5;c.beginPath();c.moveTo(cur.x,cur.y);c.lineTo(bx,by);c.stroke();
+  if(k<.55){c.fillStyle='#fff3b0';c.beginPath();c.arc(bx,by,3+Math.random()*2,0,6.3);c.fill()}}
+ c.globalCompositeOperation='lighter';for(const q of trail){if(q.a<=0)continue;c.globalAlpha=q.a*.5;c.fillStyle='#ffc660';c.beginPath();c.arc(q.x,q.y,7*q.a,0,6.3);c.fill()}c.globalAlpha=1;
+ const fl=.85+.15*Math.sin(PF.t*17),rg=c.createRadialGradient(lx,ly,2,lx,ly,64*fl);rg.addColorStop(0,'rgba(255,214,120,.8)');rg.addColorStop(1,'rgba(255,160,60,0)');c.fillStyle=rg;c.beginPath();c.arc(lx,ly,64*fl,0,6.3);c.fill();c.globalCompositeOperation='source-over';
+ if(!dead||ly<camY+vh+50){c.save();c.translate(lx,ly);if(cur)c.rotate(-Math.sin(th)*.25);c.fillStyle='#8a3b2a';c.fillRect(-9,-14,18,3);c.fillRect(-9,10,18,3);
+  c.fillStyle='#ffd877';c.beginPath();c.roundRect(-8,-11,16,21,5);c.fill();c.fillStyle='#fff6cf';c.beginPath();c.ellipse(0,0,3.5,6*fl,0,0,6.3);c.fill();c.restore()}
+ PF.drawParts(c);
+ for(const p of pops){c.globalAlpha=1-p.t/.9;c.fillStyle=p.c;c.font='700 18px system-ui';c.textAlign='center';c.fillText(p.s,p.x,p.y-p.t*40)}c.globalAlpha=1;c.restore();
+ c.textAlign='center';c.fillStyle='#fff';c.font='800 '+Math.round(Math.min(64,w*.13))+'px system-ui';c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=8;c.fillText(score,w/2,Math.min(80,h*.12));c.shadowBlur=0;
+ c.font='600 13px system-ui';c.fillStyle='rgba(255,255,255,.7)';c.textAlign='left';c.fillText('Best '+PF.best,12,24);
+ if(firstTap&&PF.state==='play'){c.textAlign='center';c.font='700 17px system-ui';c.fillStyle='rgba(255,255,255,'+(.6+.4*Math.sin(PF.t*5))+')';c.fillText('TAP to let go, catch the next ring',w/2,h*.62)}};
+PF.cv.addEventListener('pointerdown',e=>{if(PF.state==='play'){e.preventDefault();release()}});
+G.key=e=>{if(e.key===' '||e.key==='ArrowUp'||e.key==='ArrowDown'||e.key==='Enter'){if(!e.repeat)release()}};
+window.__g={get s(){return{score,dead,cur,lx,ly,vx,vy,th,om,Lr,hooks,prevHook,g,R}},release};
+PF.start(G);
+})();
+
+</script></body></html>

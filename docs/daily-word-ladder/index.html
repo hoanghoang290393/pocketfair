@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rungle – Free Online Daily Word Ladder Game, No Download</title>
+<meta name="description" content="Rungle: a daily word ladder puzzle. Change one letter at a time to turn the start word into the target in the fewest steps. Free, no sign-up.">
+<link rel="canonical" href="https://hoanghoang290393.github.io/pocketfair/daily-word-ladder/">
+<meta property="og:title" content="Rungle – Free Daily Puzzle">
+<meta property="og:description" content="Rungle: a daily word ladder puzzle. Change one letter at a time to turn the start word into the target in the fewest steps. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hoanghoang290393.github.io/pocketfair/daily-word-ladder/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Rungle","genre":"Daily Word Ladder","gamePlatform":"Web browser","applicationCategory":"Game","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/json" id="pf-meta">{"name":"Rungle","slug":"daily-word-ladder","genre":"Daily","ages":"all ages","blurb":"Daily: change one letter at a time to reach the target word","emoji":"🪜","color":"#ff7a59"}</script>
+<style>
+:root{--bg:#fff6ea;--fg:#3a2a1c;--card:#ffffff;--acc:#ff7a59;--acc2:#2e9e6b;--mut:#8a7560;--line:#ecd9c0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+.top{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+.top a{color:var(--mut);text-decoration:none;font-size:14px;white-space:nowrap}
+.top h1{flex:1;margin:0;font-size:20px;text-align:center}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;padding:10px 16px;min-height:44px}
+button:hover{border-color:var(--acc)}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+#mute{padding:6px 10px;min-height:40px}
+main{max-width:520px;margin:0 auto;padding:12px 14px 40px}
+.bar{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;margin-bottom:8px}
+.bar b{color:var(--fg)}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.hud{display:flex;justify-content:center;gap:10px;margin-bottom:10px}
+.hud div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 14px;text-align:center;min-width:84px}
+.hud small{display:block;color:var(--mut);font-size:11px;letter-spacing:.08em}
+.hud b{font-size:26px}
+.fb{min-height:26px;text-align:center;font-weight:600;margin:8px 0}
+.att{text-align:center;font-size:20px;letter-spacing:2px;min-height:28px;word-break:break-all}
+#res{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center;margin-top:8px}
+#res h2{margin:0 0 4px}
+#res pre{font:22px/1.2 system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif;margin:10px 0;white-space:pre-wrap}
+.next{color:var(--mut);font-size:14px}
+.how{margin-top:20px;color:var(--mut)}
+.how h2{font-size:17px;color:var(--fg);margin:0 0 6px}
+.stats{display:flex;gap:8px;justify-content:center;margin:12px 0}
+.stats div{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px 2px}
+.stats b{display:block;font-size:22px;color:var(--fg)}
+.stats small{font-size:11px;color:var(--mut)}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .25s}
+#lad{display:flex;flex-direction:column;gap:6px;align-items:center}
+.line{display:flex;align-items:center;gap:10px;width:260px}
+.wr{display:flex;gap:5px}
+.t{width:46px;height:46px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:#fff;border:2px solid #e0c9b0;font-weight:800;font-size:24px;color:#3a2a1c}
+.wr.s .t{background:#ffd9c7;border-color:#ff7a59}
+.wr.e .t{background:#cdeedd;border-color:#2e9e6b}
+.wr.in .t{border-style:dashed;border-color:#ff7a59}
+.mk{font-size:13px;color:var(--mut)}
+#kb{margin-top:8px}
+.kr{display:flex;gap:4px;justify-content:center;margin-bottom:5px}
+.k{flex:1;max-width:38px;padding:0;min-height:46px;border-radius:8px;font-weight:700;text-transform:uppercase;background:#f1e3d0}
+.k.w{max-width:56px;flex:1.5;font-size:13px}
+
+</style></head><body>
+<header class="top"><a href="../">← Pocketfair</a><h1>Rungle</h1><button id="mute" aria-label="Toggle sound">🔊</button></header>
+<main>
+<div class="bar"><span id="tag"></span><span id="cd"></span></div>
+<div id="stage"></div>
+<section id="res" hidden>
+ <h2 id="rt"></h2><div id="rs"></div><pre id="re"></pre>
+ <div class="stats" id="rstats"></div>
+ <div class="row"><button class="pri" id="share">Share result</button></div>
+ <div class="next" id="rn"></div>
+</section>
+<div class="row"><button id="prac" class="pri">Practice (random puzzle)</button><button id="dly" hidden>Back to today's puzzle</button></div>
+<section class="how"><h2>How to play Rungle</h2><p>Every day everyone gets the same two four-letter words. Change exactly one letter at a time, making a new real word at each step, until you turn the top word into the target word at the bottom. Type with your keyboard or the on-screen keys and press Go. Each step is marked green if it gets closer, yellow if it goes sideways and red if it takes you farther away. Beat or match the par number of steps. A new ladder appears every day at midnight UTC, and Practice mode gives you unlimited random ladders.</p></section>
+<section class="how"><h2>Your stats</h2><div class="stats" id="stats"></div></section>
+<!--PF-MORE--><section style="max-width:900px;margin:24px auto;padding:0 16px;font:15px/1.6 system-ui,sans-serif"><b>More free games:</b> <a href="../daily-sum-path/">🧭 Sumtrail</a> · <a href="../memory-game-for-kids/">🐰 Critter Pairs</a> · <a href="../counting-game-for-kids/">🎈 Pop and Count</a> · <a href="../coloring-game-for-kids/">🖍️ Tappy Crayons</a> · <a href="../snake-game-bloomtail/">🌸 Bloomtail</a> · <a href="../one-tap-game-glowswing/">🏮 Glowswing</a> · <a href="../">all games</a></section><!--/PF-MORE-->
+</main>
+<script>
+/*CORE*/
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hashStr(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+const SLUG='daily-word-ladder';
+function seedFor(dateStr){return hashStr(SLUG+'|'+dateStr)}
+const WORDS=Array.from(new Set(("bake bale ball band bank bark barn base bath bead beak beam bean bear beat bell belt bend best bike bill bind bird bite blow blue boat body bold bolt bone book boot born boss bowl bred brew bulb bump burn bush busy cage cake call calm came camp cane cape card care cart case cash cast cave cell chat chin chip city clam clap claw clay clip club clue coal coat code coil coin cold comb come cone cook cool cope cord core corn cost cove crab crew crop crow cube cure curl cute dame damp dare dark dart dash data date dawn deaf deal dear deck deed deep deer desk dial dice diet dime dine dirt disc dish dive dock does doll dome done door dose dove down drag draw drew drip drop drum duck dude dull dune dusk dust duty each earn ease east easy edge else even ever face fact fade fail fair fall fame farm fast fate fear feed feel feet fell felt fern file fill film find fine fire firm fish fist five flag flat flaw fled flew flip flow foam fold folk fond food fool foot ford fork form fort four free frog from fuel full fund gain game gate gave gear gift girl give glad glow glue goal goat gold golf gone good gown grab gray grew grid grin grip grow gulf gust hail hair half hall hand hang hard harm hate have hawk head heal heap hear heat heel held help herb herd here hero hide high hike hill hint hire hold hole home hood hook hope horn hose host hour huge hunt idea inch iron isle item jack jade jail jazz jeep join joke jump junk jury just keen keep kept kick kind king kite knee knew knit knob knot know lace lack lady laid lake lamb lamp land lane last late lawn lazy lead leaf leak lean leap left lend lens less life lift like lily limb lime line link lion list live load loaf loan lock loft lone long look loop lord lose loss lost loud love luck lump lung made mail main make male mall mark mask mast mate math maze meal mean meat meet melt memo menu mess mice mild mile milk mill mind mine mint miss mist moat mode mold mole monk mood moon more moss most moth move much must myth nail name navy near neat neck need nest next nice nine node none noon nose note noun oath obey once only onto open oval oven over pace pack page paid pail pain pair palm park part pass past path peak peel peer pest pick pier pile pill pine pink pipe plan play plot plug plus poem pole poll pond pony pool poor port pose post pour pray pull pump pure push quit quiz race rack raft rage rail rain rake ramp rang rank rare rate read real rely rent rest rice rich ride ring ripe rise risk road roam roar robe rock rode role roll roof room root rope rose rude ruin rule rush rust sack safe said sail sake sale salt same sand sang save seal seat seed seek seem seen self sell send sent shed ship shoe shop show shut sick side sigh sign silk sing sink site size skin skip slam slap sled slid slim slip slow snap snow soak soap sock soft soil sold sole some song soon sore sort soul soup sour span spin spot star stay stem step stir stop such suit sure swam swim tail take tale talk tall tame tank tape task taxi team tear tell tend tent term test text than that thaw them then they thin this tide tidy tied tile till time tiny tire toad told toll tone took tool tore torn toss tour town trap tray tree trip true tube tuck tuna tune turn twin type unit upon used vase vast verb very vest view vine void vote wade wage wait wake walk wall want warm warn wash wave weak wear week well went were west what when whom wide wife wild will wind wine wing wink wipe wire wise wish with woke wolf wood wool word wore work worm worn wrap yard yarn year yell yoga your zero zone zoom").split(' ')));
+let _adj=null;
+function ladAdj(){if(_adj)return _adj;const m={};WORDS.forEach(w=>{for(let i=0;i<4;i++){const k=w.slice(0,i)+'_'+w.slice(i+1);(m[k]=m[k]||[]).push(w)}});_adj={};WORDS.forEach(w=>{const s=new Set();for(let i=0;i<4;i++)m[w.slice(0,i)+'_'+w.slice(i+1)].forEach(x=>{if(x!==w)s.add(x)});_adj[w]=Array.from(s)});return _adj}
+function ladDist(from){const a=ladAdj(),d={};d[from]=0;const q=[from];for(let h=0;h<q.length;h++){const w=q[h];for(const x of a[w])if(d[x]===undefined){d[x]=d[w]+1;q.push(x)}}return d}
+function ladPath(s,e){const a=ladAdj(),prev={};prev[s]=null;const q=[s];for(let h=0;h<q.length;h++){const w=q[h];if(w===e)break;for(const x of a[w])if(!(x in prev)){prev[x]=w;q.push(x)}}if(!(e in prev))return null;const p=[];for(let w=e;w!==null;w=prev[w])p.unshift(w);return p}
+function genPuzzle(seed){
+ const r=mulberry32(seed);
+ for(let t=0;t<300;t++){const s=WORDS[Math.floor(r()*WORDS.length)];const d=ladDist(s);const c=WORDS.filter(w=>d[w]>=4&&d[w]<=6);if(c.length<3)continue;const e=c[Math.floor(r()*c.length)];return {start:s,end:e,par:d[e]}}
+ throw new Error('no puzzle')
+}
+function verify(p){const path=ladPath(p.start,p.end);if(!path||path.length-1!==p.par||p.par<4||p.par>6)return false;for(let i=0;i<path.length;i++){if(!WORDS.includes(path[i]))return false;if(i&&path[i].split('').filter((c,j)=>c!==path[i-1][j]).length!==1)return false}return true}
+
+/*ENDCORE*/
+(function(){
+'use strict';
+const NAME='Rungle',URL='https://hoanghoang290393.github.io/pocketfair/'+SLUG+'/';
+const LAUNCH=Date.UTC(2026,10,29),$=id=>document.getElementById(id);
+function ls(k,v){try{if(v===undefined)return localStorage.getItem('pf-'+SLUG+'-'+k);localStorage.setItem('pf-'+SLUG+'-'+k,v)}catch(e){return null}}
+function jget(k,d){try{return JSON.parse(ls(k))||d}catch(e){return d}}
+let muted=ls('muted')==='1',actx=null;
+function setMute(){$('mute').textContent=muted?'🔇':'🔊'}setMute();
+$('mute').onclick=()=>{muted=!muted;ls('muted',muted?'1':'0');setMute()};
+function beep(f,d){if(muted)return;try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type='triangle';o.frequency.value=f;g.gain.value=.07;g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+(d||.12));o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+(d||.12))}catch(e){}}
+function dateStr(){return new Date().toISOString().slice(0,10)}
+function dayIdx(){return Math.max(0,Math.round((Date.parse(dateStr())-LAUNCH)/864e5))}
+let mode='daily',idx=dayIdx(),finished=false;
+function stats(){return jget('stats',{played:0,streak:0,max:0,last:-9,best:0})}
+function curStreak(s){return s.last>=idx-1?s.streak:0}
+function statsHTML(el,s){el.innerHTML='<div><b>'+s.played+'</b><small>Played</small></div><div><b>'+curStreak(s)+'</b><small>Streak</small></div><div><b>'+s.max+'</b><small>Best streak</small></div><div><b>'+(s.best||'–')+'</b><small>Fewest steps</small></div>'}
+function refreshStats(){const s=stats();statsHTML($('stats'),s);statsHTML($('rstats'),s)}
+function tickCD(){if(document.hidden)return;const n=Date.now(),next=Date.parse(dateStr())+864e5,d=Math.max(0,next-n),p=x=>String(x).padStart(2,'0');const t=p(Math.floor(d/36e5))+':'+p(Math.floor(d/6e4)%60)+':'+p(Math.floor(d/1e3)%60);$('cd').innerHTML='Next puzzle in <b>'+t+'</b>';$('rn').textContent='Next puzzle in '+t+' (resets 00:00 UTC)'}
+setInterval(tickCD,1000);tickCD();
+let shareText='';
+function showResult(r,saved){
+ $('stage').hidden=true;$('res').hidden=false;
+ const daily=mode==='daily';
+ $('rt').textContent=daily?'Ladder climbed – Puzzle #'+(idx+1):'Practice solved!';
+ $('rs').textContent=r.summary;$('re').textContent=r.emoji;
+ $('rstats').hidden=!daily;$('rn').hidden=!daily;$('share').hidden=!daily;
+ shareText=NAME+' #'+(idx+1)+'\n'+r.summary+'\n'+r.emoji+'\n'+URL;
+ $('prac').textContent=daily?'Practice (random puzzle)':'Another practice puzzle';
+ refreshStats();
+}
+function finish(r){
+ if(finished)return;finished=true;beep(660,.15);setTimeout(()=>beep(880,.25),130);
+ if(mode==='daily'){
+  const s=stats();s.played++;s.streak=(s.last===idx-1)?s.streak+1:1;s.last=idx;s.max=Math.max(s.max,s.streak);
+  if(!s.best||r.score<s.best)s.best=r.score;ls('stats',JSON.stringify(s));
+  ls('day',JSON.stringify({idx:idx,r:r}));
+ }
+ showResult(r);
+}
+function start(m){
+ mode=m;idx=dayIdx();finished=false;$('res').hidden=true;$('stage').hidden=false;
+ $('tag').innerHTML=m==='daily'?'<b>Puzzle #'+(idx+1)+'</b> · daily':'<b>Practice</b> · random puzzle';
+ $('dly').hidden=m==='daily';
+ if(m==='daily'){
+  const sv=jget('day',null);
+  if(sv&&sv.idx===idx){finished=true;$('stage').innerHTML='';showResult(sv.r);return}
+ }
+ const seed=m==='daily'?seedFor(dateStr()):(Math.random()*4294967296)>>>0;
+ const p=genPuzzle(seed);
+ const el=$('stage');el.innerHTML='';
+ mountGame(el,p,{beep:beep,done:finish,mode:m});
+}
+$('prac').onclick=()=>start('practice');
+$('dly').onclick=()=>start('daily');
+$('share').onclick=async()=>{
+ const b=$('share');
+ if(navigator.share){try{await navigator.share({text:shareText});return}catch(e){if(e&&e.name==='AbortError')return}}
+ let ok=false;
+ try{await navigator.clipboard.writeText(shareText);ok=true}catch(e){try{const t=document.createElement('textarea');t.value=shareText;document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(e2){}}
+ b.textContent=ok?'Copied to clipboard!':'Copy failed';setTimeout(()=>b.textContent='Share result',1800);
+};
+function mountGame(el,p,ctl){
+ const dist=ladDist(p.end),adj=ladAdj();let chain=[p.start],marks=[],cur='',over=false;
+ el.innerHTML='<div class="hud"><div><small>PAR</small><b>'+p.par+'</b></div><div><small>STEPS</small><b id="st">0</b></div></div><div id="lad"></div><div class="fb" id="fb" aria-live="polite">Change ONE letter each step to climb from the top word to the target.</div><div id="kb"></div><div class="row"><button id="undo">Undo step</button></div>';
+ const lad=el.querySelector('#lad'),fb=el.querySelector('#fb');
+ function tiles(w,cls){let h='<div class="wr '+(cls||'')+'">';for(let i=0;i<4;i++)h+='<span class="t">'+(w[i]||'').toUpperCase()+'</span>';return h+'</div>'}
+ function draw(){
+  let h='';chain.forEach((w,i)=>{h+='<div class="line">'+tiles(w,i===0?'s':'')+'<span class="mk">'+(i===0?'start':marks[i-1])+'</span></div>'});
+  if(!over)h+='<div class="line">'+tiles(cur,'in')+'<span class="mk"></span></div>';
+  h+='<div class="line">'+tiles(p.end,'e')+'<span class="mk">target</span></div>';
+  lad.innerHTML=h;el.querySelector('#st').textContent=chain.length-1;
+ }
+ const rowsK=['qwertyuiop','asdfghjkl','⏎zxcvbnm⌫'];
+ const kb=el.querySelector('#kb');
+ rowsK.forEach(r=>{const d=document.createElement('div');d.className='kr';for(const ch of r){const b=document.createElement('button');b.className='k'+(ch==='⏎'||ch==='⌫'?' w':'');b.textContent=ch==='⏎'?'Go':ch==='⌫'?'⌫':ch;b.onclick=()=>key(ch);d.appendChild(b)}kb.appendChild(d)});
+ function bad(m){fb.textContent=m;ctl.beep(160,.15);lad.classList.remove('shake');void lad.offsetWidth;lad.classList.add('shake')}
+ function key(k){
+  if(over)return;
+  if(k==='⌫'||k==='Backspace'){cur=cur.slice(0,-1);draw();return}
+  if(k==='⏎'||k==='Enter'){submit();return}
+  if(/^[a-z]$/.test(k)&&cur.length<4){cur+=k;ctl.beep(420,.04);draw()}
+ }
+ function submit(){
+  if(cur.length<4){bad('Type a 4-letter word.');return}
+  const last=chain[chain.length-1];
+  if(!adj[last]||!(cur in adj)){bad('"'+cur.toUpperCase()+'" is not in our kid-friendly word list.');return}
+  if(!adj[last].includes(cur)){bad('Change exactly ONE letter of '+last.toUpperCase()+'.');return}
+  if(chain.includes(cur)){bad('You already used that word.');return}
+  const dl=dist[last],dn=dist[cur];marks.push(dn<dl?'🟩':dn===dl?'🟨':'🟥');
+  chain.push(cur);cur='';ctl.beep(500,.08);fb.textContent=marks[marks.length-1]==='🟩'?'Closer!':marks[marks.length-1]==='🟨'?'Sideways step.':'Farther away – undo if stuck.';
+  if(chain[chain.length-1]===p.end){over=true;draw();const n=chain.length-1,ex=n-p.par;
+   fb.textContent=ex===0?'Perfect – par!':'Solved in '+n+' steps.';
+   setTimeout(()=>ctl.done({win:true,score:n,summary:n+' steps · par '+p.par+(ex===0?' ⭐':' (+'+ex+')'),emoji:marks.join('')}),700);return}
+  draw();
+ }
+ el.querySelector('#undo').onclick=()=>{if(over)return;if(cur){cur=''}else if(chain.length>1){chain.pop();marks.pop()}draw()};
+ const kd=e=>{if(!document.body.contains(el)||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key.length===1||e.key==='Backspace'||e.key==='Enter'){e.preventDefault();key(e.key.length===1?e.key.toLowerCase():e.key)}};
+ if(window.__kd)document.removeEventListener('keydown',window.__kd);window.__kd=kd;document.addEventListener('keydown',kd);
+ draw();
+}
+
+refreshStats();start('daily');
+window.__pf={start:start};
+})();
+</script>
+</body></html>

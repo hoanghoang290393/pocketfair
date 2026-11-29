@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tappy Crayons – Free Online Coloring Game, No Download</title>
+<meta name="description" content="A free coloring game for kids: tap to fill 8 pictures with colour, undo, and save as PNG. No ads, no sign-up, works on phones.">
+<link rel="canonical" href="https://hoanghoang290393.github.io/pocketfair/coloring-game-for-kids/">
+<meta property="og:title" content="Tappy Crayons – Free Online Coloring Game">
+<meta property="og:description" content="A free coloring game for kids: tap to fill 8 pictures with colour, undo, and save as PNG. No ads, no sign-up, works on phones.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hoanghoang290393.github.io/pocketfair/coloring-game-for-kids/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Tappy Crayons", "genre": "Creative", "gamePlatform": "Web browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/json" id="pf-meta">{"genre": "Kids", "ages": "4+", "blurb": "Tap to colour 8 fun pictures, undo and save them as images. No ads.", "emoji": "\ud83d\udd8d\ufe0f", "color": "#ff8fc7", "name": "Tappy Crayons", "slug": "coloring-game-for-kids"}</script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fff8e8;color:#3a3366;-webkit-user-select:none;user-select:none}
+.top{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 10px}
+.top a{font-size:12px;color:inherit;opacity:.65;text-decoration:none;padding:6px 4px}
+.top b{font-size:17px}
+#mute{width:48px;height:38px;border:0;background:rgba(255,255,255,.75);border-radius:12px;font-size:19px}
+#stage{position:relative;height:calc(100vh - 44px);height:calc(100dvh - 44px);overflow:hidden}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(255,255,255,.55);backdrop-filter:blur(3px);z-index:50;text-align:center;padding:20px}
+.ov.hide{display:none}
+.big{width:112px;height:112px;border-radius:50%;border:0;background:#ff7a59;color:#fff;font-size:52px;box-shadow:0 8px 0 #d9532f;cursor:pointer;padding:0 0 0 8px}
+.big:active{transform:translateY(5px);box-shadow:0 3px 0 #d9532f}
+.ov p{margin:0;font-size:20px;font-weight:600;max-width:320px}
+.how{max-width:640px;margin:0 auto;padding:24px 18px 40px;line-height:1.55;font-size:16px;-webkit-user-select:text;user-select:text}
+.how h2{margin-top:0}
+
+#stage{background:#fff8e8}
+.app[hidden]{display:none}
+.app{position:absolute;inset:0;display:flex;flex-direction:column;padding:6px 8px 8px;gap:8px}
+#canvasBox{flex:1;min-height:0;container-type:size;display:flex;align-items:center;justify-content:center}
+#art{width:min(100cqw,100cqh);height:min(100cqw,100cqh);background:#fff;border-radius:16px;box-shadow:0 4px 0 rgba(0,0,0,.12);padding:0;touch-action:manipulation}
+#art svg{width:100%;height:100%;display:block;border-radius:16px}
+.r{cursor:pointer;stroke:#3b3350;stroke-width:3;stroke-linejoin:round}
+.l{fill:none;stroke:#3b3350;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.d{fill:#3b3350;pointer-events:none}
+.panel{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px}
+.pal{display:grid;grid-template-columns:repeat(5,64px);gap:6px}
+.sw{width:64px;height:64px;border-radius:18px;border:4px solid #fff;box-shadow:0 0 0 2px rgba(0,0,0,.18);padding:0;cursor:pointer;font-size:26px}
+.sw.on{box-shadow:0 0 0 5px #3b3350;transform:scale(1.04)}
+.tools{display:flex;gap:6px}
+.tb{width:64px;height:64px;border-radius:18px;border:0;background:#fff;box-shadow:0 4px 0 rgba(0,0,0,.18);font-size:28px;cursor:pointer;padding:0}
+.tb:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+#gal{display:grid;grid-template-columns:repeat(2,minmax(0,150px));gap:14px;overflow:auto;max-height:100%;padding:8px}
+.tile{background:#fff;border:0;border-radius:18px;box-shadow:0 5px 0 rgba(0,0,0,.18);padding:6px;cursor:pointer;min-width:0}
+.tile svg{width:100%;display:block;pointer-events:none}
+.tile .r{stroke-width:4}
+#toast{position:absolute;left:50%;bottom:30%;transform:translateX(-50%);background:#3b3350;color:#fff;padding:10px 18px;border-radius:20px;font-size:18px;z-index:60;opacity:0;transition:opacity .3s;pointer-events:none}
+#toast.on{opacity:1}
+@media (min-width:760px) and (min-aspect-ratio:1/1){
+ .app{flex-direction:row;padding:10px 20px;gap:24px;justify-content:center}
+ #canvasBox{flex:0 1 720px}
+ .panel{justify-content:center}
+ #gal{grid-template-columns:repeat(4,minmax(0,150px))}
+}
+@media (max-height:520px){#gal{grid-template-columns:repeat(4,minmax(0,110px))}}
+
+</style></head><body>
+<header class="top"><a href="../">← Pocketfair</a><b>Tappy Crayons</b><button id="mute" aria-label="Sound on or off">🔊</button></header>
+<main id="stage"><div class="app" id="app" hidden><div id="canvasBox"><div id="art"></div></div>
+<div class="panel"><div class="pal" id="pal"></div><div class="tools"><button class="tb" id="undo" aria-label="Undo">↩️</button><button class="tb" id="clr" aria-label="Clear picture">🗑</button><button class="tb" id="save" aria-label="Save picture">💾</button><button class="tb" id="pages" aria-label="All pictures">🖼</button></div></div></div>
+<div class="ov" id="ovGal"><div id="gal"></div></div><div id="toast">Saved!</div></main>
+<section class="how"><h2>How to play</h2><p>Pick a picture, then tap a colour at the bottom and tap any part of the drawing to fill it in. Changed your mind? Press the undo arrow, or pick the sponge to wipe a spot clean. The trash can clears the whole picture (you can undo that too), the floppy disk saves your finished work as a PNG image, and the picture button lets you choose another drawing. Your colouring is kept on your device so you can come back to it later.</p>
+<p><b>For parents:</b> this free coloring game for kids builds colour recognition, fine motor control and creativity with simple tap-to-fill colouring pages, so there are no tiny lines to stay inside. There are 8 pictures, no ads, no sign-up, no reading and nothing is collected or uploaded.</p></section>
+<!--PF-MORE--><section style="max-width:900px;margin:24px auto;padding:0 16px;font:15px/1.6 system-ui,sans-serif"><b>More free games:</b> <a href="../memory-game-for-kids/">🐰 Critter Pairs</a> · <a href="../counting-game-for-kids/">🎈 Pop and Count</a> · <a href="../daily-word-ladder/">🪜 Rungle</a> · <a href="../daily-sum-path/">🧭 Sumtrail</a> · <a href="../snake-game-bloomtail/">🌸 Bloomtail</a> · <a href="../one-tap-game-glowswing/">🏮 Glowswing</a> · <a href="../">all games</a></section><!--/PF-MORE-->
+<script>
+const K='pf-coloring-game-for-kids-';
+let AC=null,muted=false;try{muted=localStorage.getItem(K+'mute')==='1'}catch(e){}
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(f,d,t,v,when){d=d||.15;t=t||'sine';v=v||.18;when=when||0;if(muted)return;const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=t;o.frequency.value=f;const s=a.currentTime+when;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.015);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(a.destination);o.start(s);o.stop(s+d+.05)}
+function jingle(){[523,659,784,1047].forEach((f,i)=>tone(f,.25,'triangle',.16,i*.11))}
+const $=s=>document.querySelector(s);
+const sv=(k,v)=>{try{localStorage.setItem(K+k,v)}catch(e){}};
+const ld=(k,d)=>{try{const v=localStorage.getItem(K+k);return v===null?d:v}catch(e){return d}};
+const muteBtn=$('#mute');muteBtn.textContent=muted?'🔇':'🔊';
+muteBtn.onclick=()=>{muted=!muted;sv('mute',muted?'1':'0');muteBtn.textContent=muted?'🔇':'🔊';if(!muted){ac();tone(660,.12)}};
+document.addEventListener('visibilitychange',()=>{if(AC){document.hidden?AC.suspend():AC.resume()}});
+function confetti(n){const st=$('#stage');const em=['⭐','🎈','✨','🌈','🎉'];for(let i=0;i<(n||26);i++){const s=document.createElement('span');s.textContent=em[i%em.length];s.style.cssText='position:absolute;top:-30px;left:'+Math.random()*100+'%;font-size:'+(22+Math.random()*22)+'px;z-index:80;pointer-events:none;transition:transform '+(1.6+Math.random()*1.4)+'s ease-in,opacity 2.8s;';st.appendChild(s);requestAnimationFrame(()=>{s.style.transform='translateY('+(st.clientHeight+60)+'px) rotate('+(Math.random()*540-270)+'deg)';s.style.opacity='.2'});setTimeout(()=>s.remove(),3200)}}
+
+const H='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">',E='</svg>';
+const R=(t,a)=>`<${t} class="r" fill="#fff" ${a}/>`;
+const L=d=>`<path class="l" d="${d}"/>`;
+const DR=[
+{n:'House',s:H+R('rect','x="0" y="0" width="300" height="300"')+R('path','d="M0 230H300V300H0Z"')+R('circle','cx="240" cy="55" r="28"')+R('path','d="M40 90q-12-22 14-26q8-18 30-8q22-4 22 18q14 8 0 16z"')+R('rect','x="195" y="70" width="25" height="45"')+R('rect','x="70" y="130" width="160" height="110"')+R('path','d="M55 135L150 60L245 135Z"')+R('rect','x="128" y="175" width="44" height="65"')+R('rect','x="85" y="155" width="32" height="32"')+R('rect','x="183" y="155" width="32" height="32"')+L('M101 155v32M85 171h32M199 155v32M183 171h32')+'<circle class="d" cx="163" cy="208" r="3"/>'+R('circle','cx="150" cy="115" r="14"')+E},
+{n:'Fish',s:H+R('rect','x="0" y="0" width="300" height="300"')+R('path','d="M0 265Q80 245 150 262T300 255V300H0Z"')+R('path','d="M225 150L282 100L282 200Z"')+R('path','d="M115 108Q150 55 188 112Z"')+R('path','d="M130 192Q150 235 175 190Z"')+R('ellipse','cx="150" cy="150" rx="84" ry="52"')+R('circle','cx="100" cy="138" r="13"')+'<circle class="d" cx="103" cy="138" r="5"/>'+L('M70 160Q82 168 90 162M178 105Q168 150 178 195M205 120Q197 150 205 180')+R('circle','cx="60" cy="70" r="14"')+R('circle','cx="85" cy="35" r="9"')+R('circle','cx="40" cy="30" r="6"')+R('path','d="M30 265Q15 230 35 205Q25 230 45 245Q55 225 50 200Q70 235 55 265Z"')+E},
+{n:'Flower',s:H+R('rect','x="0" y="0" width="300" height="300"')+R('path','d="M0 250H300V300H0Z"')+R('path','d="M150 170Q100 160 90 205Q135 215 150 170Z"')+R('path','d="M150 190Q200 180 212 225Q165 235 150 190Z"')+R('rect','x="144" y="130" width="12" height="125"')+[0,1,2,3,4].map(i=>R('ellipse',`cx="150" cy="62" rx="24" ry="40" transform="rotate(${i*72} 150 105)"`)).join('')+R('circle','cx="150" cy="105" r="26"')+R('path','d="M105 235H195L185 292H115Z"')+L('M108 250H192')+R('circle','cx="245" cy="45" r="24"')+E},
+{n:'Butterfly',s:H+R('rect','x="0" y="0" width="300" height="300"')+R('path','d="M150 150C70 30 5 90 55 150Z"')+R('path','d="M150 150C230 30 295 90 245 150Z"')+R('path','d="M150 158C80 160 55 255 120 240C142 233 150 195 150 158Z"')+R('path','d="M150 158C220 160 245 255 180 240C158 233 150 195 150 158Z"')+R('circle','cx="80" cy="100" r="17"')+R('circle','cx="220" cy="100" r="17"')+R('circle','cx="112" cy="205" r="13"')+R('circle','cx="188" cy="205" r="13"')+R('ellipse','cx="150" cy="165" rx="10" ry="58"')+R('circle','cx="150" cy="98" r="14"')+L('M146 86Q135 60 118 50M154 86Q165 60 182 50')+'<circle class="d" cx="118" cy="50" r="4"/><circle class="d" cx="182" cy="50" r="4"/>'+E},
+{n:'Rocket',s:H+R('rect','x="0" y="0" width="300" height="300"')+R('circle','cx="240" cy="60" r="30"')+R('path','d="M105 175L62 232L105 218Z"')+R('path','d="M195 175L238 232L195 218Z"')+R('path','d="M130 233Q150 295 170 233Z"')+R('path','d="M150 30C205 75 208 150 196 218H104C92 150 95 75 150 30Z"')+R('path','d="M150 30C178 52 190 80 195 105H105C110 80 122 52 150 30Z"')+R('circle','cx="150" cy="142" r="24"')+R('rect','x="122" y="218" width="56" height="16"')+R('path','d="M50 70l6 12l13 2l-10 9l3 13l-12-7l-12 7l3-13l-10-9l13-2z"')+R('path','d="M60 170l4 8l9 1l-7 6l2 9l-8-5l-8 5l2-9l-7-6l9-1z"')+R('path','d="M250 160l4 8l9 1l-7 6l2 9l-8-5l-8 5l2-9l-7-6l9-1z"')+E},
+{n:'Kitty',s:H+R('rect','x="0" y="0" width="300" height="300"')+R('path','d="M62 125L72 38L138 85Z"')+R('path','d="M238 125L228 38L162 85Z"')+R('path','d="M80 105L84 62L112 85Z"')+R('path','d="M220 105L216 62L188 85Z"')+R('ellipse','cx="150" cy="170" rx="96" ry="82"')+R('circle','cx="112" cy="155" r="17"')+R('circle','cx="188" cy="155" r="17"')+'<circle class="d" cx="116" cy="155" r="7"/><circle class="d" cx="184" cy="155" r="7"/>'+R('path','d="M138 186H162L150 200Z"')+L('M150 200V212M150 212Q135 226 122 214M150 212Q165 226 178 214M60 180L105 190M60 205L105 202M240 180L195 190M240 205L195 202')+R('circle','cx="90" cy="200" r="14"')+R('circle','cx="210" cy="200" r="14"')+E},
+{n:'Ice cream',s:H+R('rect','x="0" y="0" width="300" height="300"')+R('path','d="M95 160H205L150 288Z"')+L('M115 172L170 240M135 165L180 222M185 172L130 240M165 165L120 222')+R('circle','cx="150" cy="135" r="52"')+R('circle','cx="150" cy="80" r="42"')+R('circle','cx="150" cy="34" r="15"')+L('M150 20Q160 6 175 8')+L('M120 125l8 4M170 110l8-4M140 150l-8 6M175 140l7 5M135 70l7 3M165 78l7-3')+R('path','d="M30 255Q40 235 60 245Q70 225 90 240Q100 260 80 270H40Z"')+R('circle','cx="240" cy="50" r="26"')+E},
+{n:'Car',s:H+R('rect','x="0" y="0" width="300" height="300"')+R('circle','cx="245" cy="55" r="27"')+R('path','d="M30 80q-10-20 12-24q10-20 32-8q20-2 22 16q14 6 2 16z"')+R('rect','x="0" y="245" width="300" height="55"')+R('path','d="M80 190L110 140H190L225 190Z"')+R('path','d="M40 190H260Q272 190 272 202V228H28V202Q28 190 40 190Z"')+R('path','d="M92 187L115 148H145V187Z"')+R('path','d="M155 187V148H187L210 187Z"')+R('circle','cx="262" cy="205" r="9"')+R('circle','cx="90" cy="232" r="28"')+R('circle','cx="210" cy="232" r="28"')+R('circle','cx="90" cy="232" r="11"')+R('circle','cx="210" cy="232" r="11"')+E}
+];
+const COLORS=['#ef476f','#ff9f1c','#ffd93d','#5fd068','#2ec4b6','#4ea8ff','#9b6bff','#ff8fc7','#a9714b','#ffffff'];
+let cur=0,color=COLORS[0],undo=[],fills=[];
+const art=$('#art'),pal=$('#pal');
+COLORS.forEach((c,i)=>{const b=document.createElement('button');b.className='sw'+(i?'':' on');b.style.background=c;b.setAttribute('aria-label','Colour '+(i+1));if(c==='#ffffff')b.textContent='🧽';
+  b.onclick=()=>{ac();color=c;pal.querySelectorAll('.sw').forEach(x=>x.classList.remove('on'));b.classList.add('on');tone(500+i*60,.08,'sine',.1)};pal.appendChild(b)});
+function saved(i){try{return JSON.parse(ld('d'+i,'[]'))}catch(e){return[]}}
+function mk(i,f){const d=document.createElement('div');d.innerHTML=DR[i].s;const s=d.firstChild;s.querySelectorAll('.r').forEach((e,j)=>{if(f&&f[j])e.setAttribute('fill',f[j])});return s}
+function open_(i){cur=i;undo=[];art.innerHTML='';const s=mk(i,saved(i));art.appendChild(s);$('#app').hidden=false;$('#ovGal').classList.add('hide');
+  s.addEventListener('click',e=>{const t=e.target.closest('.r');if(!t)return;ac();const regs=[...s.querySelectorAll('.r')];const j=regs.indexOf(t);const prev=t.getAttribute('fill');if(prev===color)return;
+    undo.push([[j,prev]]);if(undo.length>200)undo.shift();t.setAttribute('fill',color);persist();tone(420+Math.random()*300,.12,'sine',.14);tone(900,.06,'triangle',.06,.04);
+    t.animate([{transform:'scale(1)'},{transform:'scale(1)'}],{duration:1})})}
+function regs(){return[...art.querySelectorAll('.r')]}
+function persist(){sv('d'+cur,JSON.stringify(regs().map(e=>e.getAttribute('fill'))))}
+$('#undo').onclick=()=>{ac();const u=undo.pop();if(!u)return;const r=regs();u.forEach(([j,p])=>r[j].setAttribute('fill',p));persist();tone(380,.1,'triangle',.12)};
+$('#clr').onclick=()=>{ac();const r=regs();const ch=[];r.forEach((e,j)=>{if(e.getAttribute('fill')!=='#fff'&&e.getAttribute('fill')!=='#ffffff'){ch.push([j,e.getAttribute('fill')]);e.setAttribute('fill','#fff')}});if(ch.length)undo.push(ch);persist();tone(300,.2,'triangle',.12)};
+$('#pages').onclick=()=>{ac();gallery()};
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1600)}
+$('#save').onclick=()=>{ac();const s=art.firstChild.cloneNode(true);s.setAttribute('width',900);s.setAttribute('height',900);
+  const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=900;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,900,900);x.drawImage(img,0,0,900,900);
+    c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='my-coloring-'+DR[cur].n.toLowerCase().replace(/\W+/g,'-')+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);jingle();toast('Saved!')},'image/png')};
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(s))};
+function gallery(){const g=$('#gal');g.innerHTML='';DR.forEach((d,i)=>{const b=document.createElement('button');b.className='tile';b.setAttribute('aria-label',d.n);b.appendChild(mk(i,saved(i)));b.onclick=()=>{ac();tone(660,.12,'triangle');open_(i)};g.appendChild(b)});$('#ovGal').classList.remove('hide')}
+gallery();
+
+</script></body></html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Bloomtail – Free Online Snake Game, No Download</title>
+<meta name="description" content="Bloomtail is a free snake game with a twist: your tail plants flowers that bloom into walls. Swipe or use arrow keys. Play online, no download.">
+<link rel="canonical" href="https://hoanghoang290393.github.io/pocketfair/snake-game-bloomtail/">
+<meta property="og:title" content="Bloomtail – Free Online Snake Game, No Download"><meta property="og:description" content="Bloomtail is a free snake game with a twist: your tail plants flowers that bloom into walls. Swipe or use arrow keys. Play online, no download."><meta property="og:type" content="website"><meta property="og:url" content="https://hoanghoang290393.github.io/pocketfair/snake-game-bloomtail/"><meta property="og:image" content="https://hoanghoang290393.github.io/pocketfair/snake-game-bloomtail/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0e2a1e">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Bloomtail", "genre": "Snake", "gamePlatform": "Web browser", "applicationCategory": "Game", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/json" id="pf-meta">{"name": "Bloomtail", "slug": "snake-game-bloomtail", "genre": "Arcade", "ages": "all ages", "blurb": "A snake game where your tail grows flowers that turn into walls.", "emoji": "\ud83c\udf38", "color": "#a6f25f"}</script>
+<style>
+:root{--bg:#0e2a1e;--ac:#a6f25f;--maxw:560px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:#f3efe6;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+#top{height:48px;display:flex;align-items:center;gap:6px;padding:0 10px;max-width:var(--maxw);margin:0 auto}
+#top a{color:#d9d4ff;font-size:13px;text-decoration:none;white-space:nowrap}
+#top h1{flex:1;font-size:17px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.3px}
+#top button{width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.13);color:#fff;font-size:15px;cursor:pointer;flex:none}
+#stage{position:relative;margin:0 auto;width:min(100%,var(--maxw));height:calc(100vh - 56px);height:calc(100dvh - 56px);max-height:780px;min-height:380px;overflow:hidden;border-radius:14px;background:#000;touch-action:none;user-select:none;-webkit-user-select:none}
+@media(max-width:520px){#stage{border-radius:0}}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(8,6,20,.55);backdrop-filter:blur(3px);text-align:center;padding:20px}
+#ov .card{max-width:340px}
+#ovT{font-size:30px;line-height:1.15;margin-bottom:8px}
+#ovP{opacity:.9;margin-bottom:18px;font-size:15px}
+#ovB{font:700 20px system-ui;padding:14px 44px;border-radius:40px;border:0;background:var(--ac);color:#150f2a;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+#ovB:active{transform:scale(.96)}
+#ovS{margin-top:14px;font-size:13px;opacity:.75}
+#how{max-width:640px;margin:22px auto 10px;padding:0 16px}
+#how h2{font-size:20px;margin-bottom:8px}#how p{margin-bottom:10px;opacity:.88}
+footer{max-width:640px;margin:0 auto;padding:6px 16px 28px;font-size:12px;opacity:.55}
+</style></head><body>
+<div id="top"><a href="../">← Pocketfair</a><h1>Bloomtail</h1><button id="bp" aria-label="Pause">⏸</button><button id="br" aria-label="Restart">↻</button><button id="bm" aria-label="Mute sound">🔊</button></div>
+<div id="stage"><canvas id="cv"></canvas><div id="ov"><div class="card"><h2 id="ovT"></h2><p id="ovP"></p><button id="ovB">Play</button><p id="ovS"></p></div></div></div>
+<section id="how"><h2>How to play Bloomtail</h2><p>Bloomtail is a snake game with a garden twist. Steer the vine with swipes on a phone or the arrow keys or WASD on a computer, and eat berries to grow longer. The edges of the garden wrap around, so you can slip out one side and back in the other.</p><p>As you move, your tail plants a seed every few steps. After a moment it sprouts into a flower hedge that blocks the way, then withers away after a while. Golden berries are worth 3 points and make you grow extra long.</p><p>Crash into your own body or a blooming flower and the run ends. The more berries you eat, the faster the vine moves. Your best score is saved in this browser.</p></section>
+<!--PF-MORE--><section style="max-width:900px;margin:24px auto;padding:0 16px;font:15px/1.6 system-ui,sans-serif"><b>More free games:</b> <a href="../one-tap-game-glowswing/">🏮 Glowswing</a> · <a href="../stacking-game-sleighload/">🎁 Sleighload</a> · <a href="../daily-word-ladder/">🪜 Rungle</a> · <a href="../daily-sum-path/">🧭 Sumtrail</a> · <a href="../memory-game-for-kids/">🐰 Critter Pairs</a> · <a href="../counting-game-for-kids/">🎈 Pop and Count</a> · <a href="../">all games</a></section><!--/PF-MORE-->
+<footer>Free to play, no sign-up, no downloads. Your best score is saved only in your own browser.</footer>
+<script>
+window.PF_SLUG="snake-game-bloomtail";window.PF_NAME="Bloomtail";window.PF_HINT="Swipe or use the arrow keys. Eat berries, but beware: the flowers you leave behind become walls.";
+const PF=(()=>{
+const P={},SLUG=window.PF_SLUG,$=id=>document.getElementById(id);
+const cv=$('cv'),ctx=cv.getContext('2d');
+P.cv=cv;P.ctx=ctx;P.w=300;P.h=300;P.dpr=1;P.state='ready';P.t=0;P.shake=0;P.parts=[];
+function ls(k,v){try{if(v===undefined)return localStorage.getItem('pf-'+SLUG+'-'+k);localStorage.setItem('pf-'+SLUG+'-'+k,v);}catch(e){}return null}
+P.ls=ls;P.best=+ls('best')||0;
+let muted=ls('mute')==='1',ac=null,master=null,G=null,overT=0,last=0,acc=0;
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+P.unlock=()=>{if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.5;master.connect(ac.destination)}catch(e){}}
+ if(ac&&ac.state==='suspended')ac.resume()};
+P.tone=(f,d=.12,type='sine',vol=.22,slide=0,delay=0)=>{if(!ac||muted)return;try{const t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
+ if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(20,f*slide),t+d);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.03)}catch(e){}};
+P.noise=(d=.2,vol=.2,hp=800)=>{if(!ac||muted)return;try{const n=Math.floor(ac.sampleRate*d),b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);
+ const s=ac.createBufferSource();s.buffer=b;const f=ac.createBiquadFilter();f.type='highpass';f.frequency.value=hp;const g=ac.createGain();g.gain.value=vol;s.connect(f);f.connect(g);g.connect(master);s.start()}catch(e){}};
+P.burst=(x,y,n,o)=>{o=o||{};for(let i=0;i<n;i++){if(P.parts.length>500)P.parts.shift();const a=Math.random()*6.283,s=(o.speed||120)*(.3+Math.random());
+ P.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-(o.up||0),life:0,max:(o.life||.7)*(.6+Math.random()*.7),size:(o.size||3)*(.6+Math.random()*.8),color:o.color||'#fff',g:o.g===undefined?300:o.g,add:!!o.add})}};
+P.updateParts=dt=>{const p=P.parts;for(let i=p.length-1;i>=0;i--){const q=p[i];q.life+=dt;if(q.life>=q.max){p[i]=p[p.length-1];p.pop();continue}q.vy+=q.g*dt;q.x+=q.vx*dt;q.y+=q.vy*dt}};
+P.drawParts=c=>{for(const q of P.parts){const k=1-q.life/q.max;c.globalAlpha=Math.max(0,k);c.globalCompositeOperation=q.add?'lighter':'source-over';c.fillStyle=q.color;c.beginPath();c.arc(q.x,q.y,Math.max(.3,q.size*(.4+.6*k)),0,6.283);c.fill()}c.globalAlpha=1;c.globalCompositeOperation='source-over'};
+P.addShake=v=>{P.shake=Math.min(12,Math.max(P.shake,reduce?v*.3:v))};
+P.pos=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+function resize(){const s=$('stage'),w=Math.max(200,s.clientWidth),h=Math.max(200,s.clientHeight);P.dpr=Math.min(window.devicePixelRatio||1,2.5);P.w=w;P.h=h;cv.width=Math.round(w*P.dpr);cv.height=Math.round(h*P.dpr);if(G&&G.resize)G.resize(w,h)}
+function ov(show,title,text,btn,sm){const o=$('ov');o.style.display=show?'flex':'none';if(show){$('ovT').textContent=title;$('ovP').textContent=text;$('ovB').textContent=btn;$('ovS').textContent=sm||''}}
+P.begin=()=>{P.unlock();if(P.state==='pause'){P.resume();return}P.restart()};
+P.restart=()=>{P.unlock();P.parts.length=0;P.shake=0;clearTimeout(overT);G.reset();P.state='play';ov(false);syncBtns()};
+P.pause=()=>{if(P.state!=='play')return;P.state='pause';ov(true,'Paused','Take a breather. Your run is safe.','Resume','');syncBtns()};
+P.resume=()=>{if(P.state!=='pause')return;P.state='play';ov(false);syncBtns();last=0};
+P.over=(score,extra)=>{if(P.state!=='play')return;P.state='over';let nb=false;if(score>P.best){P.best=score;ls('best',String(score));nb=score>0}
+ syncBtns();overT=setTimeout(()=>{if(P.state==='over')ov(true,nb?'New best!':'Game over',(extra?extra+' ':'')+'Score '+score+' · Best '+P.best,'Play again','')},750)};
+function syncBtns(){$('bm').textContent=muted?'🔇':'🔊';$('bp').style.opacity=P.state==='play'?1:.4}
+$('bm').onclick=()=>{muted=!muted;ls('mute',muted?'1':'0');P.unlock();syncBtns();$('bm').blur()};
+$('bp').onclick=()=>{P.state==='play'?P.pause():P.resume();$('bp').blur()};
+$('br').onclick=()=>{P.restart();$('br').blur()};
+$('ovB').onclick=()=>{P.begin();$('ovB').blur()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)P.pause()});
+addEventListener('blur',()=>P.pause());
+addEventListener('keydown',e=>{const k=e.key;if(e.metaKey||e.ctrlKey||e.altKey)return;
+ if(k==='p'||k==='P'||k==='Escape'){if(P.state==='play')P.pause();else if(P.state==='pause')P.resume();return}
+ const shown=$('ov').style.display!=='none';
+ if(shown){if(k===' '||k==='Enter'){e.preventDefault();P.begin()}return}
+ if(P.state==='play'){if([' ','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(k))e.preventDefault();if(G.key)G.key(e)}});
+addEventListener('keyup',e=>{if(P.state==='play'&&G.keyup)G.keyup(e)});
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+const STEP=1/120;
+function frame(t){requestAnimationFrame(frame);if(!last)last=t;let dt=(t-last)/1000;last=t;if(dt>.25)dt=.25;P.t+=dt;
+ if(P.state==='play'||P.state==='over'){acc+=dt;let n=0;while(acc>=STEP&&n++<40){G.update(STEP);P.updateParts(STEP);P.shake*=Math.pow(.02,STEP);acc-=STEP}}
+ ctx.setTransform(P.dpr,0,0,P.dpr,0,0);ctx.save();if(P.shake>.2)ctx.translate((Math.random()-.5)*P.shake,(Math.random()-.5)*P.shake);G.draw(ctx,P.w,P.h);ctx.restore()}
+P.start=g=>{G=g;resize();new ResizeObserver(resize).observe($('stage'));G.reset();syncBtns();ov(true,window.PF_NAME,window.PF_HINT,'Play','Best: '+P.best);requestAnimationFrame(frame)};
+return P})();
+
+(()=>{
+const G={};let W=360,H=640,cols=15,rows=20,cell=24,ox=0,oy=0,HUD=54;
+let snake,prev,dir,queue,fruit,flowers,score,dead,ta,iv,vac,ticks,pops,hint,grow;
+const D={U:[0,-1],D:[0,1],L:[-1,0],R:[1,0]},hues=['#ff7eb6','#ffd24a','#fff4e0','#c9a0ff','#ff9a5a'];
+function layout(){cell=Math.floor(Math.min(W,H-HUD)/15);cols=Math.min(24,Math.floor(W/cell));rows=Math.min(30,Math.floor((H-HUD)/cell));fit()}
+function fit(){cell=Math.min(W/cols,(H-HUD)/rows);ox=(W-cols*cell)/2;oy=HUD+(H-HUD-rows*cell)/2}
+G.resize=(w,h)=>{W=w;H=h;if(PF.state==='ready'||!snake){layout();if(snake)reset()}else fit()};
+function solid(x,y){for(const f of flowers)if(f.x===x&&f.y===y&&f.age>=4)return true;return false}
+function occ(x,y){for(const s of snake)if(s.x===x&&s.y===y)return true;for(const f of flowers)if(f.x===x&&f.y===y)return true;return false}
+function place(){let x,y,n=0;do{x=Math.floor(Math.random()*cols);y=Math.floor(Math.random()*rows);n++}while(occ(x,y)&&n<500);fruit={x,y,k:Math.random()<.18?1:0}}
+function reset(){layout();const cx=Math.floor(cols/2),cy=Math.floor(rows/2);snake=[{x:cx,y:cy},{x:cx-1,y:cy},{x:cx-2,y:cy}];prev=snake.map(s=>({...s}));dir=D.R;queue=[];flowers=[];score=0;dead=false;ta=0;iv=.17;vac=0;ticks=0;grow=0;pops=[];hint=true;place()}
+G.reset=reset;
+function setDir(d){const l=queue.length?queue[queue.length-1]:dir;if(d[0]===-l[0]&&d[1]===-l[1])return;if(d[0]===l[0]&&d[1]===l[1])return;if(queue.length<2)queue.push(d);hint=false}
+function step(){ticks++;if(queue.length)dir=queue.shift();
+ const h=snake[0];let nx=(h.x+dir[0]+cols)%cols,ny=(h.y+dir[1]+rows)%rows;const willEat=fruit.x===nx&&fruit.y===ny;
+ prev=snake.map(s=>({...s}));
+ const tailMoves=!(willEat||grow>0);let hit=solid(nx,ny);
+ for(let i=0;i<snake.length-(tailMoves?1:0);i++)if(snake[i].x===nx&&snake[i].y===ny)hit=true;
+ if(hit){dead=true;PF.addShake(9);PF.noise(.5,.3,400);PF.tone(220,.5,'sawtooth',.2,.3);for(const s of snake)PF.burst(ox+(s.x+.5)*cell,oy+(s.y+.5)*cell,3,{speed:140,color:'#9cf06a',life:.9,size:3.5});PF.over(score,'The vine got tangled.');return}
+ snake.unshift({x:nx,y:ny});flowers=flowers.filter(f=>!(f.x===nx&&f.y===ny));
+ if(willEat){const pts=fruit.k?3:1;score+=pts;grow+=fruit.k?2:0;iv=Math.max(.075,.17-score*.0028);
+  PF.tone(520+Math.min(score,30)*14,.12,'square',.14,1.6);PF.tone(780+Math.min(score,30)*14,.15,'triangle',.14,0,.06);
+  const px=ox+(nx+.5)*cell,py=oy+(ny+.5)*cell;PF.burst(px,py,fruit.k?24:14,{speed:150,color:fruit.k?'#ffe14a':'#ff6b8a',life:.6,size:3,g:200});pops.push({x:px,y:py,t:0,s:'+'+pts});PF.addShake(fruit.k?3:1.5);place()}
+ else if(grow>0){grow--}
+ else{const t=snake.pop();vac++;if(vac%4===0)flowers.push({x:t.x,y:t.y,age:0,c:hues[Math.floor(Math.random()*hues.length)]})}
+ for(const f of flowers)f.age++;flowers=flowers.filter(f=>f.age<42)}
+G.update=dt=>{for(const p of pops)p.t+=dt;pops=pops.filter(p=>p.t<.8);if(dead)return;ta+=dt;while(ta>=iv&&!dead){ta-=iv;step()}};
+function P(s,i,a){const p=prev[Math.min(i,prev.length-1)];let dx=s.x-p.x,dy=s.y-p.y;if(Math.abs(dx)>1.5||Math.abs(dy)>1.5){return[s.x,s.y]}return[p.x+dx*a,p.y+dy*a]}
+function flower(c,f,px,py,t){const k=f.age;c.save();c.translate(px,py);
+ if(k<4){c.fillStyle='#6b4a2a';c.beginPath();c.arc(0,cell*.1,cell*.14,0,6.3);c.fill();c.strokeStyle='#5ec45a';c.lineWidth=2;c.beginPath();c.moveTo(0,cell*.1);c.lineTo(0,-cell*.12-k*cell*.05);c.stroke()}
+ else{const wilt=k>=36,sc=wilt?1-(k-36)/8:1,bl=wilt&&(k%2===0);c.globalAlpha=bl?.55:1;c.fillStyle=wilt?'#5a5a3a':'#1f6b3a';c.beginPath();c.roundRect(-cell*.46,-cell*.46,cell*.92,cell*.92,cell*.22);c.fill();
+  c.fillStyle=wilt?'#8a7a52':'#2f8f4a';c.beginPath();c.roundRect(-cell*.38,-cell*.5,cell*.76,cell*.6,cell*.2);c.fill();
+  const pr=cell*.17*sc,sw=Math.min(1,(k-4)/3);c.fillStyle=wilt?'#b9a97a':f.c;for(let i=0;i<5;i++){const a=i*1.2566+t*.4;c.beginPath();c.arc(Math.cos(a)*pr*1.3*sw,Math.sin(a)*pr*1.3*sw,pr*sw,0,6.3);c.fill()}
+  c.fillStyle='#ffe9a0';c.beginPath();c.arc(0,0,pr*.8*sw,0,6.3);c.fill()}
+ c.restore()}
+G.draw=(c,w,h)=>{const gr=c.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#173d2c');gr.addColorStop(1,'#0e2a1e');c.fillStyle=gr;c.fillRect(0,0,w,h);
+ for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){c.fillStyle=(x+y)&1?'#2f7a49':'#2a6f42';c.fillRect(ox+x*cell,oy+y*cell,cell+.5,cell+.5)}
+ const a=dead?1:Math.min(1,ta/iv);
+ for(const f of flowers)flower(c,f,ox+(f.x+.5)*cell,oy+(f.y+.5)*cell,PF.t);
+ {const bob=Math.sin(PF.t*6)*cell*.05,px=ox+(fruit.x+.5)*cell,py=oy+(fruit.y+.5)*cell+bob;c.save();c.translate(px,py);
+  c.fillStyle=fruit.k?'rgba(255,225,80,.35)':'rgba(255,90,120,.25)';c.beginPath();c.arc(0,0,cell*.55+Math.sin(PF.t*5)*2,0,6.3);c.fill();
+  c.fillStyle=fruit.k?'#ffd23a':'#ff4d6d';c.beginPath();c.arc(0,cell*.04,cell*.34,0,6.3);c.fill();c.fillStyle='rgba(255,255,255,.55)';c.beginPath();c.arc(-cell*.11,-cell*.07,cell*.09,0,6.3);c.fill();
+  c.strokeStyle='#4caf50';c.lineWidth=2;c.beginPath();c.moveTo(0,-cell*.28);c.lineTo(cell*.08,-cell*.46);c.stroke();c.restore()}
+ const pts=snake.map((s,i)=>{const q=P(s,i,a);return[ox+(q[0]+.5)*cell,oy+(q[1]+.5)*cell]});
+ const n=pts.length;c.lineCap='round';c.lineJoin='round';
+ for(let i=n-1;i>=1;i--){const A=pts[i],B=pts[i-1];if(Math.abs(A[0]-B[0])>cell*1.5||Math.abs(A[1]-B[1])>cell*1.5)continue;const k=1-i/n;c.strokeStyle='hsl('+(150-k*70)+',70%,'+(38+k*14)+'%)';c.lineWidth=cell*(.5+.3*k);c.beginPath();c.moveTo(A[0],A[1]);c.lineTo(B[0],B[1]);c.stroke()}
+ const hd=pts[0],ex=dir[0],ey=dir[1];c.fillStyle=dead?'#7a9a5a':'#a6f25f';c.beginPath();c.arc(hd[0],hd[1],cell*.42,0,6.3);c.fill();
+ for(const sd of[-1,1]){const ex1=hd[0]+ex*cell*.14-ey*sd*cell*.17,ey1=hd[1]+ey*cell*.14+ex*sd*cell*.17;c.fillStyle='#fff';c.beginPath();c.arc(ex1,ey1,cell*.11,0,6.3);c.fill();c.fillStyle='#143';c.beginPath();c.arc(ex1+ex*cell*.04,ey1+ey*cell*.04,cell*.055,0,6.3);c.fill()}
+ PF.drawParts(c);for(const p of pops){c.globalAlpha=1-p.t/.8;c.fillStyle='#fff';c.font='800 '+Math.round(cell*.8)+'px system-ui';c.textAlign='center';c.fillText(p.s,p.x,p.y-p.t*40)}c.globalAlpha=1;
+ c.textAlign='center';c.fillStyle='#fff';c.font='800 34px system-ui';c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=6;c.fillText(score,w/2,38);c.shadowBlur=0;
+ c.font='600 13px system-ui';c.fillStyle='rgba(255,255,255,.75)';c.textAlign='left';c.fillText('Best '+PF.best,12,24);c.textAlign='right';c.fillText('Walls '+flowers.filter(f=>f.age>=4).length,w-12,24);
+ if(hint&&PF.state==='play'){c.textAlign='center';c.font='700 16px system-ui';c.fillStyle='rgba(255,255,255,'+(.6+.4*Math.sin(PF.t*5))+')';c.fillText('Swipe or use arrow keys. Flowers become walls!',w/2,h-16)}};
+let sx=0,sy=0,sd=false;const cv=PF.cv;
+cv.addEventListener('pointerdown',e=>{const p=PF.pos(e);sx=p.x;sy=p.y;sd=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+cv.addEventListener('pointermove',e=>{if(!sd||PF.state!=='play')return;const p=PF.pos(e),dx=p.x-sx,dy=p.y-sy;if(Math.hypot(dx,dy)>20){setDir(Math.abs(dx)>Math.abs(dy)?(dx>0?D.R:D.L):(dy>0?D.D:D.U));sx=p.x;sy=p.y}});
+cv.addEventListener('pointerup',()=>{sd=false});cv.addEventListener('pointercancel',()=>{sd=false});
+G.key=e=>{const m={ArrowUp:D.U,w:D.U,W:D.U,ArrowDown:D.D,s:D.D,S:D.D,ArrowLeft:D.L,a:D.L,A:D.L,ArrowRight:D.R,d:D.R,D:D.R}[e.key];if(m)setDir(m)};
+window.__g={get s(){return{score,dead,snake,fruit,flowers,cols,rows,dir}},setDir,D,solid};
+PF.start(G);
+})();
+
+</script></body></html>
